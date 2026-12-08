@@ -31,7 +31,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "predeploy": "node update-build-number.js && yarn run build",
+    "predeploy": "node update-build-number.js && npm run build",
     "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
