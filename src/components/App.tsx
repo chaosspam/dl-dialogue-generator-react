@@ -13,9 +13,14 @@ import {
   canvas,
 } from "../helper/dragalia_canvas";
 
-import { DialogueType, Emotion, Layer, Settings } from "../types/data";
 import {
-  FunctionComponent,
+  DialogueType,
+  Emotion,
+  type Layer,
+  type Settings,
+} from "../types/data";
+import {
+  type FunctionComponent,
   useCallback,
   useEffect,
   useRef,
@@ -24,7 +29,7 @@ import {
 
 import i18n from "../data/i18n.json";
 import { LanguageContext, useLanguage } from "../context/language-context";
-import { DragEndEvent } from "@dnd-kit/core";
+import type { DragEndEvent } from "@dnd-kit/core";
 
 export interface LayerOperations {
   addLayerDefault: () => Layer;

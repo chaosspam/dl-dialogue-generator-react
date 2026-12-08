@@ -3,8 +3,8 @@ import "./PortraitPanel.scss";
 import { fetchJson, loadImage } from "../helper/helper";
 import React, { useEffect, useState, useCallback, useContext } from "react";
 import { LanguageContext } from "../context/language-context";
-import { LayerModifyProps } from "./LayersPanel";
-import { FunctionComponent } from "react";
+import type { LayerModifyProps } from "./LayersPanel";
+import type { FunctionComponent } from "react";
 import { CarouselItem } from "./Carousel";
 
 type DLPortraitsLanguage = "en_us" | "zh_tw" | "zh_cn" | "jp";

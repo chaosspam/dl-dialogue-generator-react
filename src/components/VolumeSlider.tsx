@@ -1,8 +1,8 @@
 import { faVolumeUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  FunctionComponent,
-  MutableRefObject,
+  type FunctionComponent,
+  type MutableRefObject,
   useContext,
   useEffect,
   useRef,

@@ -2,7 +2,7 @@ import "./Footer.scss";
 
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { FunctionComponent, useContext } from "react";
+import { type FunctionComponent, useContext } from "react";
 import { LanguageContext, LanguageSelect } from "../context/language-context";
 import i18n from "../data/i18n.json";
 import metadata from "../data/metadata.json";

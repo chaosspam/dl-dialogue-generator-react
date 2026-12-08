@@ -2,9 +2,9 @@ import { loadImage } from "./helper";
 import {
   DialogueType,
   Emotion,
-  Layer,
-  Settings,
-  TextProperties,
+  type Layer,
+  type Settings,
+  type TextProperties,
 } from "../types/data";
 import textPropData from "../data/text_properties.json";
 

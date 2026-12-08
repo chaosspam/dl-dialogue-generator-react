@@ -1,4 +1,4 @@
-import { useState, createContext, FunctionComponent } from "react";
+import { useState, createContext, type FunctionComponent } from "react";
 
 export interface Language {
   code: string;

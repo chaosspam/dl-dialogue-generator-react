@@ -8,7 +8,7 @@ import FilterPanel from "./FilterPanel";
 
 import usePrevious from "../hooks/usePrevious";
 
-import { FunctionComponent, useContext, useEffect, useState } from "react";
+import { type FunctionComponent, useContext, useEffect, useState } from "react";
 
 import {
   DndContext,
@@ -26,8 +26,8 @@ import {
 import { restrictToWindowEdges, snapCenterToCursor } from "@dnd-kit/modifiers";
 
 import { LanguageContext } from "../context/language-context";
-import { Layer } from "../types/data";
-import { LayerOperations } from "./App";
+import type { Layer } from "../types/data";
+import type { LayerOperations } from "./App";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRightArrowLeft,

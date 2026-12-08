@@ -1,6 +1,6 @@
-import React, { FunctionComponent, useContext } from "react";
+import React, { type FunctionComponent, useContext } from "react";
 import { LanguageContext } from "../context/language-context";
-import { DialogueType, Emotion, Settings } from "../types/data";
+import { DialogueType, Emotion, type Settings } from "../types/data";
 
 import SliderGroup from "./SliderGroup";
 

@@ -1,7 +1,7 @@
-import { FunctionComponent, useContext } from "react";
+import { type FunctionComponent, useContext } from "react";
 import { LanguageContext } from "../context/language-context";
 import { Carousel, CarouselItem } from "./Carousel";
-import { LayerModifyProps } from "./LayersPanel";
+import type { LayerModifyProps } from "./LayersPanel";
 import backgroundData from "../data/background_data.json";
 
 const THUMB_URL = "images/background_images/downsized/";
