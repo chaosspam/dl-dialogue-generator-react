@@ -10,7 +10,7 @@ declare global {
 }
 
 window.dataLayer = window.dataLayer || [];
-function gtag(...arg: any) {
+function gtag(..._arg: any) {
   window.dataLayer.push(arguments);
 }
 gtag("js", new Date());

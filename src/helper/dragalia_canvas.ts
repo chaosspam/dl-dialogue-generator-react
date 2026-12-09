@@ -336,7 +336,7 @@ function drawDialogueText(
     if (center) {
       let base = lines[i].replace(
         /\(([^)]+)\)\{([^}]+)\}/g,
-        (match, base, furigana, offset, string) => base
+        (match, base, _furigana, _offset, _string) => base
       );
       x = (ctx.canvas.width - ctx.measureText(base).width) / 2;
     }
@@ -372,7 +372,7 @@ function drawDialogueLine(
   // Draw the furigana first by removing them from the line
   text = text.replace(
     /\(([^)]+)\)\{([^}]+)\}/g,
-    (match, base, furigana, offset, string) => {
+    (match, base, furigana, offset, _string) => {
       tmp += text.substring(last, offset);
 
       // Use normal font size first

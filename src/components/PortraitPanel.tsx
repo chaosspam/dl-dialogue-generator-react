@@ -1,11 +1,10 @@
 import "./PortraitPanel.scss";
 
 import { fetchJson, loadImage } from "../helper/helper";
-import React, { useEffect, useState, useCallback, useContext } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { LanguageContext } from "../context/language-context";
 import type { LayerModifyProps } from "./LayersPanel";
 import type { FunctionComponent } from "react";
-import { CarouselItem } from "./Carousel";
 
 type DLPortraitsLanguage = "en_us" | "zh_tw" | "zh_cn" | "jp";
 type DLPortraitsKind = "form" | "static";
@@ -297,15 +296,14 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
     if (!response) return;
     if (!option) return;
     if (!option.dataset.id) return;
-    initDrawOptions(option.dataset.id, e.currentTarget.value);
+    initDrawOptions(option.dataset.id);
   }
 
   /**
    * Gets data about the portrait of the character with the given id
    * @param {string | undefined} charId - id of the character
-   * @param {string} characterName - localized name of the character
    */
-  function initDrawOptions(charId: string | undefined, characterName: string) {
+  function initDrawOptions(charId: string | undefined) {
     if (!charId) return;
     if (!response) return;
 
