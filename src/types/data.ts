@@ -1,25 +1,29 @@
-export const enum Emotion {
-  None = "none",
-  Anger = "anger",
-  Bad = "bad",
-  Exclamation = "exclamation",
-  Heart = "heart",
-  Inspiration = "inspiration",
-  Note = "note",
-  Notice = "notice",
-  Question = "question",
-  Sleep = "sleep",
-  Sweat = "sweat",
-}
+export const Emotion = {
+  None: "none",
+  Anger: "anger",
+  Bad: "bad",
+  Exclamation: "exclamation",
+  Heart: "heart",
+  Inspiration: "inspiration",
+  Note: "note",
+  Notice: "notice",
+  Question: "question",
+  Sleep: "sleep",
+  Sweat: "sweat",
+} as const;
 
-export const enum DialogueType {
-  Dialogue = "dialogue",
-  Intro = "intro",
-  Caption = "caption",
-  Full = "full",
-  Narration = "narration",
-  Book = "book",
-}
+export type Emotion = (typeof Emotion)[keyof typeof Emotion];
+
+export const DialogueType = {
+  Dialogue: "dialogue",
+  Intro: "intro",
+  Caption: "caption",
+  Full: "full",
+  Narration: "narration",
+  Book: "book",
+} as const;
+
+export type DialogueType = (typeof DialogueType)[keyof typeof DialogueType];
 
 export interface Layer {
   name?: string;
