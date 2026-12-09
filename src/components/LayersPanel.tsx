@@ -6,7 +6,7 @@ import SliderGroup from "./SliderGroup";
 import FilterPanel from "./FilterPanel";
 // import VolumeSlider from "./VolumeSlider";
 
-import { type FunctionComponent, useContext, useState } from "react";
+import { type FunctionComponent, type JSX, useContext, useState } from "react";
 
 import {
   DndContext,

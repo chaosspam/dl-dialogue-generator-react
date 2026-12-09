@@ -1,4 +1,4 @@
-import { type FunctionComponent, useState } from "react";
+import { type FunctionComponent, type JSX, useState } from "react";
 
 interface CarouselProps {
   items: JSX.Element[];

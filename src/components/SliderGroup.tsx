@@ -1,4 +1,4 @@
-import type { FunctionComponent } from "react";
+import type { FunctionComponent, JSX } from "react";
 
 interface SliderGroupProps {
   label: string | JSX.Element;
