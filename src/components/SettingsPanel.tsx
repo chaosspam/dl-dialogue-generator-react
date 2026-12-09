@@ -24,7 +24,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
   const language = useContext(LanguageContext);
   const loc = language.loc.settings;
 
-  function autoWrap(_: React.MouseEvent<HTMLButtonElement>) {
+  function autoWrap() {
     const wrapped = wrapLines(
       settings.dialogueText,
       settings.dialogueType,
