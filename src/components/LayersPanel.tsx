@@ -6,9 +6,7 @@ import SliderGroup from "./SliderGroup";
 import FilterPanel from "./FilterPanel";
 // import VolumeSlider from "./VolumeSlider";
 
-import usePrevious from "../hooks/usePrevious";
-
-import { type FunctionComponent, useContext, useEffect, useState } from "react";
+import { type FunctionComponent, useContext, useState } from "react";
 
 import {
   DndContext,
@@ -56,27 +54,23 @@ export const LayersPanel: FunctionComponent<LayersPanelProps> = ({
   layers,
   layerOperations,
 }) => {
-  const [activeTabId, setActiveTab] = useState(0);
+  const [activeTabId, setActiveTab] = useState(() => layers.at(-1)?.id ?? 0);
   const [portraitPanelActive, setPortraitPanelActive] = useState(false);
   const [backgroundPanelActive, setBackgroundPanelActive] = useState(false);
   const [deletePanelActive, setDeletePanelActive] = useState(false);
 
   const { addLayerDefault, removeLayer, updateLayer, reorderLayer } =
     layerOperations;
-  const prevLayers = usePrevious(layers);
 
-  useEffect(() => {
-    if (
-      layers &&
-      layers.length &&
-      (!prevLayers || (prevLayers && prevLayers.length !== layers.length))
-    ) {
-      const activeTabId = layers[layers.length - 1].id;
-      if (activeTabId !== undefined) {
-        setActiveTab(activeTabId);
-      }
+  // Switch to the last layer whenever a layer is added or removed
+  const [prevLayerCount, setPrevLayerCount] = useState(layers.length);
+  if (layers.length !== prevLayerCount) {
+    setPrevLayerCount(layers.length);
+    const lastId = layers.at(-1)?.id;
+    if (lastId !== undefined) {
+      setActiveTab(lastId);
     }
-  }, [layers, prevLayers]);
+  }
 
   const togglePortraitPanel = () => {
     setPortraitPanelActive(!portraitPanelActive);
