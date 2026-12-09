@@ -25,7 +25,7 @@ import { restrictToWindowEdges, snapCenterToCursor } from "@dnd-kit/modifiers";
 
 import { LanguageContext } from "../context/language-context";
 import type { Layer, UpdateLayer } from "../types/data";
-import type { LayerOperations } from "./App";
+import type { LayerOperations } from "../hooks/useLayers";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRightArrowLeft,
