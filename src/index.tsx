@@ -5,12 +5,12 @@ import App from "./components/App";
 
 declare global {
   interface Window {
-    dataLayer: any;
+    dataLayer: unknown[];
   }
 }
 
 window.dataLayer = window.dataLayer || [];
-function gtag(..._arg: any) {
+function gtag(..._arg: unknown[]) {
   window.dataLayer.push(arguments);
 }
 gtag("js", new Date());

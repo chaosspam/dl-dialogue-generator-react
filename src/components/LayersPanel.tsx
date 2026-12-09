@@ -24,7 +24,7 @@ import {
 import { restrictToWindowEdges, snapCenterToCursor } from "@dnd-kit/modifiers";
 
 import { LanguageContext } from "../context/language-context";
-import type { Layer } from "../types/data";
+import type { Layer, UpdateLayer } from "../types/data";
 import type { LayerOperations } from "./App";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -47,7 +47,7 @@ interface LayersPanelProps {
 
 export interface LayerModifyProps {
   activeLayer: number;
-  updateLayer: (updateLayerId: number | undefined, updated: any) => void;
+  updateLayer: UpdateLayer;
 }
 
 export const LayersPanel: FunctionComponent<LayersPanelProps> = ({
@@ -216,7 +216,7 @@ const LayerTab: FunctionComponent<LayerTabProps> = ({
 
 interface LayerTabPaneProps {
   layer: Layer;
-  updateLayer: (updateLayerId: number | undefined, updated: any) => void;
+  updateLayer: UpdateLayer;
   active: boolean;
   panelButtons: JSX.Element;
 }

@@ -4,6 +4,7 @@ import { fetchJson, loadImage } from "../helper/helper";
 import React, { useEffect, useState, useContext } from "react";
 import { LanguageContext } from "../context/language-context";
 import type { LayerModifyProps } from "./LayersPanel";
+import type { UpdateLayer } from "../types/data";
 import type { FunctionComponent } from "react";
 
 type DLPortraitsLanguage = "en_us" | "zh_tw" | "zh_cn" | "jp";
@@ -349,13 +350,13 @@ function getCellOffset(index: number, atlas: DLPortraitsAtlas) {
  * current tab to the portrait canvas
  * @param data {DLPortraitsPortraitData | null} - Data for the portrait to be drawn
  * @param options {PortraitDrawOptions | null} - Options for what portrait parts should be drawn
- * @param updateLayer {(updateLayerId: number | undefined, updated: any) => void}
+ * @param updateLayer {UpdateLayer}
  * @param activeLayer {number} - Active Layer
  */
 async function drawPortraitAndRender(
   data: DLPortraitsPortraitData | null,
   options: PortraitDrawOptions | null,
-  updateLayer: (updateLayerId: number | undefined, updated: any) => void,
+  updateLayer: UpdateLayer,
   activeLayer: number
 ) {
   if (data === null) return;
@@ -380,9 +381,10 @@ async function drawPortraitAndRender(
   ctx.drawImage(atlas, faceX, faceY, cell, cell, dstX, dstY, cell, cell);
   ctx.drawImage(atlas, mouthX, mouthY, cell, cell, dstX, dstY, cell, cell);
 
-  const blob: any = await new Promise((resolve) =>
+  const blob = await new Promise<Blob | null>((resolve) =>
     portraitCanvas.toBlob(resolve)
   );
+  if (blob === null) return;
   const url = URL.createObjectURL(blob);
 
   updateLayer(activeLayer, { src: url, offsetY: 70, scale: 1.175 });

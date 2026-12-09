@@ -6,8 +6,8 @@ import SliderGroup from "./SliderGroup";
 
 interface SettingPanelProps {
   settings: Settings;
-  updateSettings: (updated: any) => void;
-  downloadImage: (e: React.MouseEvent<Element, MouseEvent>) => Promise<any>;
+  updateSettings: (updated: Partial<Settings>) => void;
+  downloadImage: (e: React.MouseEvent<Element, MouseEvent>) => Promise<void>;
   wrapLines: (
     dialogue: string,
     dialogueType: DialogueType,
@@ -34,7 +34,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
   }
 
   function updateDialogueType(e: React.ChangeEvent<HTMLSelectElement>) {
-    updateSettings({ dialogueType: e.currentTarget.value });
+    updateSettings({ dialogueType: e.currentTarget.value as DialogueType });
   }
 
   function updateFont(e: React.ChangeEvent<HTMLSelectElement>) {
@@ -106,7 +106,9 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
         <select
           id="emotion"
           value={settings.emotion}
-          onChange={(e) => updateSettings({ emotion: e.target.value })}
+          onChange={(e) =>
+            updateSettings({ emotion: e.target.value as Emotion })
+          }
         >
           <option value={Emotion.None}>{loc.emotion_none}</option>
           <option value={Emotion.Anger}>{loc.emotion_anger}</option>

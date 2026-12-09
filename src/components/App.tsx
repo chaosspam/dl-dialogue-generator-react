@@ -18,6 +18,7 @@ import {
   Emotion,
   type Layer,
   type Settings,
+  type UpdateLayer,
 } from "../types/data";
 import {
   type FunctionComponent,
@@ -35,7 +36,7 @@ export interface LayerOperations {
   addLayerDefault: () => Layer;
   removeLayer: (id: number) => void;
   reorderLayer: (result: DragEndEvent) => void;
-  updateLayer: (updateLayerId: number | undefined, updated: any) => void;
+  updateLayer: UpdateLayer;
 }
 
 let layerId = 0;
@@ -165,7 +166,10 @@ const App: FunctionComponent = () => {
     }
   }
 
-  function updateLayer(updateLayerId: number | undefined, updated: Layer) {
+  function updateLayer(
+    updateLayerId: number | undefined,
+    updated: Partial<Layer>
+  ) {
     setLayers((prevLayers) =>
       prevLayers.map((layer) =>
         layer.id === updateLayerId ? Object.assign({}, layer, updated) : layer
@@ -173,7 +177,7 @@ const App: FunctionComponent = () => {
     );
   }
 
-  function updateSettings(updated: any) {
+  function updateSettings(updated: Partial<Settings>) {
     setSettings((prevSettings) => Object.assign({}, prevSettings, updated));
   }
 
@@ -182,15 +186,16 @@ const App: FunctionComponent = () => {
    */
   async function downloadImage(
     e: React.MouseEvent<Element, MouseEvent>
-  ): Promise<any> {
+  ): Promise<void> {
     const downloadButton = e.currentTarget as HTMLButtonElement;
 
     const settingsLoc = language.loc.settings;
     downloadButton.innerText = settingsLoc.generating;
     try {
-      const blob: any = await new Promise((resolve) =>
+      const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/png")
       );
+      if (blob === null) throw new Error("Failed to generate image");
       downloadButton.innerText = settingsLoc.download;
       let link = document.createElement("a");
       link.href = URL.createObjectURL(blob);

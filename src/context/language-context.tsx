@@ -1,13 +1,14 @@
 import { useState, createContext } from "react";
+import i18nData from "../data/i18n.json";
 
 export interface Language {
   code: string;
   bcp47: string;
   nativeName: string;
-  loc: Record<string, any>;
+  loc: typeof i18nData.en.loc;
 }
 
-export function useLanguage(i18n: Record<string, any>) {
+export function useLanguage(i18n: Record<string, Language>) {
   const initLanguage = loadLanguage(i18n);
   const [language, setLanguage] = useState(initLanguage);
 
@@ -27,10 +28,10 @@ export function useLanguage(i18n: Record<string, any>) {
     setLanguage(newLanguage);
   }
 
-  return [language, changeLanguage];
+  return [language, changeLanguage] as const;
 }
 
-function loadLanguage(i18n: Record<string, any>) {
+function loadLanguage(i18n: Record<string, Language>) {
   // Grab the page language
   let savedLang = localStorage.getItem("pageLanguage");
   // If no saved language or language is not found, try to match navigator language
@@ -76,9 +77,4 @@ function loadLanguage(i18n: Record<string, any>) {
   return language;
 }
 
-export const LanguageContext = createContext<Language>({
-  code: "en",
-  bcp47: "en-US",
-  nativeName: "English",
-  loc: {},
-});
+export const LanguageContext = createContext<Language>(i18nData.en);

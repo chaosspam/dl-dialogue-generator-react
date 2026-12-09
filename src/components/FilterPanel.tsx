@@ -1,7 +1,7 @@
 import SliderGroup from "./SliderGroup";
 import { type FunctionComponent, useContext, useState } from "react";
-import { LanguageContext } from "../context/language-context";
-import type { Layer } from "../types/data";
+import { type Language, LanguageContext } from "../context/language-context";
+import type { Layer, UpdateLayer } from "../types/data";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilter } from "@fortawesome/free-solid-svg-icons";
 
@@ -29,7 +29,7 @@ const parameterInfo: Record<
 
 interface FilterArgument {
   arguments?: {
-    name: string;
+    name: keyof Language["loc"]["layers"]["filter"];
     type: string;
   }[];
 }
@@ -78,7 +78,7 @@ interface FilterValue {
 
 interface FilterPanelProps {
   layer: Layer;
-  updateLayer: (updateLayerId: number | undefined, updated: any) => void;
+  updateLayer: UpdateLayer;
 }
 
 const FilterPanel: FunctionComponent<FilterPanelProps> = ({
