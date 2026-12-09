@@ -5,8 +5,8 @@ import {
   type Layer,
   type Settings,
   type TextProperties,
-} from "../types/data";
-import textPropData from "../data/text_properties.json";
+} from "@/types/data";
+import textPropData from "@/data/text_properties.json";
 
 const textProperties = textPropData as { [key: string]: TextProperties };
 

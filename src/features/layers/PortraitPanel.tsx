@@ -1,10 +1,10 @@
 import "./PortraitPanel.scss";
 
-import { fetchJson, loadImage } from "../helper/helper";
+import { fetchJson, loadImage } from "@/lib/helper";
 import React, { useEffect, useState, useContext } from "react";
-import { LanguageContext } from "../context/language-context";
+import { LanguageContext } from "@/i18n/language-context";
 import type { LayerModifyProps } from "./LayersPanel";
-import type { UpdateLayer } from "../types/data";
+import type { UpdateLayer } from "@/types/data";
 import type { FunctionComponent } from "react";
 
 type DLPortraitsLanguage = "en_us" | "zh_tw" | "zh_cn" | "jp";

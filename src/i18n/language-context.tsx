@@ -1,5 +1,5 @@
 import { useState, createContext } from "react";
-import i18nData from "../data/i18n.json";
+import i18nData from "./i18n.json";
 
 export interface Language {
   code: string;

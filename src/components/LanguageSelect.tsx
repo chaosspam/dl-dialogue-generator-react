@@ -1,5 +1,5 @@
 import type { FunctionComponent } from "react";
-import type { Language } from "../context/language-context";
+import type { Language } from "@/i18n/language-context";
 
 interface LanguageSelectProps {
   i18n: Record<string, Language>;

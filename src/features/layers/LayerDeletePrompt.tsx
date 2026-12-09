@@ -1,5 +1,5 @@
 import { type FunctionComponent, useContext } from "react";
-import { LanguageContext } from "../context/language-context";
+import { LanguageContext } from "@/i18n/language-context";
 import "./LayerDeletePrompt.scss";
 
 interface LayerDeletePromptProps {

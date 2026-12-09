@@ -1,19 +1,15 @@
 import "./App.scss";
 
-import { LayersPanel } from "./LayersPanel";
-import SettingsPanel from "./SettingsPanel";
-import Footer from "./Footer";
-import Filters from "./Filters";
+import { LayersPanel } from "@/features/layers/LayersPanel";
+import SettingsPanel from "@/features/settings/SettingsPanel";
+import Footer from "@/components/Footer";
+import Filters from "@/features/layers/Filters";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleUp, faThumbTack } from "@fortawesome/free-solid-svg-icons";
 
-import {
-  drawDialogueScreen,
-  wrapLines,
-  canvas,
-} from "../helper/dragalia_canvas";
+import { drawDialogueScreen, wrapLines, canvas } from "@/lib/dragalia_canvas";
 
-import { DialogueType, Emotion, type Settings } from "../types/data";
+import { DialogueType, Emotion, type Settings } from "@/types/data";
 import {
   type FunctionComponent,
   useCallback,
@@ -22,9 +18,9 @@ import {
   useState,
 } from "react";
 
-import i18n from "../data/i18n.json";
-import { LanguageContext, useLanguage } from "../context/language-context";
-import { useLayers } from "../hooks/useLayers";
+import i18n from "@/i18n/i18n.json";
+import { LanguageContext, useLanguage } from "@/i18n/language-context";
+import { useLayers } from "@/features/layers/useLayers";
 
 const App: FunctionComponent = () => {
   const previewRef = useRef(null);

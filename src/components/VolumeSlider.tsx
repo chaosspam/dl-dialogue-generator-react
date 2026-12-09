@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { LanguageContext } from "../context/language-context";
+import { LanguageContext } from "@/i18n/language-context";
 
 const VolumeSlider: FunctionComponent = () => {
   const [volume, setVolume] = useState(0);

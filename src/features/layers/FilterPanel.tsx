@@ -1,7 +1,7 @@
-import SliderGroup from "./SliderGroup";
+import SliderGroup from "@/components/SliderGroup";
 import { type FunctionComponent, useContext, useState } from "react";
-import { type Language, LanguageContext } from "../context/language-context";
-import type { Layer, UpdateLayer } from "../types/data";
+import { type Language, LanguageContext } from "@/i18n/language-context";
+import type { Layer, UpdateLayer } from "@/types/data";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilter } from "@fortawesome/free-solid-svg-icons";
 

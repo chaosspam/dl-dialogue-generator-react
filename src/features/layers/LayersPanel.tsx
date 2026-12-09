@@ -2,7 +2,7 @@ import "./LayersPanel.scss";
 import PortraitPanel from "./PortraitPanel";
 import BackgroundPanel from "./BackgroundPanel";
 import LayerDeletePrompt from "./LayerDeletePrompt";
-import SliderGroup from "./SliderGroup";
+import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
 // import VolumeSlider from "./VolumeSlider";
 
@@ -23,9 +23,9 @@ import {
 } from "@dnd-kit/sortable";
 import { restrictToWindowEdges, snapCenterToCursor } from "@dnd-kit/modifiers";
 
-import { LanguageContext } from "../context/language-context";
-import type { Layer, UpdateLayer } from "../types/data";
-import type { LayerOperations } from "../hooks/useLayers";
+import { LanguageContext } from "@/i18n/language-context";
+import type { Layer, UpdateLayer } from "@/types/data";
+import type { LayerOperations } from "./useLayers";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRightArrowLeft,

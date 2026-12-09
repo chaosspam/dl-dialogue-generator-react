@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { DragEndEvent } from "@dnd-kit/core";
-import type { Language } from "../context/language-context";
-import type { Layer, UpdateLayer } from "../types/data";
+import type { Language } from "@/i18n/language-context";
+import type { Layer, UpdateLayer } from "@/types/data";
 
 export interface LayerOperations {
   addLayerDefault: () => Layer;

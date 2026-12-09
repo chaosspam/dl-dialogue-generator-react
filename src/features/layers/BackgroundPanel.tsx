@@ -1,9 +1,9 @@
 import { type FunctionComponent, useContext } from "react";
-import { LanguageContext } from "../context/language-context";
-import { Carousel, CarouselItem } from "./Carousel";
+import { LanguageContext } from "@/i18n/language-context";
+import { Carousel, CarouselItem } from "@/components/Carousel";
 import type { LayerModifyProps } from "./LayersPanel";
-import type { UpdateLayer } from "../types/data";
-import backgroundData from "../data/background_data.json";
+import type { UpdateLayer } from "@/types/data";
+import backgroundData from "@/data/background_data.json";
 
 const THUMB_URL = "images/background_images/downsized/";
 const CAROUSEL_SIZE = 12;

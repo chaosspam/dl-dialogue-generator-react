@@ -3,9 +3,9 @@ import "./Footer.scss";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type FunctionComponent, useContext } from "react";
-import { LanguageContext } from "../context/language-context";
+import { LanguageContext } from "@/i18n/language-context";
 import { LanguageSelect } from "./LanguageSelect";
-import i18n from "../data/i18n.json";
+import i18n from "@/i18n/i18n.json";
 
 const Footer: FunctionComponent<{
   changeLanguage: (language: string) => void;

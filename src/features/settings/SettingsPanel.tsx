@@ -1,8 +1,8 @@
 import React, { type FunctionComponent, useContext } from "react";
-import { LanguageContext } from "../context/language-context";
-import { DialogueType, Emotion, type Settings } from "../types/data";
+import { LanguageContext } from "@/i18n/language-context";
+import { DialogueType, Emotion, type Settings } from "@/types/data";
 
-import SliderGroup from "./SliderGroup";
+import SliderGroup from "@/components/SliderGroup";
 
 interface SettingPanelProps {
   settings: Settings;
