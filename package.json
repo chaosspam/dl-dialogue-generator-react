@@ -6,7 +6,7 @@
   "homepage": "https://dldialogue.xyz",
   "scripts": {
     "start": "vite",
-    "build": "vite build",
+    "build": "tsc -b && vite build",
     "lint": "oxlint",
     "format": "oxfmt",
     "preview": "vite preview"
