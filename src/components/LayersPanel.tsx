@@ -235,7 +235,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <h2>
           <FontAwesomeIcon icon={faImage} /> {loc.layerImage}
         </h2>
-        <label>{loc.reccomendedSize}</label>
+        <label>{loc.recommendedSize}</label>
         <div className="layer-panel__img-container">
           <img
             src={layer.src}

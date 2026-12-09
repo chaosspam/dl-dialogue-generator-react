@@ -530,23 +530,23 @@ function wrapLines(dialogue: string, dialogueType: DialogueType, lang: string) {
 
       // If it is, we need to break up this token (sad)
       if (line.length === 1) {
-        let subtokens: string[] = [];
+        let subTokens: string[] = [];
         let last = 0;
         token.replace(/\([^)]+\)\{[^}]+\}/g, (match, offset) => {
-          subtokens = subtokens.concat(token.substring(last, offset).split(""));
-          subtokens.push(match);
+          subTokens = subTokens.concat(token.substring(last, offset).split(""));
+          subTokens.push(match);
           last = offset + match.length;
           return match;
         });
-        subtokens = subtokens.concat(token.substring(last).split(""));
+        subTokens = subTokens.concat(token.substring(last).split(""));
 
         let fragment = "";
-        while (subtokens.length > 0) {
-          // Grab a subtoken
-          const subtoken = subtokens.shift();
-          if (subtoken === undefined) break;
-          // Add the subtoken to the fragment
-          const lineText = fragment + subtoken;
+        while (subTokens.length > 0) {
+          // Grab a subToken
+          const subToken = subTokens.shift();
+          if (subToken === undefined) break;
+          // Add the subToken to the fragment
+          const lineText = fragment + subToken;
           // We measure the length of the fragment
           const base = lineText.replace(
             /\(([^)]+)\)\{[^}]+\}/g,
@@ -554,22 +554,22 @@ function wrapLines(dialogue: string, dialogueType: DialogueType, lang: string) {
           );
           const fragWidth = ctx.measureText(base).width;
 
-          // If the fragment is shorter than max width, we add the subtoken to the fragment
+          // If the fragment is shorter than max width, we add the subToken to the fragment
           if (fragWidth <= maxLineWidth) {
             fragment = lineText;
           } else {
-            // Otherwise, we check this is a single subtoken that's too big
+            // Otherwise, we check this is a single subToken that's too big
             currLine = [];
             // If it is, we can't break it up further, so we just push it
             if (fragment === "") {
               lines.push(lineText);
-              // Otherwise, we join this and the remaining subtokens back as a token
+              // Otherwise, we join this and the remaining subTokens back as a token
               // Push the current fragment as a line, and get a new line
             } else {
               lines.push(fragment);
-              subtokens.unshift(subtoken);
-              tokens.unshift(subtokens.join(""));
-              subtokens = [];
+              subTokens.unshift(subToken);
+              tokens.unshift(subTokens.join(""));
+              subTokens = [];
             }
           }
         }

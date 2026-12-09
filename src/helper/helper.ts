@@ -28,7 +28,7 @@ function qsa(selector: string) {
 /**
  * Returns the JSON object from the response of a request to the URL
  * @param {string} url - url to fetch from
- * @returns {Object} JSON object fron response
+ * @returns {Object} JSON object from response
  */
 async function fetchJson(url: string) {
   try {
@@ -45,7 +45,7 @@ async function fetchJson(url: string) {
 }
 
 /**
- * Creates and returns the image element with given souce
+ * Creates and returns the image element with given source
  * @param {string} src - source of the image
  * @returns {Promise} - resolves to the image element if the image loads successfully
  */
