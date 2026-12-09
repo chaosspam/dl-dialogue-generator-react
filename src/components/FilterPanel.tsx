@@ -1,5 +1,5 @@
 import SliderGroup from "./SliderGroup";
-import { type FunctionComponent, useContext, useEffect, useState } from "react";
+import { type FunctionComponent, useContext, useState } from "react";
 import { LanguageContext } from "../context/language-context";
 import type { Layer } from "../types/data";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -93,62 +93,70 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
   const [panelOpen, setPanelOpen] = useState(false);
   const [originalValue, setOriginalValue] = useState(layer.filter);
 
-  useEffect(() => {
-    newFilterValue(filterType);
-  }, [filterType]);
-
-  useEffect(() => {
-    updateLayer(layer.id, { filter: `${originalValue} ${getFilter()}`.trim() });
-  }, [filterValue]);
-
   /**
-   * Returns the CSS value string of the current filter
+   * Returns the CSS value string of a filter
    * @returns {string} - CSS filter string
    */
-  function getFilter() {
-    switch (filterType) {
+  function getFilter(type = filterType, values = filterValue) {
+    switch (type) {
       case "":
         return "";
       case "flashback":
         return "url(#flashback)";
       default:
-        const joined = filterValue
+        const joined = values
           .map((v) => `${v.value}${parameterInfo[v.type].unit}`)
           .join(" ");
-        return `${filterType}(${joined})`;
+        return `${type}(${joined})`;
     }
   }
 
   /**
-   * Set the default value for a new filter
-   * @param filterType {string} - Type of filter to set
+   * Returns the default values for a new filter
+   * @param type {string} - Type of filter
    */
-  function newFilterValue(filterType: string): void {
-    const filterArgument = filterArguments[filterType];
+  function defaultFilterValue(type: string): FilterValue[] {
+    const filterArgument = filterArguments[type];
     if (!filterArgument || !filterArgument.arguments) {
-      setFilterValue([]);
-      return;
+      return [];
     }
 
-    setFilterValue(
-      filterArgument.arguments.map((item) => {
-        return {
-          name: loc.filter[item.name],
-          type: item.type,
-          value: parameterInfo[item.type].initial,
-        };
-      })
-    );
+    return filterArgument.arguments.map((item) => {
+      return {
+        name: loc.filter[item.name],
+        type: item.type,
+        value: parameterInfo[item.type].initial,
+      };
+    });
+  }
+
+  /**
+   * Stores the filter values and applies the resulting filter to the layer
+   */
+  function applyFilter(type: string, values: FilterValue[]) {
+    setFilterValue(values);
+    updateLayer(layer.id, {
+      filter: `${originalValue} ${getFilter(type, values)}`.trim(),
+    });
+  }
+
+  function changeFilterType(type: string) {
+    setFilterType(type);
+    applyFilter(type, defaultFilterValue(type));
   }
 
   function updateFilterValue(index: number, value: string) {
-    setFilterValue((prev) =>
-      prev.map((prevVal, i) => (i === index ? { ...prevVal, value } : prevVal))
+    applyFilter(
+      filterType,
+      filterValue.map((prevVal, i) =>
+        i === index ? { ...prevVal, value } : prevVal
+      )
     );
   }
 
   function clearFilter() {
     setFilterType("");
+    setFilterValue([]);
     setOriginalValue("");
     updateLayer(layer.id, { filter: "" });
   }
@@ -162,6 +170,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
     setPanelOpen(false);
     setOriginalValue(`${originalValue} ${getFilter()}`.trim());
     setFilterType("");
+    setFilterValue([]);
   }
 
   return (
@@ -197,7 +206,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
           <label>{loc.filter.type}</label>
           <select
             value={filterType}
-            onChange={(e) => setFilterType(e.target.value)}
+            onChange={(e) => changeFilterType(e.target.value)}
           >
             <option value="">{loc.filter.none}</option>
             <option value="flashback">{loc.filter.flashback}</option>
