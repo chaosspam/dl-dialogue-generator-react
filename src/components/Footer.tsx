@@ -6,7 +6,6 @@ import { type FunctionComponent, useContext } from "react";
 import { LanguageContext } from "../context/language-context";
 import { LanguageSelect } from "./LanguageSelect";
 import i18n from "../data/i18n.json";
-import metadata from "../data/metadata.json";
 
 const Footer: FunctionComponent<{
   changeLanguage: (language: string) => void;
@@ -44,7 +43,7 @@ const Footer: FunctionComponent<{
           <span className="sr-only">Github</span>
         </a>
         &nbsp;/&nbsp;
-        {`v${metadata.buildMajor}.${metadata.buildMinor}.${metadata.buildRevision}`}
+        {`v${__APP_VERSION__}`}
       </div>
       <p className="footer__disclaimer">{language.loc.footer.disclaimer}</p>
     </footer>

@@ -3,5 +3,5 @@
   "printWidth": 80,
   "trailingComma": "es5",
   "sortPackageJson": false,
-  "ignorePatterns": ["public/tagger.html", "src/data/metadata.json"]
+  "ignorePatterns": ["public/tagger.html"]
 }
