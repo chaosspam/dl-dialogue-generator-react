@@ -5,7 +5,7 @@ Bootstrapped with [Create React App](https://github.com/facebook/create-react-ap
 
 ## Credits
 
-- [DLPortraits](https://github.com/sh0wer1ee/DLPortraits): The portrait picker fetches data from [sh0wer1ee](https://github.com/sh0wer1ee)'s absolutely amazing portrait viewer! 
+- [DLPortraits](https://github.com/sh0wer1ee/DLPortraits): The portrait picker fetches data from [sh0wer1ee](https://github.com/sh0wer1ee)'s absolutely amazing portrait viewer!
 - 立繪部分的資料靠的完全是[sh0wer1ee大神的立繪查看器](https://github.com/sh0wer1ee/DLPortraits)的資料，感恩大神讚嘆大神
 - [Dragalia Lost Wiki](https://dragalialost.wiki/w/Dragalia_Lost_Wiki): The background picker fetches images hosted by the wiki, support them [here](https://dragalialost.wiki/w/Dragalia_Lost_Wiki:Donate)
 - [dnd-kit](https://github.com/clauderic/dnd-kit) for drag and drop

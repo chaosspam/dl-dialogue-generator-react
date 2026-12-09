@@ -60,15 +60,24 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
         <hr />
         <Carousel items={backgroundItems} carouselSize={CAROUSEL_SIZE} />
         <details>
-          <summary>{loc.skybox}<hr /></summary>
+          <summary>
+            {loc.skybox}
+            <hr />
+          </summary>
           <Carousel items={skyboxItems} carouselSize={CAROUSEL_SIZE} />
         </details>
         <details>
-          <summary>{loc.cloud}<hr /></summary>
+          <summary>
+            {loc.cloud}
+            <hr />
+          </summary>
           <Carousel items={cloudItems} carouselSize={CAROUSEL_SIZE} />
         </details>
         <details>
-          <summary>{loc.overlay}<hr /></summary>
+          <summary>
+            {loc.overlay}
+            <hr />
+          </summary>
           <Carousel items={overlayItems} carouselSize={CAROUSEL_SIZE} />
         </details>
       </div>

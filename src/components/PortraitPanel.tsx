@@ -27,7 +27,7 @@ interface DLPortraitsPortraitData {
     eyesOpen: number,
     eyesClosed: number,
     mouthOpen: number,
-    mouthClosed: number
+    mouthClosed: number,
   ][];
   atlas: DLPortraitsAtlas;
 }

@@ -37,12 +37,15 @@ input ~ label {
 }
 
 %focus-outline {
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
 
   &:focus {
     outline: 0;
     border-color: #86b7fe;
-    box-shadow: 0 0 0 1px rgb(0, 78, 88),
+    box-shadow:
+      0 0 0 1px rgb(0, 78, 88),
       0 0 0 0.25rem rgba(13, 237, 253, 0.647);
   }
 }
@@ -120,7 +123,9 @@ input[type="range"]::-moz-range-thumb {
 }
 
 input[type="range"]:focus::-moz-range-thumb {
-  box-shadow: 0 0 0 1px rgb(0, 78, 88), 0 0 0 0.25rem rgba(13, 237, 253, 0.647);
+  box-shadow:
+    0 0 0 1px rgb(0, 78, 88),
+    0 0 0 0.25rem rgba(13, 237, 253, 0.647);
 }
 
 input[type="number"] {
@@ -140,8 +145,11 @@ input[type="file"]::file-selector-button {
   border-color: inherit;
   border-style: solid;
   border-inline-end-width: 1px;
-  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
 }
 
 ::file-selector-button {
@@ -207,7 +215,9 @@ select {
   background-size: 16px 12px;
 
   border: 1px solid #ced4da;
-  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
 
   -webkit-appearance: none;
   -moz-appearance: none;
