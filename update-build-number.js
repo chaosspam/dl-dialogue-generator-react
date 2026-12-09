@@ -1,4 +1,4 @@
-const fs = require("fs");
+import fs from "fs";
 const PATH = "src/data/metadata.json";
 console.log("Incrementing build number...");
 fs.readFile(PATH, function (err, content) {
