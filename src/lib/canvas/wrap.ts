@@ -1,22 +1,23 @@
 import { DialogueType, type TextProperties } from "@/types/data";
-import { canvas } from "./render";
+import type { Context2D } from "./renderer";
 import { furiganaPattern, stripFurigana, textProperties } from "./text";
 
 /**
  * Returns a dialogue string that is wrapped, where new lines are inserted to
  * where the words should break up in the dialogue box
+ * @param ctx - Context used to measure the text
  * @param dialogue - The dialogue text to wrap
  * @param dialogueType - The type of the dialogue for font size
  * @param lang - Language for the font type
  * @returns The wrapped dialogue
  */
-function wrapLines(dialogue: string, dialogueType: DialogueType, lang: string) {
-  const ctx = canvas.getContext("2d");
+function wrapLines(
+  ctx: Context2D,
+  dialogue: string,
+  dialogueType: DialogueType,
+  lang: string
+) {
   const textProp = textProperties[lang];
-
-  if (!ctx) {
-    return dialogue;
-  }
 
   // Determine the size of the font
   let fontSize = getTextFontSize(dialogueType, textProp);

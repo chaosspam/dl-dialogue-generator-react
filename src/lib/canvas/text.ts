@@ -1,5 +1,6 @@
 import { DialogueType, type Settings, type TextProperties } from "@/types/data";
 import textPropData from "@/data/text_properties.json";
+import type { Context2D } from "./renderer";
 
 const textProperties = textPropData as { [key: string]: TextProperties };
 
@@ -27,7 +28,7 @@ function stripFurigana(text: string) {
 function drawDialogueText(
   settings: Settings,
   dialogueType: DialogueType,
-  ctx: CanvasRenderingContext2D,
+  ctx: Context2D,
   lang: string
 ) {
   // Get text property and text to draw
@@ -125,7 +126,7 @@ function drawDialogueText(
  * @param startY - Starting y position to draw text from
  */
 function drawDialogueLine(
-  ctx: CanvasRenderingContext2D,
+  ctx: Context2D,
   lang: string,
   text: string,
   fontWeight: number | string,
@@ -172,7 +173,7 @@ function drawDialogueLine(
  * Rotates the context for the slanted intro text, pivoting on the right edge
  * of the canvas at the given y position
  */
-function applyIntroSlant(ctx: CanvasRenderingContext2D, y: number) {
+function applyIntroSlant(ctx: Context2D, y: number) {
   const x = ctx.canvas.width;
   ctx.translate(x, y);
   ctx.rotate(introSlant);
@@ -186,7 +187,7 @@ function applyIntroSlant(ctx: CanvasRenderingContext2D, y: number) {
  * @param speakerName - Text to draw
  */
 function drawSpeakerNameIntro(
-  ctx: CanvasRenderingContext2D,
+  ctx: Context2D,
   textProp: TextProperties,
   lang: string,
   speakerName: string
@@ -222,7 +223,7 @@ function drawSpeakerNameIntro(
  * @param text - Text to draw
  */
 function drawTitleIntro(
-  ctx: CanvasRenderingContext2D,
+  ctx: Context2D,
   textProp: TextProperties,
   lang: string,
   text: string

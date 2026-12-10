@@ -7,24 +7,18 @@ import Filters from "@/features/layers/Filters";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleUp, faThumbTack } from "@fortawesome/free-solid-svg-icons";
 
-import { drawDialogueScreen, canvas } from "@/lib/canvas/render";
-import { wrapLines } from "@/lib/canvas/wrap";
+import { DialogueRenderer } from "@/lib/canvas/renderer";
 
 import { DialogueType, Emotion, type Settings } from "@/types/data";
-import {
-  type FunctionComponent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type FunctionComponent, useEffect, useRef, useState } from "react";
 
 import i18n from "@/i18n/i18n.json";
 import { LanguageContext, useLanguage } from "@/i18n/language-context";
 import { useLayers } from "@/features/layers/useLayers";
 
 const App: FunctionComponent = () => {
-  const previewRef = useRef(null);
+  const previewRef = useRef<HTMLCanvasElement>(null);
+  const [renderer] = useState(() => new DialogueRenderer());
 
   const [language, changeLanguage] = useLanguage(i18n);
   const { layers, layerOperations } = useLayers(language.loc.layers);
@@ -42,18 +36,9 @@ const App: FunctionComponent = () => {
 
   const [canvasPinned, setCanvasPinned] = useState(false);
 
-  // Memoize draw call
-  const updateDraw = useCallback(() => {
-    if (previewRef && previewRef.current) {
-      drawDialogueScreen(settings, layers, previewRef.current);
-    } else {
-      drawDialogueScreen(settings, layers);
-    }
-  }, [settings, layers, previewRef]);
-
   useEffect(() => {
-    updateDraw();
-  }, [layers, settings, updateDraw]);
+    renderer.draw(settings, layers, previewRef.current ?? undefined);
+  }, [renderer, layers, settings]);
 
   function updateSettings(updated: Partial<Settings>) {
     setSettings((prevSettings) => Object.assign({}, prevSettings, updated));
@@ -70,9 +55,7 @@ const App: FunctionComponent = () => {
     const settingsLoc = language.loc.settings;
     downloadButton.innerText = settingsLoc.generating;
     try {
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/png")
-      );
+      const blob = await renderer.toBlob();
       if (blob === null) throw new Error("Failed to generate image");
       downloadButton.innerText = settingsLoc.download;
       let link = document.createElement("a");
@@ -120,7 +103,9 @@ const App: FunctionComponent = () => {
           settings={settings}
           updateSettings={updateSettings}
           downloadImage={downloadImage}
-          wrapLines={wrapLines}
+          wrapLines={(dialogue, dialogueType, lang) =>
+            renderer.wrapLines(dialogue, dialogueType, lang)
+          }
         />
       </section>
       <Footer changeLanguage={changeLanguage} />
