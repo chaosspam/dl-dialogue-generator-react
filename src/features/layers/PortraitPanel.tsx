@@ -1,6 +1,6 @@
 import "./PortraitPanel.scss";
 
-import { fetchJson, loadImage } from "@/lib/helper";
+import { loadImage } from "@/lib/image";
 import React, { useEffect, useState, useContext } from "react";
 import { LanguageContext } from "@/i18n/language-context";
 import type { LayerModifyProps } from "./LayersPanel";
@@ -280,8 +280,9 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
    */
   async function populatePortraitData() {
     try {
-      let response = await fetchJson(PORTRAIT_URL + "data/characters.json");
-      setResponse(response);
+      const res = await fetch(PORTRAIT_URL + "data/characters.json");
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      setResponse((await res.json()) as DLPortraitsCharacters);
     } catch (e) {
       console.error(`Failed to fetch portrait data from ${PORTRAIT_URL}: `, e);
     }

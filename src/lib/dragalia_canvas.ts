@@ -1,4 +1,4 @@
-import { loadImage } from "./helper";
+import { loadImage } from "./image";
 import {
   DialogueType,
   Emotion,
