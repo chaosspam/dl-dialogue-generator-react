@@ -168,7 +168,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
           const { cell, cols } = response.characters[drawOptions.id].atlas;
           const src = atlasUri(drawOptions.id);
           const face = eyesClosed ? group[1] : group[0];
-          const mouth = mouthOpen ? group[2] : group[3];
+          const mouth = mouthOpen ? group[3] : group[2];
           return (
             <button
               key={i}
