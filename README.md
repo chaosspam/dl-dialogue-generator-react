@@ -57,7 +57,7 @@ Other useful scripts
 
 ## Localization
 
-Localization data is stored in [src/data/i18n.json](src/data/i18n.json). If
+Localization data is stored in [src/i18n/i18n.json](src/i18n/i18n.json). If
 something looks wrong, let me know with a report in issues. PRs are welcome if
 you are able to contribute 🙏.
 
