@@ -28,7 +28,6 @@ export type DialogueType = (typeof DialogueType)[keyof typeof DialogueType];
 export interface Layer {
   name?: string;
   id?: number;
-  image: HTMLImageElement;
   src?: string;
   offsetX: number;
   offsetY: number;

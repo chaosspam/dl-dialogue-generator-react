@@ -1,14 +1,14 @@
 /**
- * Creates and returns the image element with given source
- * @param {string} src - source of the image
- * @returns {Promise} - resolves to the image element once it has loaded and decoded
+ * Fetches an image and decodes it into an ImageBitmap
+ * @param src - URL of the image, including blob: URLs
+ * @returns The decoded bitmap, ready to draw
  */
-async function loadImage(src: string): Promise<HTMLImageElement> {
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  img.src = src;
-  await img.decode();
-  return img;
+async function loadBitmap(src: string): Promise<ImageBitmap> {
+  const response = await fetch(src);
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}: ${src}`);
+  }
+  return createImageBitmap(await response.blob());
 }
 
-export { loadImage };
+export { loadBitmap };

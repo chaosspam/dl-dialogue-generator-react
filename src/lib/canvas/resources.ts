@@ -1,25 +1,45 @@
 import { DialogueType, Emotion, type Settings } from "@/types/data";
 import type { DrawRequest } from "./renderer";
-import { loadImage } from "./image";
+import { loadBitmap } from "./image";
 
 /**
- * Textures a draw needs, loaded and ready to paint.
- * A null texture is not used by the draw or failed to load, and is skipped.
+ * Images a draw needs, loaded and ready to paint.
+ * A null image is not used by the draw or failed to load, and is skipped.
  */
 export interface LoadedResources {
-  background: HTMLImageElement | null;
-  emotion: HTMLImageElement | null;
-  overlay: HTMLImageElement | null;
-  skip: HTMLImageElement | null;
+  background: ImageBitmap | null;
+  emotion: ImageBitmap | null;
+  overlay: ImageBitmap | null;
+  skip: ImageBitmap | null;
+  /** Bitmap for each layer, in the same order as the request's layers */
+  layers: (ImageBitmap | null)[];
 }
 
-type Constructor<T = unknown> = new (...args: any[]) => T;
+/**
+ * Lifetime of cached resources
+ */
+const CacheLifetime = {
+  /** Resources that are kept for the entire lifetime of the renderer */
+  Persistent: "persistent",
+  /** Resources that are kept while there is a reference to them */
+  WhileRef: "while-ref",
+} as const;
+type CacheLifetime = (typeof CacheLifetime)[keyof typeof CacheLifetime];
 
 /**
- * Loads and caches the textures, layer images and fonts that draws need
+ * Represents a cached resource along with its cache lifetime.
+ */
+interface Cache<T> {
+  resource: T;
+  lifetime: CacheLifetime;
+}
+
+/**
+ * Loads and caches the images and fonts that draws need
  */
 export class DrawResources {
-  private assets = new Map<Constructor, { [key: string]: unknown }>();
+  /** A set of images cached for the renderer's lifetime */
+  private cache = new Map<string, Cache<ImageBitmap>>();
 
   /**
    * Loads everything a draw request needs. Await this before painting.
@@ -29,51 +49,68 @@ export class DrawResources {
     const lang = settings.font;
 
     const textures = Promise.all([
-      this.loadResource(Image, backgroundUri(dialogueType)),
-      this.loadResource(Image, emotionUri(settings)),
-      this.loadResource(Image, overlayUri(dialogueType, lang)),
-      this.loadResource(Image, `/images/${"skip_" + lang}.png`),
-    ]);
-
-    const others = Promise.all([
-      // If a layer image has not loaded, wait for it to load
-      ...layers.map((layer) =>
-        layer.image.complete ? null : layer.image.decode()
+      this.loadCached(backgroundUri(dialogueType), CacheLifetime.Persistent),
+      this.loadCached(emotionUri(settings), CacheLifetime.Persistent),
+      this.loadCached(overlayUri(dialogueType, lang), CacheLifetime.Persistent),
+      this.loadCached(
+        `/images/${"skip_" + lang}.png`,
+        CacheLifetime.Persistent
       ),
-      document.fonts.load(`30px dragalialost_${lang}`),
     ]);
+    const layerImages = Promise.all(
+      layers.map((layer) => this.loadCached(layer.src, CacheLifetime.WhileRef))
+    );
+    const font = document.fonts.load(`30px dragalialost_${lang}`);
 
-    const [[background, emotion, overlay, skip]] = await Promise.all([
-      textures,
-      others,
-    ]);
+    const [[background, emotion, overlay, skip], layerBitmaps] =
+      await Promise.all([textures, layerImages, font]);
 
-    return { background, emotion, overlay, skip };
+    this.pruneUnused(layers.map((layer) => layer.src));
+
+    return { background, emotion, overlay, skip, layers: layerBitmaps };
   }
 
   /**
-   * Loads an image from uri, caching it after the first load.
-   * @param uri - URI of the image file, or null for none
+   * Loads an image from uri into the cache, reusing it if already loaded
+   * @param uri - URI of the image file, or null/undefined for none
    * @returns The image, or null if there is none or it failed to load
    */
-  private async loadResource<T>(ctor: Constructor<T>, uri: string | null) {
-    if (uri === null) return null;
+  private async loadCached(
+    uri: string | null | undefined,
+    lifetime: CacheLifetime
+  ) {
+    if (!uri) return null;
 
-    const pool = this.assets.get(ctor) ?? {};
-
-    switch (ctor) {
-      case Image:
-        try {
-          pool[uri] = await loadImage(uri);
-        } catch (error) {
-          console.error(`Failed to load image: ${uri}`, error);
-          return null;
-        }
+    const cached = this.cache.get(uri);
+    if (cached) {
+      // If cache lifetime is persistent, upgrade it to the new lifetime if necessary
+      if (lifetime === CacheLifetime.Persistent) {
+        cached.lifetime = lifetime;
+      }
+      return cached.resource;
     }
 
-    this.assets.set(ctor, pool);
+    try {
+      const bitmap = await loadBitmap(uri);
+      this.cache.set(uri, { resource: bitmap, lifetime });
+      return bitmap;
+    } catch (error) {
+      console.error(`Failed to load image: ${uri}`, error);
+      return null;
+    }
+  }
 
-    return pool[uri] as T | null;
+  /**
+   * Releases images that are no longer used.
+   */
+  private pruneUnused(inUse: (string | undefined)[]) {
+    for (const [uri, { lifetime, resource }] of this.cache) {
+      if (lifetime === CacheLifetime.Persistent) continue;
+      if (!inUse.includes(uri)) {
+        resource.close();
+        this.cache.delete(uri);
+      }
+    }
   }
 }
 

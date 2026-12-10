@@ -241,9 +241,6 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
             src={layer.src}
             alt="Layer"
             id={`img_${layer.id}`}
-            onLoad={(e) => {
-              updateLayer(layer.id, { image: e.currentTarget });
-            }}
             crossOrigin="anonymous"
           />
         </div>

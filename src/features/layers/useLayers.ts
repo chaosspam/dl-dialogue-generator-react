@@ -106,14 +106,11 @@ export function useLayers(loc: Language["loc"]["layers"]) {
 function newLayer(layerName: string, imgSrc: string): Layer {
   // Get a new id
   const layerId = getNewId();
-  const image = new Image();
-  image.src = imgSrc;
 
   // Create data for new layer
   let newLayer: Layer = {
     name: layerName,
     id: layerId,
-    image: image,
     src: imgSrc,
     offsetX: 0,
     offsetY: 0,

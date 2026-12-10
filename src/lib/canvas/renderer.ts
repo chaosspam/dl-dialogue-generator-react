@@ -100,15 +100,18 @@ export class DialogueRenderer {
     if (resources.background) ctx.drawImage(resources.background, 0, 0);
 
     // Draw Layers
-    for (const layer of layers) {
+    layers.forEach((layer, i) => {
+      const image = resources.layers[i];
+      if (!image) return;
       drawImageWithData(
         ctx,
+        image,
         canvasWidth / 2,
         canvasHeight / 2,
         layer,
         dialogueType === DialogueType.Intro
       );
-    }
+    });
 
     if (resources.emotion) drawEmotion(ctx, settings, resources.emotion);
 
@@ -133,13 +136,15 @@ export class DialogueRenderer {
 /**
  * Draws the image with given data
  * @param ctx - Context of the canvas to draw on
+ * @param image - Image to draw
  * @param centerX - Where to center the image's x position at
  * @param centerY - Where to center the image y position at
- * @param layer - Data of the image
+ * @param layer - Position and effects to draw the image with
  * @param dropShadow - Whether to draw a drop shadow behind the image
  */
 function drawImageWithData(
   ctx: Context2D,
+  image: ImageBitmap,
   centerX: number,
   centerY: number,
   layer: Layer,
@@ -151,8 +156,8 @@ function drawImageWithData(
   const scale = layer.scale !== undefined ? layer.scale : 1;
   const rotation = layer.rotation !== undefined ? layer.rotation : 0;
 
-  const width = layer.image.naturalWidth * scale;
-  const height = layer.image.naturalHeight * scale;
+  const width = image.width * scale;
+  const height = image.height * scale;
   const x = centerX - width / 2 + offsetX;
   const y = centerY - height / 2 + offsetY;
 
@@ -182,7 +187,7 @@ function drawImageWithData(
 
   ctx.translate(-centerX - offsetX, -centerY - offsetY);
 
-  ctx.drawImage(layer.image, x, y, width, height);
+  ctx.drawImage(image, x, y, width, height);
 
   // Restore original state
   ctx.restore();
@@ -193,19 +198,15 @@ function drawImageWithData(
  * @param ctx - Context of the canvas to draw on
  * @param image - Emotion balloon texture for the chosen side
  */
-function drawEmotion(
-  ctx: Context2D,
-  settings: Settings,
-  image: HTMLImageElement
-) {
+function drawEmotion(ctx: Context2D, settings: Settings, image: ImageBitmap) {
   drawImageWithData(
     ctx,
+    image,
     settings.emotionIsLeft
       ? emotionFromSide
       : ctx.canvas.width - emotionFromSide,
     emotionYPos,
     {
-      image,
       offsetX: settings.emotionOffsetX,
       offsetY: settings.emotionOffsetY,
       scale: 1,

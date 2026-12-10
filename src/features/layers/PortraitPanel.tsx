@@ -1,6 +1,6 @@
 import "./PortraitPanel.scss";
 
-import { loadImage } from "@/lib/canvas/image";
+import { loadBitmap } from "@/lib/canvas/image";
 import React, { useEffect, useState, useContext } from "react";
 import { LanguageContext } from "@/i18n/language-context";
 import type { LayerModifyProps } from "./LayersPanel";
@@ -363,8 +363,10 @@ async function drawPortraitAndRender(
   if (data === null) return;
   if (options === null) return;
 
-  const base = await loadImage(baseUri(options.id));
-  const atlas = await loadImage(atlasUri(options.id));
+  const [base, atlas] = await Promise.all([
+    loadBitmap(baseUri(options.id)),
+    loadBitmap(atlasUri(options.id)),
+  ]);
 
   const ctx = portraitCanvas.getContext("2d");
   if (ctx === null) return;
@@ -381,6 +383,8 @@ async function drawPortraitAndRender(
 
   ctx.drawImage(atlas, faceX, faceY, cell, cell, dstX, dstY, cell, cell);
   ctx.drawImage(atlas, mouthX, mouthY, cell, cell, dstX, dstY, cell, cell);
+  base.close();
+  atlas.close();
 
   const blob = await new Promise<Blob | null>((resolve) =>
     portraitCanvas.toBlob(resolve)
