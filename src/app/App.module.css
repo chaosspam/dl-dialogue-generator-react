@@ -1,4 +1,4 @@
-.toTop,
+.backToTop,
 .pin {
   display: none;
 
@@ -15,7 +15,7 @@
   border: none;
   border-radius: 50%;
 
-  text-decoration: none;
+  cursor: pointer;
 
   align-items: center;
   justify-content: center;
@@ -23,7 +23,7 @@
   font-size: 20px;
 }
 
-.toTop {
+.backToTop {
   right: 20px;
   bottom: 15px;
 }
@@ -153,7 +153,7 @@
     font-size: 0.75rem;
   }
 
-  .toTop,
+  .backToTop,
   .pin {
     display: flex;
   }

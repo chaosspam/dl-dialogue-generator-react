@@ -77,12 +77,8 @@ const App: FunctionComponent = () => {
           alt="Dialogue Generator Logo"
         />
         <div>
-          <h1 className={styles.title} id="top">
-            {language.loc.headtitle}
-          </h1>
-          <h2 className={styles.subtitle} id="top">
-            {language.loc.subtitle}
-          </h2>
+          <h1 className={styles.title}>{language.loc.headtitle}</h1>
+          <h2 className={styles.subtitle}>{language.loc.subtitle}</h2>
         </div>
       </header>
       <canvas
@@ -117,10 +113,13 @@ const App: FunctionComponent = () => {
         <FontAwesomeIcon icon={faThumbTack} />
         <span className="sr-only">Pin</span>
       </button>
-      <a href="#top" className={styles.toTop}>
+      <button
+        className={styles.backToTop}
+        onClick={() => window.scrollTo({ top: 0 })}
+      >
         <FontAwesomeIcon icon={faAngleUp} />
         <span className="sr-only">To Top</span>
-      </a>
+      </button>
       <Filters />
     </LanguageContext.Provider>
   );
