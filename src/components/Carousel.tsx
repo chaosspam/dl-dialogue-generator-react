@@ -37,7 +37,7 @@ export const Carousel: FunctionComponent<CarouselProps> = ({
       <button className="button" onClick={() => setIndex(prev())}>
         &lt;
       </button>
-      <div className={styles.imageContainer}>{backgroundImages}</div>
+      <div className={styles.container}>{backgroundImages}</div>
       <button className="button" onClick={() => setIndex(next())}>
         &gt;
       </button>
