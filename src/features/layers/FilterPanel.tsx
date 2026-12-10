@@ -1,6 +1,6 @@
 import SliderGroup from "@/components/SliderGroup";
-import { type FunctionComponent, useContext, useState } from "react";
-import { type Language, LanguageContext } from "@/i18n/language-context";
+import { type FunctionComponent, useState } from "react";
+import { type Language, useLanguage } from "@/i18n/language-context";
 import type { Layer, UpdateLayer } from "@/types/data";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilter } from "@fortawesome/free-solid-svg-icons";
@@ -85,8 +85,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
   layer,
   updateLayer,
 }) => {
-  const language = useContext(LanguageContext);
-  const loc = language.loc.layers;
+  const loc = useLanguage().loc.layers;
 
   const [filterType, setFilterType] = useState("");
   const [filterValue, setFilterValue] = useState<FilterValue[]>([]);

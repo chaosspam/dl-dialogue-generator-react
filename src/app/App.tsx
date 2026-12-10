@@ -12,20 +12,19 @@ import { DialogueRenderer } from "@/lib/canvas/renderer";
 import { DialogueType, Emotion, type Settings } from "@/types/data";
 import { type FunctionComponent, useEffect, useRef, useState } from "react";
 
-import i18n from "@/i18n/i18n.json";
-import { LanguageContext, useLanguage } from "@/i18n/language-context";
+import { useLanguage } from "@/i18n/language-context";
 import { useLayers } from "@/features/layers/useLayers";
 
 const App: FunctionComponent = () => {
   const previewRef = useRef<HTMLCanvasElement>(null);
   const [renderer] = useState(() => new DialogueRenderer());
 
-  const [language, changeLanguage] = useLanguage(i18n);
-  const { layers, layerOperations } = useLayers(language.loc.layers);
+  const { language, loc } = useLanguage();
+  const { layers, layerOperations } = useLayers(loc.layers);
 
   const [settings, setSettings] = useState<Settings>({
-    speaker: language.loc.settings.default.speaker,
-    dialogueText: language.loc.settings.default.dialogueText,
+    speaker: loc.settings.default.speaker,
+    dialogueText: loc.settings.default.dialogueText,
     dialogueType: DialogueType.Dialogue,
     font: language.code,
     emotion: Emotion.None,
@@ -52,7 +51,7 @@ const App: FunctionComponent = () => {
   ): Promise<void> {
     const downloadButton = e.currentTarget as HTMLButtonElement;
 
-    const settingsLoc = language.loc.settings;
+    const settingsLoc = loc.settings;
     downloadButton.innerText = settingsLoc.generating;
     try {
       const blob = await renderer.toBlob();
@@ -69,7 +68,7 @@ const App: FunctionComponent = () => {
   }
 
   return (
-    <LanguageContext.Provider value={language}>
+    <>
       <header className={styles.header}>
         <img
           className={styles.brand}
@@ -77,8 +76,8 @@ const App: FunctionComponent = () => {
           alt="Dialogue Generator Logo"
         />
         <div>
-          <h1 className={styles.title}>{language.loc.headtitle}</h1>
-          <h2 className={styles.subtitle}>{language.loc.subtitle}</h2>
+          <h1 className={styles.title}>{loc.headtitle}</h1>
+          <h2 className={styles.subtitle}>{loc.subtitle}</h2>
         </div>
       </header>
       <canvas
@@ -104,7 +103,7 @@ const App: FunctionComponent = () => {
           }
         />
       </section>
-      <Footer changeLanguage={changeLanguage} />
+      <Footer />
       <button
         className={styles.pin}
         onClick={() => setCanvasPinned(!canvasPinned)}
@@ -121,7 +120,7 @@ const App: FunctionComponent = () => {
         <span className="sr-only">To Top</span>
       </button>
       <Filters />
-    </LanguageContext.Provider>
+    </>
   );
 };
 

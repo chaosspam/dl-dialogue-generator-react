@@ -3,16 +3,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   type FunctionComponent,
   type MutableRefObject,
-  useContext,
   useEffect,
   useRef,
   useState,
 } from "react";
-import { LanguageContext } from "@/i18n/language-context";
+import { useLanguage } from "@/i18n/language-context";
 
 const VolumeSlider: FunctionComponent = () => {
   const [volume, setVolume] = useState(0);
-  const language = useContext(LanguageContext);
+  const { loc } = useLanguage();
   const audioSource: MutableRefObject<null | HTMLAudioElement> = useRef(null);
 
   const startPlaying = () => {
@@ -38,7 +37,7 @@ const VolumeSlider: FunctionComponent = () => {
   return (
     <div>
       <label>
-        <FontAwesomeIcon icon={faVolumeUp} /> {language.loc.layers.volume}
+        <FontAwesomeIcon icon={faVolumeUp} /> {loc.layers.volume}
       </label>
       <div className="input-group">
         <input

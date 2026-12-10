@@ -6,7 +6,7 @@ import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
 // import VolumeSlider from "./VolumeSlider";
 
-import { type FunctionComponent, type JSX, useContext, useState } from "react";
+import { type FunctionComponent, type JSX, useState } from "react";
 
 import {
   DndContext,
@@ -23,7 +23,7 @@ import {
 } from "@dnd-kit/sortable";
 import { restrictToWindowEdges, snapCenterToCursor } from "@dnd-kit/modifiers";
 
-import { LanguageContext } from "@/i18n/language-context";
+import { useLanguage } from "@/i18n/language-context";
 import type { Layer, UpdateLayer } from "@/types/data";
 import type { LayerOperations } from "./useLayers";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -227,8 +227,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
   active,
   panelButtons,
 }) => {
-  const language = useContext(LanguageContext);
-  const loc = language.loc.layers;
+  const loc = useLanguage().loc.layers;
   return (
     <div className={`${styles.tab} ${active ? styles.active : ""}`}>
       <div>
@@ -370,8 +369,7 @@ const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
   toggleBackground,
   openPrompt,
 }) => {
-  const language = useContext(LanguageContext);
-  const loc = language.loc.layers;
+  const loc = useLanguage().loc.layers;
   return (
     <>
       <button className="button delete" onClick={openPrompt}>

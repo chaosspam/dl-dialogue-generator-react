@@ -2,23 +2,16 @@ import styles from "./Footer.module.css";
 
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { type FunctionComponent, useContext } from "react";
-import { LanguageContext } from "@/i18n/language-context";
+import type { FunctionComponent } from "react";
+import { useLanguage } from "@/i18n/language-context";
 import { LanguageSelect } from "./LanguageSelect";
-import i18n from "@/i18n/i18n.json";
 
-const Footer: FunctionComponent<{
-  changeLanguage: (language: string) => void;
-}> = ({ changeLanguage }) => {
-  const language = useContext(LanguageContext);
+const Footer: FunctionComponent = () => {
+  const { loc } = useLanguage();
 
   return (
     <footer className={styles.footer}>
-      <LanguageSelect
-        i18n={i18n}
-        language={language}
-        changeLanguage={changeLanguage}
-      />
+      <LanguageSelect />
       <a href="https://ko-fi.com/N4N34N2U2" target="_blank" rel="noreferrer">
         <img
           width="95"
@@ -45,7 +38,7 @@ const Footer: FunctionComponent<{
         &nbsp;/&nbsp;
         {`v${__APP_VERSION__}`}
       </div>
-      <p className={styles.disclaimer}>{language.loc.footer.disclaimer}</p>
+      <p className={styles.disclaimer}>{loc.footer.disclaimer}</p>
     </footer>
   );
 };

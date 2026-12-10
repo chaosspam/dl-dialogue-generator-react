@@ -1,8 +1,8 @@
 import styles from "./PickerPanel.module.css";
 
 import { loadBitmap } from "@/lib/canvas/image";
-import React, { useEffect, useState, useContext } from "react";
-import { LanguageContext } from "@/i18n/language-context";
+import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/i18n/language-context";
 import type { LayerModifyProps } from "./LayersPanel";
 import type { UpdateLayer } from "@/types/data";
 import type { FunctionComponent } from "react";
@@ -68,8 +68,8 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
   activeLayer,
   updateLayer,
 }) => {
-  const language = useContext(LanguageContext);
-  const portraitLoc = language.loc.portrait;
+  const { language, loc } = useLanguage();
+  const portraitLoc = loc.portrait;
 
   const [response, setResponse] = useState<DLPortraitsCharacters | null>(null);
   const [drawOptions, setDrawOptions] = useState<PortraitDrawOptions | null>(

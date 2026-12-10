@@ -1,7 +1,7 @@
 import styles from "./PickerPanel.module.css";
 
-import { type FunctionComponent, useContext } from "react";
-import { LanguageContext } from "@/i18n/language-context";
+import type { FunctionComponent } from "react";
+import { useLanguage } from "@/i18n/language-context";
 import { Carousel, CarouselItem } from "@/components/Carousel";
 import type { LayerModifyProps } from "./LayersPanel";
 import type { UpdateLayer } from "@/types/data";
@@ -19,8 +19,7 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
   activeLayer,
   updateLayer,
 }) => {
-  const language = useContext(LanguageContext);
-  const loc = language.loc.background;
+  const loc = useLanguage().loc.background;
   const backgroundItems = getBackgroundItems(
     backgroundData.background,
     activeLayer,

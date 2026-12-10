@@ -1,5 +1,5 @@
-import React, { type FunctionComponent, useContext } from "react";
-import { LanguageContext } from "@/i18n/language-context";
+import React, { type FunctionComponent } from "react";
+import { useLanguage } from "@/i18n/language-context";
 import { DialogueType, Emotion, type Settings } from "@/types/data";
 
 import SliderGroup from "@/components/SliderGroup";
@@ -21,7 +21,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
   downloadImage,
   wrapLines,
 }) => {
-  const language = useContext(LanguageContext);
+  const { language } = useLanguage();
   const loc = language.loc.settings;
 
   function autoWrap() {
