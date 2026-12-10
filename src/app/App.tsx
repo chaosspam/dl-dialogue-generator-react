@@ -7,7 +7,8 @@ import Filters from "@/features/layers/Filters";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleUp, faThumbTack } from "@fortawesome/free-solid-svg-icons";
 
-import { drawDialogueScreen, wrapLines, canvas } from "@/lib/dragalia_canvas";
+import { drawDialogueScreen, canvas } from "@/lib/canvas/render";
+import { wrapLines } from "@/lib/canvas/wrap";
 
 import { DialogueType, Emotion, type Settings } from "@/types/data";
 import {

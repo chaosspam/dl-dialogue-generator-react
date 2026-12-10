@@ -1,6 +1,6 @@
 import "./PortraitPanel.scss";
 
-import { loadImage } from "@/lib/image";
+import { loadImage } from "@/lib/canvas/image";
 import React, { useEffect, useState, useContext } from "react";
 import { LanguageContext } from "@/i18n/language-context";
 import type { LayerModifyProps } from "./LayersPanel";
