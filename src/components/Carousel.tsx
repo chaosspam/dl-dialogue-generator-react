@@ -48,13 +48,15 @@ export const Carousel: FunctionComponent<CarouselProps> = ({
 interface CarouselItemProps {
   src: string;
   alt: string;
+  className?: string;
   onClick: React.MouseEventHandler<HTMLImageElement> | undefined;
 }
 
 export const CarouselItem: FunctionComponent<CarouselItemProps> = ({
   src,
   alt,
+  className,
   onClick,
 }) => {
-  return <img src={src} alt={alt} onClick={onClick} />;
+  return <img src={src} alt={alt} className={className} onClick={onClick} />;
 };

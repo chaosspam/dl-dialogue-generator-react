@@ -117,6 +117,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
             <button
               key={face}
               type="button"
+              className={`${styles.item} ${styles.part}`}
               aria-label={`Face part ${face}`}
               style={{
                 width: cell,
@@ -143,6 +144,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
             <button
               key={mouth}
               type="button"
+              className={`${styles.item} ${styles.part}`}
               aria-label={`Mouth part ${mouth}`}
               style={{
                 width: cell,
@@ -171,6 +173,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
             <button
               key={i}
               type="button"
+              className={`${styles.item} ${styles.part}`}
               aria-label={`Group ${i}`}
               style={{
                 position: "relative",
@@ -260,17 +263,17 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
         <>
           <label>Groups</label>
           <hr />
-          <div className={styles.imageContainer}>{groupItems}</div>
+          <div className={styles.container}>{groupItems}</div>
         </>
       ) : (
         <>
           <label>{portraitLoc.face}</label>
           <hr />
-          <div className={styles.imageContainer}>{faceParts}</div>
+          <div className={styles.container}>{faceParts}</div>
 
           <label>{portraitLoc.mouth}</label>
           <hr />
-          <div className={styles.imageContainer}>{mouthParts}</div>
+          <div className={styles.container}>{mouthParts}</div>
         </>
       )}
     </div>

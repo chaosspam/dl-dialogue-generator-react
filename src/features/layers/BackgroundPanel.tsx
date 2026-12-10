@@ -104,6 +104,7 @@ function getBackgroundItems(
         key={image.fileName}
         src={`${THUMB_URL}${image.fileName}.webp`}
         alt={image.fileName}
+        className={styles.item}
         onClick={onClick}
       />
     );

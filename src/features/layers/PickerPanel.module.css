@@ -17,7 +17,7 @@
   color: #6e9dfa;
 }
 
-.panel img {
+.item {
   width: 150px;
   height: 150px;
   margin: 2px;
@@ -29,11 +29,19 @@
   color: transparent;
 }
 
-.panel img:hover {
-  border: 3px solid rgb(118, 89, 245);
+.part {
+  /* We use content-box here so background-position doesn't shift */
+  box-sizing: content-box;
+  padding: 0;
+  /* Opaque, so neighboring cells of the sprite atlas don't show through */
+  border-color: #bbbbbb;
 }
 
-.imageContainer {
+.item:hover {
+  border-color: rgb(118, 89, 245);
+}
+
+.container {
   display: flex;
   flex-wrap: wrap;
   max-width: 474px;
