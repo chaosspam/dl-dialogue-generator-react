@@ -1,4 +1,4 @@
-import "./PortraitPanel.scss";
+import styles from "./PickerPanel.module.css";
 
 import { loadBitmap } from "@/lib/canvas/image";
 import React, { useEffect, useState, useContext } from "react";
@@ -215,7 +215,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
       : [];
 
   return (
-    <div id="portraitPanel">
+    <div className={styles.panel}>
       <h3>
         {portraitLoc.title}
         <a href="https://dlportraits.space/" target="_blank" rel="noreferrer">
@@ -260,17 +260,17 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
         <>
           <label>Groups</label>
           <hr />
-          <div className="image-container">{groupItems}</div>
+          <div className={styles.imageContainer}>{groupItems}</div>
         </>
       ) : (
         <>
           <label>{portraitLoc.face}</label>
           <hr />
-          <div className="image-container">{faceParts}</div>
+          <div className={styles.imageContainer}>{faceParts}</div>
 
           <label>{portraitLoc.mouth}</label>
           <hr />
-          <div className="image-container">{mouthParts}</div>
+          <div className={styles.imageContainer}>{mouthParts}</div>
         </>
       )}
     </div>

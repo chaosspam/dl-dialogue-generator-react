@@ -1,4 +1,4 @@
-import "./Footer.scss";
+import styles from "./Footer.module.css";
 
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -13,7 +13,7 @@ const Footer: FunctionComponent<{
   const language = useContext(LanguageContext);
 
   return (
-    <footer className="footer">
+    <footer className={styles.footer}>
       <LanguageSelect
         i18n={i18n}
         language={language}
@@ -34,7 +34,7 @@ const Footer: FunctionComponent<{
         />
       </a>
       <br />
-      <div className="footer__other-info">
+      <div className={styles.otherInfo}>
         <a
           href="https://github.com/chaosspam/dl-dialogue-generator-react"
           title="Github"
@@ -45,7 +45,7 @@ const Footer: FunctionComponent<{
         &nbsp;/&nbsp;
         {`v${__APP_VERSION__}`}
       </div>
-      <p className="footer__disclaimer">{language.loc.footer.disclaimer}</p>
+      <p className={styles.disclaimer}>{language.loc.footer.disclaimer}</p>
     </footer>
   );
 };

@@ -1,4 +1,4 @@
-import "./LayersPanel.scss";
+import styles from "./LayersPanel.module.css";
 import PortraitPanel from "./PortraitPanel";
 import BackgroundPanel from "./BackgroundPanel";
 import LayerDeletePrompt from "./LayerDeletePrompt";
@@ -139,11 +139,11 @@ export const LayersPanel: FunctionComponent<LayersPanelProps> = ({
       modifiers={[snapCenterToCursor, restrictToWindowEdges]}
     >
       <div>
-        <ul className="tab-bar">
+        <ul className={styles.tabBar}>
           <SortableContext items={items} strategy={rectSortingStrategy}>
             {tabs}
           </SortableContext>
-          <li onClick={addLayerDefault} id="addLayer">
+          <li onClick={addLayerDefault} className={styles.addLayer}>
             +
           </li>
         </ul>
@@ -207,7 +207,7 @@ const LayerTab: FunctionComponent<LayerTabProps> = ({
       {...listeners}
       {...attributes}
       id={`tab_${layer.id}`}
-      className={`${activeTab ? "active" : ""} ${isActive ? "dragging" : ""}`}
+      className={`${activeTab ? styles.active : ""} ${isActive ? styles.dragging : ""}`}
     >
       {layer.name ? layer.name.substring(0, 10) : ""}
     </li>
@@ -230,13 +230,13 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
   const language = useContext(LanguageContext);
   const loc = language.loc.layers;
   return (
-    <div className={`tab ${active ? "active" : ""}`}>
+    <div className={`${styles.tab} ${active ? styles.active : ""}`}>
       <div>
         <h2>
           <FontAwesomeIcon icon={faImage} /> {loc.layerImage}
         </h2>
         <label>{loc.recommendedSize}</label>
-        <div className="layer-panel__img-container">
+        <div className={styles.imgContainer}>
           <img
             src={layer.src}
             alt="Layer"

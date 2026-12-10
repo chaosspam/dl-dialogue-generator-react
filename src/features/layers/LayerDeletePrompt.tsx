@@ -1,6 +1,6 @@
 import { type FunctionComponent, useContext } from "react";
 import { LanguageContext } from "@/i18n/language-context";
-import "./LayerDeletePrompt.scss";
+import styles from "./LayerDeletePrompt.module.css";
 
 interface LayerDeletePromptProps {
   active: boolean;
@@ -16,7 +16,7 @@ const LayerDeletePrompt: FunctionComponent<LayerDeletePromptProps> = ({
   const language = useContext(LanguageContext);
 
   return (
-    <div className={`layer-delete-prompt ${active ? "" : "hidden"}`}>
+    <div className={`${styles.prompt} ${active ? "" : "hidden"}`}>
       <div>
         <p>{language.loc.deleteLayerConfirm}</p>
         <button

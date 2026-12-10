@@ -1,0 +1,24 @@
+.footer {
+  text-align: center;
+}
+
+.disclaimer {
+  margin: 5px 0;
+  font-size: 12px;
+}
+
+.otherInfo {
+  margin: 5px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  svg {
+    color: var(--dark);
+    font-size: 1.5rem;
+
+    &:hover {
+      color: var(--danger);
+    }
+  }
+}

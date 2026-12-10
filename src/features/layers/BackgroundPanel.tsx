@@ -1,3 +1,5 @@
+import styles from "./PickerPanel.module.css";
+
 import { type FunctionComponent, useContext } from "react";
 import { LanguageContext } from "@/i18n/language-context";
 import { Carousel, CarouselItem } from "@/components/Carousel";
@@ -41,7 +43,7 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
   );
 
   return (
-    <div id="backgroundPanel">
+    <div className={styles.panel}>
       <h3>
         {loc.title}
         <a

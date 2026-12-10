@@ -1,3 +1,5 @@
+import styles from "./Carousel.module.css";
+
 import { type FunctionComponent, type JSX, useState } from "react";
 
 interface CarouselProps {
@@ -31,11 +33,11 @@ export const Carousel: FunctionComponent<CarouselProps> = ({
   }
 
   return (
-    <div className="carousel">
+    <div className={styles.carousel}>
       <button className="button" onClick={() => setIndex(prev())}>
         &lt;
       </button>
-      <div className="image-container">{backgroundImages}</div>
+      <div className={styles.imageContainer}>{backgroundImages}</div>
       <button className="button" onClick={() => setIndex(next())}>
         &gt;
       </button>

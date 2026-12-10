@@ -1,0 +1,12 @@
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.imageContainer {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 474px;
+}

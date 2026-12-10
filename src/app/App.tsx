@@ -1,4 +1,4 @@
-import "./App.scss";
+import styles from "./App.module.css";
 
 import { LayersPanel } from "@/features/layers/LayersPanel";
 import SettingsPanel from "@/features/settings/SettingsPanel";
@@ -70,23 +70,23 @@ const App: FunctionComponent = () => {
 
   return (
     <LanguageContext.Provider value={language}>
-      <header className="header">
+      <header className={styles.header}>
         <img
-          className="header__brand"
+          className={styles.brand}
           src="/images/notice_l.png"
           alt="Dialogue Generator Logo"
         />
         <div>
-          <h1 className="header__title" id="top">
+          <h1 className={styles.title} id="top">
             {language.loc.headtitle}
           </h1>
-          <h2 className="header__subtitle" id="top">
+          <h2 className={styles.subtitle} id="top">
             {language.loc.subtitle}
           </h2>
         </div>
       </header>
       <canvas
-        className={`preview-canvas${canvasPinned ? " pinned" : ""}`}
+        className={`${styles.previewCanvas}${canvasPinned ? ` ${styles.pinned}` : ""}`}
         ref={previewRef}
         width="500"
         height="890"
@@ -96,8 +96,8 @@ const App: FunctionComponent = () => {
           downloadImage(e);
         }}
       ></canvas>
-      {canvasPinned && <div className="dummy"></div>}
-      <section className="edit-section">
+      {canvasPinned && <div className={styles.dummy}></div>}
+      <section className={styles.editSection}>
         <LayersPanel layers={layers} layerOperations={layerOperations} />
         <SettingsPanel
           settings={settings}
@@ -110,14 +110,14 @@ const App: FunctionComponent = () => {
       </section>
       <Footer changeLanguage={changeLanguage} />
       <button
-        className="fixed-btn--pin"
+        className={styles.pin}
         onClick={() => setCanvasPinned(!canvasPinned)}
         style={canvasPinned ? { backgroundColor: "#93b8ff" } : undefined}
       >
         <FontAwesomeIcon icon={faThumbTack} />
         <span className="sr-only">Pin</span>
       </button>
-      <a href="#top" className="fixed-btn--top">
+      <a href="#top" className={styles.toTop}>
         <FontAwesomeIcon icon={faAngleUp} />
         <span className="sr-only">To Top</span>
       </a>

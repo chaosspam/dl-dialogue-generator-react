@@ -4,7 +4,7 @@
   color: white;
 }
 
-.tab-bar {
+.tabBar {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
@@ -13,17 +13,14 @@
   margin: 0;
 }
 
-.tab-bar li {
+.tabBar li {
   padding: 0.5rem 0.75rem;
   margin: 0 4px 0 0;
   font-size: 0.95rem;
   border: none;
   border-radius: 5px 5px 0 0;
   background-color: rgb(27, 79, 121);
-  font-family:
-    "Lato", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁",
-    "Heiti TC", "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體",
-    "Microsoft JhengHei", sans-serif;
+  font-family: var(--content-font-family);
   color: white;
   text-decoration: none;
   cursor: pointer;
@@ -35,19 +32,19 @@
   overflow: hidden;
 }
 
-#addLayer {
+.tabBar li.addLayer {
   width: initial;
 }
 
-.tab-bar li:hover {
+.tabBar li:hover {
   background-color: rgb(118, 89, 245);
 }
 
-.tab-bar li.active {
+.tabBar li.active {
   background-color: rgb(41, 163, 126);
 }
 
-.tab-bar li.dragging {
+.tabBar li.dragging {
   border-radius: 5px;
   background-color: rgb(84, 104, 98);
   box-shadow: 5px 5px rgba(128, 128, 128, 0.25);
@@ -73,6 +70,14 @@
   color: white;
 }
 
+.tab input[type="range"]::-webkit-slider-thumb {
+  background: #eee;
+}
+
+.tab input[type="range"]::-moz-range-thumb {
+  background: #eee;
+}
+
 .tab img {
   max-height: 250px;
   margin-left: auto;
@@ -84,13 +89,13 @@
   margin: 0 1em;
 }
 
-.layer-panel__img-container {
+.imgContainer {
   max-width: 250px;
   max-height: 250px;
 }
 
 @media (max-width: 768px) {
-  .tab-bar li {
+  .tabBar li {
     box-sizing: border-box;
     padding: 7px 16px;
     margin: 0 2px 0 0;

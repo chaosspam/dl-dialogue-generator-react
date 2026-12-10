@@ -1,3 +1,5 @@
+import styles from "./LanguageSelect.module.css";
+
 import type { FunctionComponent } from "react";
 import type { Language } from "@/i18n/language-context";
 
@@ -16,7 +18,7 @@ export const LanguageSelect: FunctionComponent<LanguageSelectProps> = ({
     <select
       onChange={(e) => changeLanguage(e.target.value)}
       value={language ? language.code : ""}
-      className="language-select"
+      className={styles.languageSelect}
       aria-label="language select"
     >
       {Object.keys(i18n).map((k) => (
