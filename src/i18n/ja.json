@@ -1,0 +1,113 @@
+{
+  "code": "ja",
+  "bcp47": "ja-JP",
+  "nativeName": "日本語",
+  "loc": {
+    "title": "ドラガリアロストストーリー画面メーカー",
+    "headtitle": "ドラガリアロスト",
+    "subtitle": "ストーリー画面メーカー",
+    "auto": "画面に合う",
+    "noDeleteBaseLayer": "ベースレイヤーは削除できません!",
+    "deleteLayerConfirm": "レイヤーを削除しますか?",
+    "delete": "削除する",
+    "cancel": "キャンセル",
+    "layers": {
+      "default": {
+        "background": "背景",
+        "portrait": "イラスト"
+      },
+      "layer": "レイヤー",
+      "layerImage": "画像",
+      "recommendedSize": "(おすすめのサイズ: 750x1334)",
+      "deleteLayer": "レイヤーを削除",
+      "portrait": "イラスト",
+      "background": "背景",
+      "layerName": "レイヤー名",
+      "opacity": "不透明度",
+      "offsetX": "左右位置調整",
+      "offsetY": "上下位置調整",
+      "rotation": "回転",
+      "scale": "拡大・縮小",
+      "flipX": "左右反転",
+      "filter": {
+        "filter": "フィルタ",
+        "type": "フィルタータイプ",
+        "amount": "強さ",
+        "percentage": "%",
+        "offsetX": "オフセットX",
+        "offsetY": "オフセットY",
+        "color": "色",
+        "degree": "度",
+        "none": "なし",
+        "flashback": "思い出",
+        "blur": "ぼかし",
+        "brightness": "明るさ",
+        "contrast": "コントラスト",
+        "dropShadow": "ドロップシャドウ",
+        "grayscale": "グレースケール",
+        "hueRotate": "色相回転",
+        "invert": "色相反転",
+        "saturate": "彩度",
+        "sepia": "セピア"
+      },
+      "volume": "音量"
+    },
+    "portrait": {
+      "title": "立ち絵 (",
+      "link": "sh0wer1eeさんの立ち絵ビューアから",
+      "face": "目",
+      "mouth": "口"
+    },
+    "background": {
+      "title": "背景 (",
+      "link": "Dragalia Lost Wikiから",
+      "full": "全景",
+      "skybox": "空",
+      "cloud": "雲",
+      "overlay": "前景"
+    },
+    "settings": {
+      "autowrap": "おまかせ改行",
+      "default": {
+        "speaker": "フルル",
+        "dialogueText": "よーし、(夏){なつ}の(思){おも}い(出){で}をたくさん(作){つく}って、\n(絵){え}にしましょう！"
+      },
+      "speakerName": "キャラ名",
+      "dialogueText": "文章",
+      "dialogueType": "タイプ",
+      "stdialogue_dialogue": "会話",
+      "stdialogue_intro": "カットイン",
+      "stdialogue_caption": "タイトル",
+      "stdialogue_full": "フルアート",
+      "stdialogue_narration": "ナレーション",
+      "stdialogue_book": "本",
+      "font": "フォント",
+      "font_en": "英語",
+      "font_ja": "日本語",
+      "font_zh_tw": "中国語 (繁)",
+      "font_zh_cn": "中国語 (簡)",
+      "emotion": "吹き出し",
+      "emotion_none": "なし",
+      "emotion_anger": "怒り",
+      "emotion_bad": "モヤモヤ",
+      "emotion_exclamation": "感嘆符",
+      "emotion_heart": "ハート",
+      "emotion_inspiration": "ひらめき",
+      "emotion_note": "音符",
+      "emotion_notice": "注目",
+      "emotion_question": "疑問符",
+      "emotion_sleep": "ZZZ",
+      "emotion_sweat": "汗",
+      "emotion_side": "吹き出しの位置",
+      "left": "左",
+      "right": "右",
+      "emotion_x": "吹き出しの左右位置",
+      "emotion_y": "吹き出しの上下位置",
+      "download": "ダウンロード",
+      "generating": "LOADING..."
+    },
+    "footer": {
+      "disclaimer": "当サイトに記載されている写真・イラストの著作権はCygames/任天堂に帰属します"
+    }
+  }
+}

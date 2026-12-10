@@ -1,14 +1,18 @@
 import { createContext, useContext } from "react";
-import i18nData from "./i18n.json";
+import en from "./en.json";
+import zh_tw from "./zh_tw.json";
+import zh_cn from "./zh_cn.json";
+import ja from "./ja.json";
 
 export interface Language {
   code: string;
   bcp47: string;
   nativeName: string;
-  loc: typeof i18nData.en.loc;
+  loc: typeof en.loc;
 }
 
-export const languages: Record<string, Language> = i18nData;
+// Order here is the order shown in the language select
+export const languages: Record<string, Language> = { en, zh_tw, zh_cn, ja };
 
 export interface LanguageContextValue {
   language: Language;

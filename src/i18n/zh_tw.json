@@ -1,0 +1,113 @@
+{
+  "code": "zh_tw",
+  "bcp47": "zh-Hant-TW",
+  "nativeName": "繁體中文",
+  "loc": {
+    "title": "失落的龍絆對話畫面生成器",
+    "headtitle": "失落的龍絆",
+    "subtitle": "對話畫面生成器",
+    "auto": "符合畫面",
+    "noDeleteBaseLayer": "無法刪除基底圖層!",
+    "deleteLayerConfirm": "確定刪除此圖層?",
+    "delete": "删除",
+    "cancel": "取消",
+    "layers": {
+      "default": {
+        "background": "背景圖",
+        "portrait": "美術圖"
+      },
+      "layer": "圖層",
+      "layerImage": "圖片",
+      "recommendedSize": "(建議大小: 750x1334)",
+      "deleteLayer": "刪除圖層",
+      "portrait": "美術圖",
+      "background": "背景",
+      "layerName": "圖層名稱",
+      "opacity": "不透明度",
+      "offsetX": "左右調整",
+      "offsetY": "上下調整",
+      "rotation": "旋轉",
+      "scale": "放大/縮小",
+      "flipX": "水平翻轉",
+      "filter": {
+        "filter": "濾鏡",
+        "type": "濾鏡類型",
+        "amount": "強度",
+        "percentage": "強度",
+        "offsetX": "左右偏移",
+        "offsetY": "上下偏移",
+        "color": "顏色",
+        "degree": "度數",
+        "none": "無",
+        "flashback": "回憶",
+        "blur": "模糊",
+        "brightness": "亮度",
+        "contrast": "對比",
+        "dropShadow": "影子",
+        "grayscale": "灰階",
+        "hueRotate": "顏色偏移",
+        "invert": "反相",
+        "saturate": "飽和",
+        "sepia": "懷舊"
+      },
+      "volume": "音量"
+    },
+    "portrait": {
+      "title": "美術圖 (以 ",
+      "link": "sh0wer1ee大神的美術圖生成器提供",
+      "face": "臉部",
+      "mouth": "嘴部"
+    },
+    "background": {
+      "title": "背景圖 (由 ",
+      "link": "Dragalia Lost Wiki 提供",
+      "full": "全景",
+      "skybox": "天空",
+      "cloud": "雲",
+      "overlay": "前景"
+    },
+    "settings": {
+      "autowrap": "自動換行",
+      "default": {
+        "speaker": "芙露璐",
+        "dialogueText": "好～人家要創造好多夏天的回憶，\n然後把它們全部用畫記錄下來！"
+      },
+      "speakerName": "角色名稱",
+      "dialogueText": "對話內容",
+      "dialogueType": "對話類型",
+      "stdialogue_dialogue": "一般",
+      "stdialogue_intro": "進場",
+      "stdialogue_caption": "標題",
+      "stdialogue_full": "全螢幕",
+      "stdialogue_narration": "敘述",
+      "stdialogue_book": "書",
+      "font": "字型",
+      "font_en": "英文",
+      "font_ja": "日文",
+      "font_zh_tw": " 繁體中文",
+      "font_zh_cn": "簡體中文",
+      "emotion": "表情",
+      "emotion_none": "無",
+      "emotion_anger": "生氣",
+      "emotion_bad": "煩惱",
+      "emotion_exclamation": "驚嘆",
+      "emotion_heart": "愛心",
+      "emotion_inspiration": "靈感",
+      "emotion_note": "音符",
+      "emotion_notice": "注意",
+      "emotion_question": "問號",
+      "emotion_sleep": "睡覺",
+      "emotion_sweat": "汗",
+      "emotion_side": "位置",
+      "left": "左",
+      "right": "右",
+      "emotion_x": "表情左右調整",
+      "emotion_y": "表情上下調整",
+      "download": "下載",
+      "generating": "圖片生成中..."
+    },
+    "footer": {
+      "disclaimer": "角色/圖像均為Cygames/任天堂所有 "
+    }
+  }
+}
