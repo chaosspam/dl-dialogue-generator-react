@@ -238,7 +238,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <div className={styles.imgContainer}>
           <img
             src={layer.src}
-            alt="Layer"
+            alt={loc.image.label}
             id={`img_${layer.id}`}
             crossOrigin="anonymous"
           />

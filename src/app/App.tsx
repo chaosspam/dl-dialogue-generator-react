@@ -73,7 +73,7 @@ const App: FunctionComponent = () => {
         <img
           className={styles.brand}
           src="/images/notice_l.png"
-          alt="Dialogue Generator Logo"
+          alt={loc.app.logoAlt}
         />
         <div>
           <h1 className={styles.title}>{loc.app.header.title}</h1>
@@ -85,7 +85,7 @@ const App: FunctionComponent = () => {
         ref={previewRef}
         width="500"
         height="890"
-        title="Right click to save"
+        title={loc.app.saveHint}
         onContextMenu={(e) => {
           e.preventDefault();
           downloadImage(e);
@@ -110,14 +110,14 @@ const App: FunctionComponent = () => {
         style={canvasPinned ? { backgroundColor: "#93b8ff" } : undefined}
       >
         <FontAwesomeIcon icon={faThumbTack} />
-        <span className="sr-only">Pin</span>
+        <span className="sr-only">{loc.app.pin}</span>
       </button>
       <button
         className={styles.backToTop}
         onClick={() => window.scrollTo({ top: 0 })}
       >
         <FontAwesomeIcon icon={faAngleUp} />
-        <span className="sr-only">To Top</span>
+        <span className="sr-only">{loc.app.toTop}</span>
       </button>
       <Filters />
     </>

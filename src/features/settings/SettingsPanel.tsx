@@ -51,7 +51,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
         <label>{loc.speakerName}</label>
         <input
           type="text"
-          placeholder="Speaker Name"
+          placeholder={loc.speakerName}
           id="name"
           value={settings.speaker}
           onChange={(e) => updateSettings({ speaker: e.target.value })}

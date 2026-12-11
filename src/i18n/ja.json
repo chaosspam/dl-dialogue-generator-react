@@ -8,7 +8,11 @@
       "header": {
         "title": "ドラガリアロスト",
         "subtitle": "ストーリー画面メーカー"
-      }
+      },
+      "logoAlt": "ストーリー画面メーカーのロゴ",
+      "saveHint": "右クリックで保存",
+      "pin": "固定",
+      "toTop": "トップへ戻る"
     },
     "layers": {
       "defaultNames": {
@@ -64,13 +68,18 @@
           "blur": "ぼかし",
           "color": "色",
           "degree": "度"
-        }
+        },
+        "save": "保存"
       },
       "portrait": {
         "title": "立ち絵 ({link}から)",
         "link": "sh0wer1eeさんの立ち絵ビューア",
         "face": "目",
-        "mouth": "口"
+        "mouth": "口",
+        "useGroups": "グループを使用",
+        "mouthOpen": "口を開ける",
+        "eyesClosed": "目を閉じる",
+        "groups": "グループ"
       },
       "background": {
         "title": "背景 ({link}から)",
@@ -134,7 +143,8 @@
       "generating": "LOADING..."
     },
     "footer": {
-      "disclaimer": "当サイトに記載されている写真・イラストの著作権はCygames/任天堂に帰属します"
+      "disclaimer": "当サイトに記載されている写真・イラストの著作権はCygames/任天堂に帰属します",
+      "languageSelect": "言語"
     }
   }
 }

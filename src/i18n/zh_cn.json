@@ -8,7 +8,11 @@
       "header": {
         "title": "失落的龙约",
         "subtitle": "对话画面生成器"
-      }
+      },
+      "logoAlt": "对话生成器标志",
+      "saveHint": "右键点击以保存",
+      "pin": "固定",
+      "toTop": "回到顶部"
     },
     "layers": {
       "defaultNames": {
@@ -64,13 +68,18 @@
           "blur": "模煳",
           "color": "颜色",
           "degree": "度数"
-        }
+        },
+        "save": "保存"
       },
       "portrait": {
         "title": "美术图 (以 {link}提供)",
         "link": "sh0wer1ee大佬的美术图生成器",
         "face": "脸部",
-        "mouth": "嘴部"
+        "mouth": "嘴部",
+        "useGroups": "使用组合",
+        "mouthOpen": "张嘴",
+        "eyesClosed": "闭眼",
+        "groups": "组合"
       },
       "background": {
         "title": "背景图 (由 {link} 提供)",
@@ -134,7 +143,8 @@
       "generating": "图片生成中..."
     },
     "footer": {
-      "disclaimer": "角色/图像均为Cygames/任天堂所有 "
+      "disclaimer": "角色/图像均为Cygames/任天堂所有 ",
+      "languageSelect": "语言"
     }
   }
 }

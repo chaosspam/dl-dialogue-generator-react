@@ -8,7 +8,11 @@
       "header": {
         "title": "失落的龍絆",
         "subtitle": "對話畫面生成器"
-      }
+      },
+      "logoAlt": "對話生成器標誌",
+      "saveHint": "右鍵點擊以儲存",
+      "pin": "固定",
+      "toTop": "回到頂部"
     },
     "layers": {
       "defaultNames": {
@@ -64,13 +68,18 @@
           "blur": "模糊",
           "color": "顏色",
           "degree": "度數"
-        }
+        },
+        "save": "儲存"
       },
       "portrait": {
         "title": "美術圖 (以 {link}提供)",
         "link": "sh0wer1ee大神的美術圖生成器",
         "face": "臉部",
-        "mouth": "嘴部"
+        "mouth": "嘴部",
+        "useGroups": "使用組合",
+        "mouthOpen": "張嘴",
+        "eyesClosed": "閉眼",
+        "groups": "組合"
       },
       "background": {
         "title": "背景圖 (由 {link} 提供)",
@@ -134,7 +143,8 @@
       "generating": "圖片生成中..."
     },
     "footer": {
-      "disclaimer": "角色/圖像均為Cygames/任天堂所有 "
+      "disclaimer": "角色/圖像均為Cygames/任天堂所有 ",
+      "languageSelect": "語言"
     }
   }
 }

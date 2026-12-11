@@ -244,7 +244,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
       />
       <datalist id="portraitList">{options}</datalist>
       <br />
-      <label>Use Groups</label>
+      <label>{portraitLoc.useGroups}</label>
       <input
         type="checkbox"
         checked={useGroups}
@@ -253,13 +253,13 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
       <br />
       {useGroups && (
         <>
-          <label>Mouth Open</label>
+          <label>{portraitLoc.mouthOpen}</label>
           <input
             type="checkbox"
             checked={mouthOpen}
             onChange={(e) => setMouthOpen(e.target.checked)}
           />
-          <label>Eyes Closed</label>
+          <label>{portraitLoc.eyesClosed}</label>
           <input
             type="checkbox"
             checked={eyesClosed}
@@ -271,7 +271,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
 
       {useGroups ? (
         <>
-          <label>Groups</label>
+          <label>{portraitLoc.groups}</label>
           <hr />
           <div className={styles.container}>{groupItems}</div>
         </>

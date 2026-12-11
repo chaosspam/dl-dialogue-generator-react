@@ -289,7 +289,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
             }
           })}
           <button className="button" onClick={hidePanel}>
-            Save
+            {loc.filter.save}
           </button>
         </div>
       )}

@@ -60,7 +60,7 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
           }}
         />
       </h3>
-            <div>
+      <div>
         <label>{loc.full}</label>
         <hr />
         <Carousel items={backgroundItems} carouselSize={CAROUSEL_SIZE} />

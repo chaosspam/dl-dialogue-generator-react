@@ -8,7 +8,11 @@
       "header": {
         "title": "Dragalia Lost",
         "subtitle": "Dialogue Screen Generator"
-      }
+      },
+      "logoAlt": "Dialogue Generator Logo",
+      "saveHint": "Right click to save",
+      "pin": "Pin",
+      "toTop": "To Top"
     },
     "layers": {
       "defaultNames": {
@@ -64,13 +68,18 @@
           "blur": "Blur",
           "color": "Color",
           "degree": "Degree"
-        }
+        },
+        "save": "Save"
       },
       "portrait": {
         "title": "Character (Powered by {link})",
         "link": "sh0wer1ee's Portrait Viewer",
         "face": "Facial Expression",
-        "mouth": "Mouth Expression"
+        "mouth": "Mouth Expression",
+        "useGroups": "Use Groups",
+        "mouthOpen": "Mouth Open",
+        "eyesClosed": "Eyes Closed",
+        "groups": "Groups"
       },
       "background": {
         "title": "Background Art (From {link})",
@@ -134,7 +143,8 @@
       "generating": "Generating Image..."
     },
     "footer": {
-      "disclaimer": "All characters/images belong to Cygames and Nintendo"
+      "disclaimer": "All characters/images belong to Cygames and Nintendo",
+      "languageSelect": "Language"
     }
   }
 }
