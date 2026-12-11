@@ -67,14 +67,14 @@
         }
       },
       "portrait": {
-        "title": "立ち絵 (",
-        "link": "sh0wer1eeさんの立ち絵ビューアから",
+        "title": "立ち絵 ({link}から)",
+        "link": "sh0wer1eeさんの立ち絵ビューア",
         "face": "目",
         "mouth": "口"
       },
       "background": {
-        "title": "背景 (",
-        "link": "Dragalia Lost Wikiから",
+        "title": "背景 ({link}から)",
+        "link": "Dragalia Lost Wiki",
         "full": "全景",
         "skybox": "空",
         "cloud": "雲",

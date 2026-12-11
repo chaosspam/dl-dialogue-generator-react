@@ -67,14 +67,14 @@
         }
       },
       "portrait": {
-        "title": "美术图 (以 ",
-        "link": "sh0wer1ee大佬的美术图生成器提供",
+        "title": "美术图 (以 {link}提供)",
+        "link": "sh0wer1ee大佬的美术图生成器",
         "face": "脸部",
         "mouth": "嘴部"
       },
       "background": {
-        "title": "背景图 (由 ",
-        "link": "Dragalia Lost Wiki 提供",
+        "title": "背景图 (由 {link} 提供)",
+        "link": "Dragalia Lost Wiki",
         "full": "全景",
         "skybox": "天空",
         "cloud": "云",

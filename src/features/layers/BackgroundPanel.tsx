@@ -2,6 +2,7 @@ import styles from "./PickerPanel.module.css";
 
 import type { FunctionComponent } from "react";
 import { useLanguage } from "@/i18n/language-context";
+import { LocText } from "@/i18n/LocText";
 import { Carousel, CarouselItem } from "@/components/Carousel";
 import type { LayerModifyProps } from "./LayersPanel";
 import type { UpdateLayer } from "@/types/data";
@@ -44,15 +45,20 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
   return (
     <div className={styles.panel}>
       <h3>
-        {loc.title}
-        <a
-          href="https://dragalialost.wiki/w/Category:Background_Art"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {loc.link}
-        </a>
-        )
+        <LocText
+          text={loc.title}
+          values={{
+            link: (
+              <a
+                href="https://dragalialost.wiki/w/Category:Background_Art"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {loc.link}
+              </a>
+            ),
+          }}
+        />
       </h3>
       <h3>
         <a href="tagger.html">Help me tag background images!</a>

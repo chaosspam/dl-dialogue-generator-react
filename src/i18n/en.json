@@ -67,13 +67,13 @@
         }
       },
       "portrait": {
-        "title": "Character (Powered by ",
+        "title": "Character (Powered by {link})",
         "link": "sh0wer1ee's Portrait Viewer",
         "face": "Facial Expression",
         "mouth": "Mouth Expression"
       },
       "background": {
-        "title": "Background Art (From ",
+        "title": "Background Art (From {link})",
         "link": "Dragalia Lost Wiki",
         "full": "Full",
         "skybox": "Skybox",

@@ -3,6 +3,7 @@ import styles from "./PickerPanel.module.css";
 import { loadBitmap } from "@/lib/canvas/image";
 import React, { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
+import { LocText } from "@/i18n/LocText";
 import type { LayerModifyProps } from "./LayersPanel";
 import type { UpdateLayer } from "@/types/data";
 import type { FunctionComponent } from "react";
@@ -220,11 +221,20 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
   return (
     <div className={styles.panel}>
       <h3>
-        {portraitLoc.title}
-        <a href="https://dlportraits.space/" target="_blank" rel="noreferrer">
-          {portraitLoc.link}
-        </a>
-        )
+        <LocText
+          text={portraitLoc.title}
+          values={{
+            link: (
+              <a
+                href="https://dlportraits.space/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {portraitLoc.link}
+              </a>
+            ),
+          }}
+        />
       </h3>
       <input
         type="text"
