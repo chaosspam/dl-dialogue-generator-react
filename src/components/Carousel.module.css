@@ -5,6 +5,10 @@
   width: 100%;
 }
 
+.arrow {
+  cursor: pointer;
+}
+
 .container {
   display: flex;
   flex-wrap: wrap;

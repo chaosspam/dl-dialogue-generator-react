@@ -1,4 +1,8 @@
 import styles from "./Carousel.module.css";
+import arrow_prev_off from "@/assets/arrow_prev_off.png";
+import arrow_next_off from "@/assets/arrow_next_off.png";
+import arrow_prev_on from "@/assets/arrow_prev_on.png";
+import arrow_next_on from "@/assets/arrow_next_on.png";
 
 import { type FunctionComponent, type JSX, useState } from "react";
 
@@ -12,6 +16,8 @@ export const Carousel: FunctionComponent<CarouselProps> = ({
   carouselSize,
 }) => {
   const [index, setIndex] = useState(0);
+  const [leftOver, setLeftOver] = useState(false);
+  const [rightOver, setRightOver] = useState(false);
 
   const backgroundImages = items.slice(index, index + carouselSize);
 
@@ -34,13 +40,25 @@ export const Carousel: FunctionComponent<CarouselProps> = ({
 
   return (
     <div className={styles.carousel}>
-      <button className="button" onClick={() => setIndex(prev())}>
-        &lt;
-      </button>
+      <img
+        className={styles.arrow}
+        role="button"
+        onClick={() => setIndex(prev())}
+        onMouseEnter={() => setLeftOver(true)}
+        onMouseLeave={() => setLeftOver(false)}
+        src={leftOver ? arrow_prev_on : arrow_prev_off}
+        alt="Previous"
+      />
       <div className={styles.container}>{backgroundImages}</div>
-      <button className="button" onClick={() => setIndex(next())}>
-        &gt;
-      </button>
+      <img
+        className={styles.arrow}
+        role="button"
+        onClick={() => setIndex(next())}
+        onMouseEnter={() => setRightOver(true)}
+        onMouseLeave={() => setRightOver(false)}
+        src={rightOver ? arrow_next_on : arrow_next_off}
+        alt="Next"
+      />
     </div>
   );
 };
