@@ -60,10 +60,7 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
           }}
         />
       </h3>
-      <h3>
-        <a href="tagger.html">Help me tag background images!</a>
-      </h3>
-      <div>
+            <div>
         <label>{loc.full}</label>
         <hr />
         <Carousel items={backgroundItems} carouselSize={CAROUSEL_SIZE} />

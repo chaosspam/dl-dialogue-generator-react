@@ -3,6 +3,5 @@
   "printWidth": 80,
   "proseWrap": "always",
   "trailingComma": "es5",
-  "sortPackageJson": false,
-  "ignorePatterns": ["public/tagger.html"]
+  "sortPackageJson": false
 }
