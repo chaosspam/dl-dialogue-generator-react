@@ -13,12 +13,12 @@ const LayerDeletePrompt: FunctionComponent<LayerDeletePromptProps> = ({
   removeLayer,
   closePrompt,
 }) => {
-  const { loc } = useLanguage();
+  const loc = useLanguage().loc.layers.deletePrompt;
 
   return (
     <div className={`${styles.prompt} ${active ? "" : "hidden"}`}>
       <div>
-        <p>{loc.deleteLayerConfirm}</p>
+        <p>{loc.message}</p>
         <button
           className="button delete"
           onClick={() => {
@@ -26,7 +26,7 @@ const LayerDeletePrompt: FunctionComponent<LayerDeletePromptProps> = ({
             closePrompt();
           }}
         >
-          {loc.delete}
+          {loc.confirm}
         </button>
         <button className="button" onClick={closePrompt}>
           {loc.cancel}

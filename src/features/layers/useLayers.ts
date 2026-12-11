@@ -18,8 +18,8 @@ let layerId = 0;
  */
 export function useLayers(loc: Language["loc"]["layers"]) {
   const [layers, setLayers] = useState<Layer[]>(() => [
-    newLayer(loc.default.background, "images/exampleBackground.png"),
-    newLayer(loc.default.portrait, "images/examplePortrait.png"),
+    newLayer(loc.defaultNames.background, "images/exampleBackground.png"),
+    newLayer(loc.defaultNames.portrait, "images/examplePortrait.png"),
   ]);
 
   /**
@@ -27,7 +27,7 @@ export function useLayers(loc: Language["loc"]["layers"]) {
    */
   function addLayerDefault(): Layer {
     return addLayer(
-      `${loc.layer} ${layers.length + 1}`,
+      `${loc.newLayer} ${layers.length + 1}`,
       "images/examplePortrait.png"
     );
   }

@@ -69,7 +69,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
   updateLayer,
 }) => {
   const { language, loc } = useLanguage();
-  const portraitLoc = loc.portrait;
+  const portraitLoc = loc.layers.portrait;
 
   const [response, setResponse] = useState<DLPortraitsCharacters | null>(null);
   const [drawOptions, setDrawOptions] = useState<PortraitDrawOptions | null>(

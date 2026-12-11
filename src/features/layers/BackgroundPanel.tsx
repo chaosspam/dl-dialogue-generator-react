@@ -19,7 +19,7 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
   activeLayer,
   updateLayer,
 }) => {
-  const loc = useLanguage().loc.background;
+  const loc = useLanguage().loc.layers.background;
   const backgroundItems = getBackgroundItems(
     backgroundData.background,
     activeLayer,

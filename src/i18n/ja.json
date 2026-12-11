@@ -3,71 +3,86 @@
   "bcp47": "ja-JP",
   "nativeName": "日本語",
   "loc": {
-    "title": "ドラガリアロストストーリー画面メーカー",
-    "headtitle": "ドラガリアロスト",
-    "subtitle": "ストーリー画面メーカー",
-    "auto": "画面に合う",
-    "noDeleteBaseLayer": "ベースレイヤーは削除できません!",
-    "deleteLayerConfirm": "レイヤーを削除しますか?",
-    "delete": "削除する",
-    "cancel": "キャンセル",
+    "app": {
+      "title": "ドラガリアロストストーリー画面メーカー",
+      "header": {
+        "title": "ドラガリアロスト",
+        "subtitle": "ストーリー画面メーカー"
+      }
+    },
     "layers": {
-      "default": {
+      "defaultNames": {
         "background": "背景",
         "portrait": "イラスト"
       },
-      "layer": "レイヤー",
-      "layerImage": "画像",
-      "recommendedSize": "(おすすめのサイズ: 750x1334)",
-      "deleteLayer": "レイヤーを削除",
-      "portrait": "イラスト",
-      "background": "背景",
-      "layerName": "レイヤー名",
+      "newLayer": "レイヤー",
+      "image": {
+        "label": "画像",
+        "recommendedSize": "(おすすめのサイズ: 750x1334)"
+      },
+      "name": "レイヤー名",
       "opacity": "不透明度",
       "offsetX": "左右位置調整",
       "offsetY": "上下位置調整",
       "rotation": "回転",
       "scale": "拡大・縮小",
       "flipX": "左右反転",
-      "filter": {
-        "filter": "フィルタ",
-        "type": "フィルタータイプ",
-        "amount": "強さ",
-        "percentage": "%",
-        "offsetX": "オフセットX",
-        "offsetY": "オフセットY",
-        "color": "色",
-        "degree": "度",
-        "none": "なし",
-        "flashback": "思い出",
-        "blur": "ぼかし",
-        "brightness": "明るさ",
-        "contrast": "コントラスト",
-        "dropShadow": "ドロップシャドウ",
-        "grayscale": "グレースケール",
-        "hueRotate": "色相回転",
-        "invert": "色相反転",
-        "saturate": "彩度",
-        "sepia": "セピア"
+      "volume": "音量",
+      "panelButtons": {
+        "delete": "レイヤーを削除",
+        "portrait": "イラスト",
+        "background": "背景"
       },
-      "volume": "音量"
-    },
-    "portrait": {
-      "title": "立ち絵 (",
-      "link": "sh0wer1eeさんの立ち絵ビューアから",
-      "face": "目",
-      "mouth": "口"
-    },
-    "background": {
-      "title": "背景 (",
-      "link": "Dragalia Lost Wikiから",
-      "full": "全景",
-      "skybox": "空",
-      "cloud": "雲",
-      "overlay": "前景"
+      "deletePrompt": {
+        "message": "レイヤーを削除しますか?",
+        "confirm": "削除する",
+        "cancel": "キャンセル"
+      },
+      "filter": {
+        "label": "フィルタ",
+        "type": {
+          "label": "フィルタータイプ",
+          "options": {
+            "none": "なし",
+            "flashback": "思い出",
+            "blur": "ぼかし",
+            "brightness": "明るさ",
+            "contrast": "コントラスト",
+            "dropShadow": "ドロップシャドウ",
+            "grayscale": "グレースケール",
+            "hueRotate": "色相回転",
+            "invert": "色相反転",
+            "saturate": "彩度",
+            "sepia": "セピア"
+          }
+        },
+        "params": {
+          "amount": "強さ",
+          "percentage": "%",
+          "offsetX": "オフセットX",
+          "offsetY": "オフセットY",
+          "blur": "ぼかし",
+          "color": "色",
+          "degree": "度"
+        }
+      },
+      "portrait": {
+        "title": "立ち絵 (",
+        "link": "sh0wer1eeさんの立ち絵ビューアから",
+        "face": "目",
+        "mouth": "口"
+      },
+      "background": {
+        "title": "背景 (",
+        "link": "Dragalia Lost Wikiから",
+        "full": "全景",
+        "skybox": "空",
+        "cloud": "雲",
+        "overlay": "前景"
+      }
     },
     "settings": {
-      "autowrap": "おまかせ改行",
+      "autoWrap": "おまかせ改行",
       "default": {
         "speaker": "フルル",
         "dialogueText": "よーし、(夏){なつ}の(思){おも}い(出){で}をたくさん(作){つく}って、\n(絵){え}にしましょう！"

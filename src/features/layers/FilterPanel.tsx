@@ -27,25 +27,36 @@ const parameterInfo: Record<
   },
 };
 
+type FilterLoc = Language["loc"]["layers"]["filter"];
+type FilterType = Exclude<keyof FilterLoc["type"]["options"], "none">;
+
 interface FilterArgument {
+  /** CSS function name, or the full CSS value for filters without arguments */
+  cssName: string;
   arguments?: {
-    name: keyof Language["loc"]["layers"]["filter"];
+    name: keyof FilterLoc["params"];
     type: string;
   }[];
 }
 
-const filterArguments: Record<string, FilterArgument> = {
-  flashback: {},
+const filterArguments: Record<FilterType, FilterArgument> = {
+  flashback: {
+    cssName: "url(#flashback)",
+  },
   blur: {
+    cssName: "blur",
     arguments: [{ name: "amount", type: "length" }],
   },
   brightness: {
+    cssName: "brightness",
     arguments: [{ name: "percentage", type: "percentage" }],
   },
   contrast: {
+    cssName: "contrast",
     arguments: [{ name: "percentage", type: "percentage" }],
   },
-  "drop-shadow": {
+  dropShadow: {
+    cssName: "drop-shadow",
     arguments: [
       { name: "offsetX", type: "length" },
       { name: "offsetY", type: "length" },
@@ -54,21 +65,28 @@ const filterArguments: Record<string, FilterArgument> = {
     ],
   },
   grayscale: {
+    cssName: "grayscale",
     arguments: [{ name: "percentage", type: "percentage" }],
   },
-  "hue-rotate": {
+  hueRotate: {
+    cssName: "hue-rotate",
     arguments: [{ name: "degree", type: "degree" }],
   },
   invert: {
+    cssName: "invert",
     arguments: [{ name: "percentage", type: "percentage" }],
   },
   saturate: {
+    cssName: "saturate",
     arguments: [{ name: "percentage", type: "percentage" }],
   },
   sepia: {
+    cssName: "sepia",
     arguments: [{ name: "percentage", type: "percentage" }],
   },
 };
+
+const filterTypes = Object.keys(filterArguments) as FilterType[];
 
 interface FilterValue {
   name: string;
@@ -87,7 +105,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
 }) => {
   const loc = useLanguage().loc.layers;
 
-  const [filterType, setFilterType] = useState("");
+  const [filterType, setFilterType] = useState<FilterType | "">("");
   const [filterValue, setFilterValue] = useState<FilterValue[]>([]);
   const [panelOpen, setPanelOpen] = useState(false);
   const [originalValue, setOriginalValue] = useState(layer.filter);
@@ -100,13 +118,13 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
     switch (type) {
       case "":
         return "";
-      case "flashback":
-        return "url(#flashback)";
       default:
+        const { cssName, arguments: args } = filterArguments[type];
+        if (!args) return cssName;
         const joined = values
           .map((v) => `${v.value}${parameterInfo[v.type].unit}`)
           .join(" ");
-        return `${type}(${joined})`;
+        return `${cssName}(${joined})`;
     }
   }
 
@@ -114,15 +132,15 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
    * Returns the default values for a new filter
    * @param type {string} - Type of filter
    */
-  function defaultFilterValue(type: string): FilterValue[] {
-    const filterArgument = filterArguments[type];
+  function defaultFilterValue(type: FilterType | ""): FilterValue[] {
+    const filterArgument = type === "" ? undefined : filterArguments[type];
     if (!filterArgument || !filterArgument.arguments) {
       return [];
     }
 
     return filterArgument.arguments.map((item) => {
       return {
-        name: loc.filter[item.name],
+        name: loc.filter.params[item.name],
         type: item.type,
         value: parameterInfo[item.type].initial,
       };
@@ -132,14 +150,14 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
   /**
    * Stores the filter values and applies the resulting filter to the layer
    */
-  function applyFilter(type: string, values: FilterValue[]) {
+  function applyFilter(type: FilterType | "", values: FilterValue[]) {
     setFilterValue(values);
     updateLayer(layer.id, {
       filter: `${originalValue} ${getFilter(type, values)}`.trim(),
     });
   }
 
-  function changeFilterType(type: string) {
+  function changeFilterType(type: FilterType | "") {
     setFilterType(type);
     applyFilter(type, defaultFilterValue(type));
   }
@@ -175,7 +193,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
   return (
     <div className="filter-panel">
       <label>
-        <FontAwesomeIcon icon={faFilter} /> {loc.filter.filter}
+        <FontAwesomeIcon icon={faFilter} /> {loc.filter.label}
       </label>
       <div className="input-group--delete">
         <input
@@ -202,22 +220,19 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
 
       {panelOpen && (
         <div>
-          <label>{loc.filter.type}</label>
+          <label>{loc.filter.type.label}</label>
           <select
             value={filterType}
-            onChange={(e) => changeFilterType(e.target.value)}
+            onChange={(e) =>
+              changeFilterType(e.target.value as FilterType | "")
+            }
           >
-            <option value="">{loc.filter.none}</option>
-            <option value="flashback">{loc.filter.flashback}</option>
-            <option value="blur">{loc.filter.blur}</option>
-            <option value="brightness">{loc.filter.brightness}</option>
-            <option value="contrast">{loc.filter.contrast}</option>
-            <option value="drop-shadow">{loc.filter.dropShadow}</option>
-            <option value="grayscale">{loc.filter.grayscale}</option>
-            <option value="hue-rotate">{loc.filter.hueRotate}</option>
-            <option value="invert">{loc.filter.invert}</option>
-            <option value="saturate">{loc.filter.saturate}</option>
-            <option value="sepia">{loc.filter.sepia}</option>
+            <option value="">{loc.filter.type.options.none}</option>
+            {filterTypes.map((type) => (
+              <option key={type} value={type}>
+                {loc.filter.type.options[type]}
+              </option>
+            ))}
           </select>
 
           {filterValue.map((item, index) => {

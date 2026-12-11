@@ -3,71 +3,86 @@
   "bcp47": "en",
   "nativeName": "English",
   "loc": {
-    "title": "Dragalia Lost Dialogue Screen Generator",
-    "headtitle": "Dragalia Lost",
-    "subtitle": "Dialogue Screen Generator",
-    "auto": "Fit Canvas",
-    "noDeleteBaseLayer": "Base layer cannot be removed!",
-    "deleteLayerConfirm": "Are you sure you want to delete this layer?",
-    "delete": "Delete",
-    "cancel": "Cancel",
+    "app": {
+      "title": "Dragalia Lost Dialogue Screen Generator",
+      "header": {
+        "title": "Dragalia Lost",
+        "subtitle": "Dialogue Screen Generator"
+      }
+    },
     "layers": {
-      "default": {
+      "defaultNames": {
         "background": "Background",
         "portrait": "Portrait"
       },
-      "layer": "Layer",
-      "layerImage": "Layer Image",
-      "recommendedSize": "(Recommended Size: 750x1334)",
-      "deleteLayer": "Delete Layer",
-      "portrait": "Portrait",
-      "background": "Background",
-      "layerName": "Layer Name",
+      "newLayer": "Layer",
+      "image": {
+        "label": "Layer Image",
+        "recommendedSize": "(Recommended Size: 750x1334)"
+      },
+      "name": "Layer Name",
       "opacity": "Opacity",
       "offsetX": "Offset X",
       "offsetY": "Offset Y",
       "rotation": "Rotation",
       "scale": "Scale",
       "flipX": "Flip X",
-      "filter": {
-        "filter": "Filter",
-        "type": "Filter Type",
-        "amount": "Amount",
-        "percentage": "Percentage",
-        "offsetX": "Offset X",
-        "offsetY": "Offset Y",
-        "color": "Color",
-        "degree": "Degree",
-        "none": "None",
-        "flashback": "Flashback",
-        "blur": "Blur",
-        "brightness": "Brightness",
-        "contrast": "Contrast",
-        "dropShadow": "Drop Shadow",
-        "grayscale": "Grayscale",
-        "hueRotate": "Hue Rotate",
-        "invert": "Invert",
-        "saturate": "Saturate",
-        "sepia": "Sepia"
+      "volume": "Volume",
+      "panelButtons": {
+        "delete": "Delete Layer",
+        "portrait": "Portrait",
+        "background": "Background"
       },
-      "volume": "Volume"
-    },
-    "portrait": {
-      "title": "Character (Powered by ",
-      "link": "sh0wer1ee's Portrait Viewer",
-      "face": "Facial Expression",
-      "mouth": "Mouth Expression"
-    },
-    "background": {
-      "title": "Background Art (From ",
-      "link": "Dragalia Lost Wiki",
-      "full": "Full",
-      "skybox": "Skybox",
-      "cloud": "Cloud",
-      "overlay": "Overlay"
+      "deletePrompt": {
+        "message": "Are you sure you want to delete this layer?",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "filter": {
+        "label": "Filter",
+        "type": {
+          "label": "Filter Type",
+          "options": {
+            "none": "None",
+            "flashback": "Flashback",
+            "blur": "Blur",
+            "brightness": "Brightness",
+            "contrast": "Contrast",
+            "dropShadow": "Drop Shadow",
+            "grayscale": "Grayscale",
+            "hueRotate": "Hue Rotate",
+            "invert": "Invert",
+            "saturate": "Saturate",
+            "sepia": "Sepia"
+          }
+        },
+        "params": {
+          "amount": "Amount",
+          "percentage": "Percentage",
+          "offsetX": "Offset X",
+          "offsetY": "Offset Y",
+          "blur": "Blur",
+          "color": "Color",
+          "degree": "Degree"
+        }
+      },
+      "portrait": {
+        "title": "Character (Powered by ",
+        "link": "sh0wer1ee's Portrait Viewer",
+        "face": "Facial Expression",
+        "mouth": "Mouth Expression"
+      },
+      "background": {
+        "title": "Background Art (From ",
+        "link": "Dragalia Lost Wiki",
+        "full": "Full",
+        "skybox": "Skybox",
+        "cloud": "Cloud",
+        "overlay": "Overlay"
+      }
     },
     "settings": {
-      "autowrap": "Auto Wrap",
+      "autoWrap": "Auto Wrap",
       "default": {
         "speaker": "Fleur",
         "dialogueText": "I'm gonna make tons of memories this\nsummer and turn them all into paintings!"

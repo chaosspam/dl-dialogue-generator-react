@@ -232,9 +232,9 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
     <div className={`${styles.tab} ${active ? styles.active : ""}`}>
       <div>
         <h2>
-          <FontAwesomeIcon icon={faImage} /> {loc.layerImage}
+          <FontAwesomeIcon icon={faImage} /> {loc.image.label}
         </h2>
-        <label>{loc.recommendedSize}</label>
+        <label>{loc.image.recommendedSize}</label>
         <div className={styles.imgContainer}>
           <img
             src={layer.src}
@@ -259,11 +259,11 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
       <div>
         <div>
           <label>
-            <FontAwesomeIcon icon={faPen} /> {loc.layerName}
+            <FontAwesomeIcon icon={faPen} /> {loc.name}
           </label>
           <input
             type="text"
-            placeholder={loc.layerName}
+            placeholder={loc.name}
             defaultValue={layer.name}
             onChange={(e) => {
               updateLayer(layer.id, { name: e.target.value });
@@ -373,19 +373,19 @@ const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
   return (
     <>
       <button className="button delete" onClick={openPrompt}>
-        {loc.deleteLayer}
+        {loc.panelButtons.delete}
       </button>
       <button
         className={`button ${portraitActive ? "selected" : ""}`}
         onClick={togglePortrait}
       >
-        {loc.portrait}
+        {loc.panelButtons.portrait}
       </button>
       <button
         className={`button ${backgroundActive ? "selected" : ""}`}
         onClick={toggleBackground}
       >
-        {loc.background}
+        {loc.panelButtons.background}
       </button>
     </>
   );

@@ -76,8 +76,8 @@ const App: FunctionComponent = () => {
           alt="Dialogue Generator Logo"
         />
         <div>
-          <h1 className={styles.title}>{loc.headtitle}</h1>
-          <h2 className={styles.subtitle}>{loc.subtitle}</h2>
+          <h1 className={styles.title}>{loc.app.header.title}</h1>
+          <h2 className={styles.subtitle}>{loc.app.header.subtitle}</h2>
         </div>
       </header>
       <canvas

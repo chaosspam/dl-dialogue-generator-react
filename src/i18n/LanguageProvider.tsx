@@ -7,7 +7,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language.bcp47;
-    document.title = language.loc.title;
+    document.title = language.loc.app.title;
   }, [language]);
 
   function changeLanguage(languageCode: string) {

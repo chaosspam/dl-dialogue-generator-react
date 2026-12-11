@@ -70,8 +70,8 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
       </div>
 
       <div>
-        <button className="button" id="autowrap" onClick={autoWrap}>
-          {loc.autowrap}
+        <button className="button" id="autoWrap" onClick={autoWrap}>
+          {loc.autoWrap}
         </button>
       </div>
 
