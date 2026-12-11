@@ -76,33 +76,29 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
       </div>
 
       <div>
-        <label>{loc.dialogueType}</label>
+        <label>{loc.dialogueType.label}</label>
         <select value={settings.dialogueType} onChange={updateDialogueType}>
-          <option value={DialogueType.Dialogue}>
-            {loc.stdialogue_dialogue}
-          </option>
-          <option value={DialogueType.Intro}>{loc.stdialogue_intro}</option>
-          <option value={DialogueType.Caption}>{loc.stdialogue_caption}</option>
-          <option value={DialogueType.Full}>{loc.stdialogue_full}</option>
-          <option value={DialogueType.Narration}>
-            {loc.stdialogue_narration}
-          </option>
-          <option value={DialogueType.Book}>{loc.stdialogue_book}</option>
+          {Object.values(DialogueType).map((type) => (
+            <option key={type} value={type}>
+              {loc.dialogueType.options[type]}
+            </option>
+          ))}
         </select>
       </div>
 
       <div>
-        <label>{loc.font}</label>
+        <label>{loc.font.label}</label>
         <select value={settings.font} onChange={updateFont}>
-          <option value="en">{loc.font_en}</option>
-          <option value="ja">{loc.font_ja}</option>
-          <option value="zh_tw">{loc.font_zh_tw}</option>
-          <option value="zh_cn">{loc.font_zh_cn}</option>
+          {Object.entries(loc.font.options).map(([font, name]) => (
+            <option key={font} value={font}>
+              {name}
+            </option>
+          ))}
         </select>
       </div>
 
       <div>
-        <label>{loc.emotion}</label>
+        <label>{loc.emotion.label}</label>
         <select
           id="emotion"
           value={settings.emotion}
@@ -110,22 +106,16 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
             updateSettings({ emotion: e.target.value as Emotion })
           }
         >
-          <option value={Emotion.None}>{loc.emotion_none}</option>
-          <option value={Emotion.Anger}>{loc.emotion_anger}</option>
-          <option value={Emotion.Bad}>{loc.emotion_bad}</option>
-          <option value={Emotion.Exclamation}>{loc.emotion_exclamation}</option>
-          <option value={Emotion.Heart}>{loc.emotion_heart}</option>
-          <option value={Emotion.Inspiration}>{loc.emotion_inspiration}</option>
-          <option value={Emotion.Note}>{loc.emotion_note}</option>
-          <option value={Emotion.Notice}>{loc.emotion_notice}</option>
-          <option value={Emotion.Question}>{loc.emotion_question}</option>
-          <option value={Emotion.Sleep}>{loc.emotion_sleep}</option>
-          <option value={Emotion.Sweat}>{loc.emotion_sweat}</option>
+          {Object.values(Emotion).map((emotion) => (
+            <option key={emotion} value={emotion}>
+              {loc.emotion.options[emotion]}
+            </option>
+          ))}
         </select>
       </div>
 
       <div>
-        <label>{loc.emotion_side}</label>
+        <label>{loc.emotionSide}</label>
         <input
           type="radio"
           id="left"
@@ -145,7 +135,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
       </div>
 
       <SliderGroup
-        label={loc.emotion_x}
+        label={loc.emotionOffsetX}
         min={-200}
         max={200}
         step={0.1}
@@ -156,7 +146,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
       />
 
       <SliderGroup
-        label={loc.emotion_y}
+        label={loc.emotionOffsetY}
         min={-200}
         max={200}
         step={0.1}
