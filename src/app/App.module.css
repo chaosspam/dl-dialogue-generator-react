@@ -33,6 +33,11 @@
   bottom: var(--space-3);
 }
 
+.pin.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
 .previewCanvas {
   position: fixed;
   z-index: 99;

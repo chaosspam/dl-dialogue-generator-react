@@ -99,9 +99,8 @@ const App: FunctionComponent = () => {
       </section>
       <Footer />
       <button
-        className={styles.pin}
+        className={canvasPinned ? `${styles.pin} ${styles.active}` : styles.pin}
         onClick={() => setCanvasPinned(!canvasPinned)}
-        style={canvasPinned ? { backgroundColor: "#93b8ff" } : undefined}
       >
         <FontAwesomeIcon icon={faThumbTack} />
         <span className="sr-only">{loc.app.pin}</span>
