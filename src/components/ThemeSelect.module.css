@@ -1,9 +1,9 @@
 .wrapper {
   display: inline-flex;
-  /* Baseline so the select lines up with the language select beside it */
-  align-items: baseline;
+  align-items: center;
+  vertical-align: middle;
   gap: 0.5rem;
-  margin: 15px 10px 0 10px;
+  margin: 0 10px;
 }
 
 .icon {
