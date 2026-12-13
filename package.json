@@ -1,7 +1,7 @@
 {
   "name": "dl-dialogue-screen-generator",
   "private": true,
-  "version": "2.5.13",
+  "version": "2.6.0",
   "type": "module",
   "homepage": "https://dldialogue.xyz",
   "scripts": {
