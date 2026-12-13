@@ -9,8 +9,8 @@
 
   padding: 0;
 
-  background: var(--dark);
-  color: var(--light);
+  background: var(--color-on-surface);
+  color: var(--color-surface);
 
   border: none;
   border-radius: 50%;
@@ -36,7 +36,7 @@
 .previewCanvas {
   position: fixed;
   z-index: 99;
-  border: 2px solid var(--dark);
+  border: 2px solid var(--color-on-surface);
   width: 250px;
   height: 445px;
 }
@@ -129,7 +129,7 @@
     width: 250px;
     height: 445px;
 
-    border: 2px dashed var(--dark);
+    border: 2px dashed var(--color-on-surface);
     display: block;
     margin-left: auto;
     margin-right: auto;

@@ -1,29 +1,33 @@
 .panel {
+  --color-picker-item: var(--color-secondary-container);
+  --color-picker-item-hover: var(--color-inverse-primary);
+
   padding: 20px;
   border-radius: 0 0 5px 5px;
-  background-color: #d7d7d7;
-  color: #434343;
+
+  background-color: var(--color-surface-container-highest);
+  color: var(--color-on-surface);
 }
 
 .panel hr {
-  border: 1px solid #434343;
+  border: 1px solid var(--color-outline-variant);
 }
 
 .panel a {
-  color: #558df9;
+  color: var(--color-primary);
 }
 
 .panel a:hover {
-  color: #6e9dfa;
+  color: hsl(from var(--color-primary) h s calc(l + 5));
 }
 
 .item {
-  width: 150px;
-  height: 150px;
-  margin: 2px;
+  width: 128px;
+  height: 128px;
+  margin: 4px;
   display: block;
   cursor: pointer;
-  background-color: #bbbbbb;
+  background-color: var(--color-picker-item);
   box-sizing: border-box;
   border: 3px solid transparent;
   color: transparent;
@@ -34,11 +38,11 @@
   box-sizing: content-box;
   padding: 0;
   /* Opaque, so neighboring cells of the sprite atlas don't show through */
-  border-color: #bbbbbb;
+  border-color: var(--color-picker-item);
 }
 
 .item:hover {
-  border-color: rgb(118, 89, 245);
+  border-color: var(--color-picker-item-hover);
 }
 
 .container {

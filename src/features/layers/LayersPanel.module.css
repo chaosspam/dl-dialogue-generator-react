@@ -1,7 +1,16 @@
-.tab h2 {
+.tab {
+  --color-tab: var(--color-surface-container-highest);
+  --color-on-tab: var(--color-on-surface);
+  --color-tab-active: var(--color-surface-container);
+  --color-on-tab-active: var(--color-on-surface);
+  --color-tab-hover: hsl(from var(--color-tab) h s calc(l + 5));
+  --color-on-tab-hover: var(--color-on-tab);
+}
+
+.tabPane h2 {
   font-size: 1.2em;
   margin: 0;
-  color: white;
+  color: var(--color-primary);
 }
 
 .tabBar {
@@ -19,14 +28,14 @@
   font-size: 0.95rem;
   border: none;
   border-radius: 5px 5px 0 0;
-  background-color: rgb(27, 79, 121);
+  background-color: var(--color-tab);
   font-family: var(--content-font-family);
-  color: white;
+  color: var(--color-on-tab);
   text-decoration: none;
   cursor: pointer;
   user-select: none;
   touch-action: none;
-  width: 80px;
+  width: 100px;
   height: 1rem;
   text-align: center;
   overflow: hidden;
@@ -37,11 +46,13 @@
 }
 
 .tabBar li:hover {
-  background-color: rgb(118, 89, 245);
+  background-color: var(--color-tab-hover);
+  color: var(--color-on-tab-hover);
 }
 
 .tabBar li.active {
-  background-color: rgb(41, 163, 126);
+  background-color: var(--color-tab-active);
+  color: var(--color-on-tab-active);
 }
 
 .tabBar li.dragging {
@@ -52,40 +63,41 @@
   z-index: 100;
 }
 
-.tab {
+.tabPane {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-around;
   padding: 20px 0px;
-  background-color: rgb(41, 163, 126);
+  background-color: var(--color-tab-active);
+  color: var(--color-on-tab-active);
   display: none;
 }
 
-.tab.active {
+.tabPane.active {
   display: flex;
 }
 
-.tab label {
-  color: white;
+.tabPane label {
+  color: var(--color-on-surface);
 }
 
-.tab input[type="range"]::-webkit-slider-thumb {
-  background: #eee;
+.tabPane input[type="range"]::-webkit-slider-thumb {
+  background: var(--color-primary);
 }
 
-.tab input[type="range"]::-moz-range-thumb {
-  background: #eee;
+.tabPane input[type="range"]::-moz-range-thumb {
+  background: var(--color-primary);
 }
 
-.tab img {
+.tabPane img {
   max-height: 250px;
   margin-left: auto;
   margin-right: auto;
   display: block;
 }
 
-.tab > div {
+.tabPane > div {
   margin: 0 1em;
 }
 

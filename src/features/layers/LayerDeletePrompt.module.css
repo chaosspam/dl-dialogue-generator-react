@@ -2,7 +2,7 @@
   position: fixed;
   width: 100vw;
   height: 100vh;
-  background-color: #4343437c;
+  background-color: rgba(0, 0, 0, 0.5);
   top: 0;
   left: -10px;
   bottom: 0;
@@ -16,7 +16,7 @@
   margin-top: 20vh;
   margin-left: auto;
   margin-right: auto;
-  background-color: #eee;
+  background-color: var(--color-surface);
   width: 25%;
   padding: 2%;
   display: flex;

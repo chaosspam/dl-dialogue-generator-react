@@ -1,15 +1,67 @@
 :root {
+  font-size: 18px;
   --content-font-family:
-    "Lato", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁",
+    "DM Sans", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁",
     "Heiti TC", "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體",
     "Microsoft JhengHei", sans-serif;
   --title-font-family:
     "Inter", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁",
     "Heiti TC", "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體",
     "Microsoft JhengHei", sans-serif;
-  --dark: #434343;
-  --light: #eee;
-  --danger: #e94040;
+
+  --color-primary: rgb(26 53 102);
+  --color-surface-tint: rgb(70 93 145);
+  --color-on-primary: rgb(255 255 255);
+  --color-primary-container: rgb(85 108 161);
+  --color-on-primary-container: rgb(255 255 255);
+  --color-secondary: rgb(47 54 72);
+  --color-on-secondary: rgb(255 255 255);
+  --color-secondary-container: rgb(102 109 128);
+  --color-on-secondary-container: rgb(255 255 255);
+  --color-tertiary: rgb(71 45 73);
+  --color-on-tertiary: rgb(255 255 255);
+  --color-tertiary-container: rgb(129 99 130);
+  --color-on-tertiary-container: rgb(255 255 255);
+  --color-error: rgb(116 0 6);
+  --color-on-error: rgb(255 255 255);
+  --color-error-container: rgb(207 44 39);
+  --color-on-error-container: rgb(255 255 255);
+  --color-background: rgb(250 249 255);
+  --color-on-background: rgb(26 27 32);
+  --color-surface: rgb(250 249 255);
+  --color-on-surface: rgb(15 17 22);
+  --color-surface-variant: rgb(225 226 236);
+  --color-on-surface-variant: rgb(52 54 62);
+  --color-outline: rgb(80 82 90);
+  --color-outline-variant: rgb(107 109 117);
+  --color-shadow: rgb(0 0 0);
+  --color-scrim: rgb(0 0 0);
+  --color-inverse-surface: rgb(47 48 54);
+  --color-inverse-on-surface: rgb(241 240 247);
+  --color-inverse-primary: rgb(175 198 255);
+  --color-primary-fixed: rgb(85 108 161);
+  --color-on-primary-fixed: rgb(255 255 255);
+  --color-primary-fixed-dim: rgb(60 84 135);
+  --color-on-primary-fixed-variant: rgb(255 255 255);
+  --color-secondary-fixed: rgb(102 109 128);
+  --color-on-secondary-fixed: rgb(255 255 255);
+  --color-secondary-fixed-dim: rgb(77 85 103);
+  --color-on-secondary-fixed-variant: rgb(255 255 255);
+  --color-tertiary-fixed: rgb(129 99 130);
+  --color-on-tertiary-fixed: rgb(255 255 255);
+  --color-tertiary-fixed-dim: rgb(103 75 105);
+  --color-on-tertiary-fixed-variant: rgb(255 255 255);
+  --color-surface-dim: rgb(198 198 205);
+  --color-surface-bright: rgb(250 249 255);
+  --color-surface-container-lowest: rgb(255 255 255);
+  --color-surface-container-low: rgb(243 243 250);
+  --color-surface-container: rgb(232 231 239);
+  --color-surface-container-high: rgb(220 220 227);
+  --color-surface-container-highest: rgb(209 209 216);
+
+  --color-input-background: var(--color-surface);
+  --color-input-text: var(--color-on-surface);
+  --color-input-border: var(--color-outline);
 }
 
 html {
@@ -17,12 +69,10 @@ html {
 }
 
 body {
-  padding: 30px 60px;
-  margin: 10px;
-  border: 2px solid var(--dark);
+  padding: 20px;
 
-  background: var(--light);
-  color: var(--dark);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
 
   font-family: var(--content-font-family);
 
@@ -88,16 +138,18 @@ input[type="file"] {
 
   display: block;
   width: 100%;
-  border: 1px solid #ced4da;
+
+  border: none;
+  border-bottom: 1px solid var(--color-outline);
   border-radius: 0;
   padding: 0.375rem;
 
-  color: #212529;
+  color: var(--color-on-surface);
   font-size: 1rem;
   font-family: var(--content-font-family);
   line-height: 1.2;
 
-  background-color: #fff;
+  background-color: var(--color-input-background);
   background-clip: padding-box;
 
   -webkit-appearance: none;
@@ -108,18 +160,19 @@ input[type="file"] {
 
   &:focus {
     outline: 0;
-    border-color: #86b7fe;
+    border-color: var(--color-primary);
     box-shadow:
-      0 0 0 1px rgb(0, 78, 88),
-      0 0 0 0.25rem rgba(13, 237, 253, 0.647);
+      0 0 0 1px color-mix(in srgb, var(--color-primary) 50%, transparent),
+      0 0 0 3px
+        color-mix(in srgb, var(--color-primary-container) 50%, transparent);
   }
 }
 
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  height: 5px;
-  background: #d3d3d3;
+  height: 2px;
+  background: var(--color-primary);
   outline: none;
   opacity: 0.7;
   -webkit-transition: 0.2s;
@@ -135,7 +188,7 @@ input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   width: 18px;
   height: 18px;
-  background: rgb(100, 100, 100);
+  background: var(--color-primary);
   cursor: pointer; /* Cursor on hover */
   border-radius: 50%;
   border: none;
@@ -145,7 +198,7 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
-  background: rgb(100, 100, 100);
+  background: var(--color-primary);
   cursor: pointer; /* Cursor on hover */
   border-radius: 50%;
   border: none;
@@ -154,8 +207,9 @@ input[type="range"]::-moz-range-thumb {
 
 input[type="range"]:focus::-moz-range-thumb {
   box-shadow:
-    0 0 0 1px rgb(0, 78, 88),
-    0 0 0 0.25rem rgba(13, 237, 253, 0.647);
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 50%, transparent),
+    0 0 0 3px
+      color-mix(in srgb, var(--color-primary-container) 50%, transparent);
 }
 
 input[type="number"] {
@@ -169,8 +223,8 @@ input[type="file"]::file-selector-button {
   margin: -0.375rem -0.75rem;
   -webkit-margin-end: 0.75rem;
   margin-inline-end: 0.75rem;
-  color: #212529;
-  background-color: #e9ecef;
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
   pointer-events: none;
   border-color: inherit;
   border-style: solid;
@@ -191,7 +245,7 @@ input[type="file"]:not(:disabled):not([readonly]) {
 }
 
 input[type="file"]:hover:not(:disabled):not([readonly])::file-selector-button {
-  background-color: #dde0e3;
+  background-color: var(--color-surface);
 }
 
 input[type="file"] {
@@ -209,13 +263,17 @@ input[type="radio"] {
 }
 
 input:disabled {
-  border-color: gray;
-  background-color: rgb(212, 209, 209);
+  border-color: color-mix(in srgb, var(--color-on-surface) 50%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--color-surface-container-highest) 50%,
+    transparent
+  );
+  color: color-mix(in srgb, var(--color-on-surface) 50%, transparent);
 }
 
 .input-group--delete {
   display: flex;
-  align-items: center;
 }
 
 .input-group--delete button {
@@ -236,15 +294,16 @@ select {
   font-weight: 400;
   line-height: 1.2;
 
-  color: #212529;
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
 
-  background-color: #fff;
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 16px 12px;
 
-  border: 1px solid #ced4da;
+  border: none;
+  border-bottom: 1px solid var(--color-outline-variant);
   transition:
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
@@ -256,6 +315,10 @@ select {
   word-wrap: normal;
 }
 
+select:hover {
+  background-color: var(--color-surface-container);
+}
+
 textarea {
   resize: vertical;
 }
@@ -265,8 +328,8 @@ textarea {
   margin: 0.75rem 0;
   font-size: 1em;
   padding: 0.5em;
-  background-color: rgb(27, 79, 121);
-  color: white;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
   text-decoration: none;
   border: none;
   cursor: pointer;
@@ -274,23 +337,25 @@ textarea {
 }
 
 .button:hover {
-  background-color: #7659f5;
+  background-color: hsl(from var(--color-primary) h s calc(l + 5));
 }
 
 .button.selected {
-  background-color: #93b8ff;
+  background-color: hsl(from var(--color-primary) h s calc(l + 5));
 }
 
 .button.selected:hover {
-  background-color: #a8c6ff;
+  background-color: hsl(from var(--color-primary) h s calc(l + 5));
 }
 
 .button.delete {
-  background-color: #e94040;
+  background-color: var(--color-error);
+  color: var(--color-on-error);
 }
 
 .button.delete:hover {
-  background-color: #ff2a23;
+  background-color: hsl(from var(--color-error) h s calc(l + 5));
+  color: var(--color-on-error);
 }
 
 .sr-only {
@@ -305,6 +370,60 @@ textarea {
   position: absolute !important;
   width: 1px !important;
   white-space: nowrap !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: rgb(208 220 255);
+    --color-surface-tint: rgb(175 198 255);
+    --color-on-primary: rgb(4 35 85);
+    --color-primary-container: rgb(120 144 199);
+    --color-on-primary-container: rgb(0 0 0);
+    --color-secondary: rgb(213 220 243);
+    --color-on-secondary: rgb(30 37 54);
+    --color-secondary-container: rgb(137 144 165);
+    --color-on-secondary-container: rgb(0 0 0);
+    --color-tertiary: rgb(246 209 244);
+    --color-on-tertiary: rgb(53 29 55);
+    --color-tertiary-container: rgb(167 134 167);
+    --color-on-tertiary-container: rgb(0 0 0);
+    --color-error: rgb(255 210 204);
+    --color-on-error: rgb(84 0 3);
+    --color-error-container: rgb(255 84 73);
+    --color-on-error-container: rgb(0 0 0);
+    --color-background: rgb(18 19 24);
+    --color-on-background: rgb(226 226 233);
+    --color-surface: rgb(18 19 24);
+    --color-on-surface: rgb(255 255 255);
+    --color-surface-variant: rgb(68 70 79);
+    --color-on-surface-variant: rgb(219 220 230);
+    --color-outline: rgb(176 177 187);
+    --color-outline-variant: rgb(142 144 153);
+    --color-shadow: rgb(0 0 0);
+    --color-scrim: rgb(0 0 0);
+    --color-inverse-surface: rgb(226 226 233);
+    --color-inverse-on-surface: rgb(40 42 47);
+    --color-inverse-primary: rgb(46 71 121);
+    --color-primary-fixed: rgb(217 226 255);
+    --color-on-primary-fixed: rgb(0 16 47);
+    --color-primary-fixed-dim: rgb(175 198 255);
+    --color-on-primary-fixed-variant: rgb(26 53 102);
+    --color-secondary-fixed: rgb(219 226 249);
+    --color-on-secondary-fixed: rgb(9 17 33);
+    --color-secondary-fixed-dim: rgb(191 198 220);
+    --color-on-secondary-fixed-variant: rgb(47 54 72);
+    --color-tertiary-fixed: rgb(252 215 251);
+    --color-on-tertiary-fixed: rgb(30 8 33);
+    --color-tertiary-fixed-dim: rgb(223 187 222);
+    --color-on-tertiary-fixed-variant: rgb(71 45 73);
+    --color-surface-dim: rgb(18 19 24);
+    --color-surface-bright: rgb(67 68 74);
+    --color-surface-container-lowest: rgb(6 7 12);
+    --color-surface-container-low: rgb(28 29 35);
+    --color-surface-container: rgb(38 40 45);
+    --color-surface-container-high: rgb(49 50 56);
+    --color-surface-container-highest: rgb(60 61 67);
+  }
 }
 
 @media (max-width: 768px) {

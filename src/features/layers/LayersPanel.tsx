@@ -138,7 +138,7 @@ export const LayersPanel: FunctionComponent<LayersPanelProps> = ({
       collisionDetection={closestCenter}
       modifiers={[snapCenterToCursor, restrictToWindowEdges]}
     >
-      <div>
+      <div className={styles.tab}>
         <ul className={styles.tabBar}>
           <SortableContext items={items} strategy={rectSortingStrategy}>
             {tabs}
@@ -229,7 +229,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
 }) => {
   const loc = useLanguage().loc.layers;
   return (
-    <div className={`${styles.tab} ${active ? styles.active : ""}`}>
+    <div className={`${styles.tabPane} ${active ? styles.active : ""}`}>
       <div>
         <h2>
           <FontAwesomeIcon icon={faImage} /> {loc.image.label}
