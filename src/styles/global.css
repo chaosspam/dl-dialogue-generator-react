@@ -102,7 +102,8 @@ html {
 }
 
 body {
-  padding: var(--space-4);
+  margin: 0;
+  padding: var(--space-6) var(--space-12);
 
   background: var(--color-surface);
   color: var(--color-on-surface);
@@ -126,10 +127,6 @@ canvas {
 }
 
 /* Input settings */
-
-section > div {
-  margin: 0 var(--space-2);
-}
 
 summary {
   margin: var(--space-2) 0;
@@ -156,6 +153,6 @@ summary {
 
 @media (max-width: 768px) {
   body {
-    padding: var(--space-2);
+    padding: 0;
   }
 }

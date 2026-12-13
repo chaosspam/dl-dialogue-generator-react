@@ -1,5 +1,6 @@
 .panel {
   display: flex;
+  margin: var(--space-4);
   flex-direction: column;
   gap: var(--space-2);
 }
