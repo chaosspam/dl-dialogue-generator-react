@@ -3,13 +3,11 @@
   color-scheme: light dark;
   font-size: 18px;
   --content-font-family:
-    "DM Sans", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁",
-    "Heiti TC", "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體",
-    "Microsoft JhengHei", sans-serif;
+    "DM Sans", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁", "Heiti TC",
+    "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體", "Microsoft JhengHei", sans-serif;
   --title-font-family:
-    "Inter", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁",
-    "Heiti TC", "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體",
-    "Microsoft JhengHei", sans-serif;
+    "Inter", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁", "Heiti TC", "蘋果儷中黑",
+    "Apple LiGothic Medium", "微軟正黑體", "Microsoft JhengHei", sans-serif;
 
   --color-primary: light-dark(rgb(26 53 102), rgb(208 220 255));
   --color-surface-tint: light-dark(rgb(70 93 145), rgb(175 198 255));
@@ -44,34 +42,22 @@
   --color-primary-fixed: light-dark(rgb(85 108 161), rgb(217 226 255));
   --color-on-primary-fixed: light-dark(rgb(255 255 255), rgb(0 16 47));
   --color-primary-fixed-dim: light-dark(rgb(60 84 135), rgb(175 198 255));
-  --color-on-primary-fixed-variant: light-dark(
-    rgb(255 255 255),
-    rgb(26 53 102)
-  );
+  --color-on-primary-fixed-variant: light-dark(rgb(255 255 255), rgb(26 53 102));
   --color-secondary-fixed: light-dark(rgb(102 109 128), rgb(219 226 249));
   --color-on-secondary-fixed: light-dark(rgb(255 255 255), rgb(9 17 33));
   --color-secondary-fixed-dim: light-dark(rgb(77 85 103), rgb(191 198 220));
-  --color-on-secondary-fixed-variant: light-dark(
-    rgb(255 255 255),
-    rgb(47 54 72)
-  );
+  --color-on-secondary-fixed-variant: light-dark(rgb(255 255 255), rgb(47 54 72));
   --color-tertiary-fixed: light-dark(rgb(129 99 130), rgb(252 215 251));
   --color-on-tertiary-fixed: light-dark(rgb(255 255 255), rgb(30 8 33));
   --color-tertiary-fixed-dim: light-dark(rgb(103 75 105), rgb(223 187 222));
-  --color-on-tertiary-fixed-variant: light-dark(
-    rgb(255 255 255),
-    rgb(71 45 73)
-  );
+  --color-on-tertiary-fixed-variant: light-dark(rgb(255 255 255), rgb(71 45 73));
   --color-surface-dim: light-dark(rgb(198 198 205), rgb(18 19 24));
   --color-surface-bright: light-dark(rgb(250 249 255), rgb(67 68 74));
   --color-surface-container-lowest: light-dark(rgb(255 255 255), rgb(6 7 12));
   --color-surface-container-low: light-dark(rgb(243 243 250), rgb(28 29 35));
   --color-surface-container: light-dark(rgb(232 231 239), rgb(38 40 45));
   --color-surface-container-high: light-dark(rgb(220 220 227), rgb(49 50 56));
-  --color-surface-container-highest: light-dark(
-    rgb(209 209 216),
-    rgb(60 61 67)
-  );
+  --color-surface-container-highest: light-dark(rgb(209 209 216), rgb(60 61 67));
 
   --color-input-background: var(--color-surface);
   --color-input-text: var(--color-on-surface);
@@ -185,8 +171,7 @@ input[type="file"] {
     border-color: var(--color-primary);
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--color-primary) 50%, transparent),
-      0 0 0 3px
-        color-mix(in srgb, var(--color-primary-container) 50%, transparent);
+      0 0 0 3px color-mix(in srgb, var(--color-primary-container) 50%, transparent);
   }
 }
 
@@ -230,8 +215,7 @@ input[type="range"]::-moz-range-thumb {
 input[type="range"]:focus::-moz-range-thumb {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--color-primary) 50%, transparent),
-    0 0 0 3px
-      color-mix(in srgb, var(--color-primary-container) 50%, transparent);
+    0 0 0 3px color-mix(in srgb, var(--color-primary-container) 50%, transparent);
 }
 
 input[type="number"] {
@@ -286,11 +270,7 @@ input[type="radio"] {
 
 input:disabled {
   border-color: color-mix(in srgb, var(--color-on-surface) 50%, transparent);
-  background-color: color-mix(
-    in srgb,
-    var(--color-surface-container-highest) 50%,
-    transparent
-  );
+  background-color: color-mix(in srgb, var(--color-surface-container-highest) 50%, transparent);
   color: color-mix(in srgb, var(--color-on-surface) 50%, transparent);
 }
 

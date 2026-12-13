@@ -21,22 +21,8 @@ const SliderGroup: FunctionComponent<SliderGroupProps> = ({
     <div>
       <label>{label}</label>
       <div className="input-group">
-        <input
-          type="number"
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          onChange={onChange}
-        />
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={value}
-          onChange={onChange}
-        />
+        <input type="number" min={min} max={max} step={step} value={value} onChange={onChange} />
+        <input type="range" min={min} max={max} step={step} value={value} onChange={onChange} />
       </div>
     </div>
   );

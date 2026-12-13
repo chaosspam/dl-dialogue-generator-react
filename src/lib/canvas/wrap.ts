@@ -11,12 +11,7 @@ import { furiganaPattern, stripFurigana, textProperties } from "./text";
  * @param lang - Language for the font type
  * @returns The wrapped dialogue
  */
-function wrapLines(
-  ctx: Context2D,
-  dialogue: string,
-  dialogueType: DialogueType,
-  lang: string
-) {
+function wrapLines(ctx: Context2D, dialogue: string, dialogueType: DialogueType, lang: string) {
   const textProp = textProperties[lang];
 
   // Determine the size of the font
@@ -111,10 +106,7 @@ function wrapLines(
   return lines.join("\n");
 }
 
-function getTextFontSize(
-  dialogueType: DialogueType,
-  textProperties: TextProperties
-) {
+function getTextFontSize(dialogueType: DialogueType, textProperties: TextProperties) {
   switch (dialogueType) {
     case DialogueType.Caption:
       return textProperties.captionSize;

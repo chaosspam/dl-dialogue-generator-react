@@ -83,14 +83,10 @@ function drawDialogueText(
     startY = textProp.captionYPos;
     ctx.fillStyle = "white";
     center = true;
-  } else if (
-    dialogueType === DialogueType.Narration ||
-    dialogueType === DialogueType.Full
-  ) {
+  } else if (dialogueType === DialogueType.Narration || dialogueType === DialogueType.Full) {
     fontSize = textProp.dialogueSize;
     lineHeight = textProp.narrationLineHeight;
-    startY =
-      textProp.narrationYPos - (fontSize + (lines.length - 1) * lineHeight) / 2;
+    startY = textProp.narrationYPos - (fontSize + (lines.length - 1) * lineHeight) / 2;
     ctx.fillStyle = "white";
     center = true;
   } else if (dialogueType === DialogueType.Book) {
@@ -140,29 +136,25 @@ function drawDialogueLine(
   const furiganaFont = `${furiganaSize}px dragalialost_${lang}`;
 
   // Draw the furigana first by removing them from the line
-  text = text.replace(
-    furiganaPattern,
-    (_match, base, furigana, offset, _string) => {
-      tmp += text.substring(last, offset);
+  text = text.replace(furiganaPattern, (_match, base, furigana, offset, _string) => {
+    tmp += text.substring(last, offset);
 
-      // Use normal font size first
-      ctx.font = normalFont;
-      // Measure the length so far, add the half of the text below the furigana for the center
-      let center =
-        startX + ctx.measureText(tmp).width + ctx.measureText(base).width / 2;
+    // Use normal font size first
+    ctx.font = normalFont;
+    // Measure the length so far, add the half of the text below the furigana for the center
+    let center = startX + ctx.measureText(tmp).width + ctx.measureText(base).width / 2;
 
-      // Change to smaller font, measure where to start the furigana
-      ctx.font = furiganaFont;
-      let furiganaX = center - ctx.measureText(furigana).width / 2;
-      let furiganaY = startY - fontSize + 2;
-      ctx.fillText(furigana, furiganaX, furiganaY);
+    // Change to smaller font, measure where to start the furigana
+    ctx.font = furiganaFont;
+    let furiganaX = center - ctx.measureText(furigana).width / 2;
+    let furiganaY = startY - fontSize + 2;
+    ctx.fillText(furigana, furiganaX, furiganaY);
 
-      tmp += base;
-      last = offset + base.length + furigana.length + 4;
+    tmp += base;
+    last = offset + base.length + furigana.length + 4;
 
-      return base;
-    }
-  );
+    return base;
+  });
 
   // Draw text without furigana
   ctx.font = normalFont;
@@ -222,12 +214,7 @@ function drawSpeakerNameIntro(
  * @param lang - Language of the font to draw with
  * @param text - Text to draw
  */
-function drawTitleIntro(
-  ctx: Context2D,
-  textProp: TextProperties,
-  lang: string,
-  text: string
-) {
+function drawTitleIntro(ctx: Context2D, textProp: TextProperties, lang: string, text: string) {
   ctx.save();
 
   ctx.font = `${textProp.introTitleSize}px dragalialost_${lang}`;
@@ -236,11 +223,7 @@ function drawTitleIntro(
   applyIntroSlant(ctx, textProp.introTitleYPos);
 
   ctx.fillStyle = "#333333";
-  ctx.fillText(
-    text,
-    ctx.canvas.width - textWidth - textProp.introXPos,
-    textProp.introTitleYPos
-  );
+  ctx.fillText(text, ctx.canvas.width - textWidth - textProp.introXPos, textProp.introTitleYPos);
 
   ctx.restore();
 }

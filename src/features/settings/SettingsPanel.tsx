@@ -8,11 +8,7 @@ interface SettingPanelProps {
   settings: Settings;
   updateSettings: (updated: Partial<Settings>) => void;
   downloadImage: (e: React.MouseEvent<Element, MouseEvent>) => Promise<void>;
-  wrapLines: (
-    dialogue: string,
-    dialogueType: DialogueType,
-    lang: string
-  ) => string;
+  wrapLines: (dialogue: string, dialogueType: DialogueType, lang: string) => string;
 }
 
 const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
@@ -25,11 +21,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
   const loc = language.loc.settings;
 
   function autoWrap() {
-    const wrapped = wrapLines(
-      settings.dialogueText,
-      settings.dialogueType,
-      language.code
-    );
+    const wrapped = wrapLines(settings.dialogueText, settings.dialogueType, language.code);
     updateSettings({ dialogueText: wrapped });
   }
 
@@ -102,9 +94,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
         <select
           id="emotion"
           value={settings.emotion}
-          onChange={(e) =>
-            updateSettings({ emotion: e.target.value as Emotion })
-          }
+          onChange={(e) => updateSettings({ emotion: e.target.value as Emotion })}
         >
           {Object.values(Emotion).map((emotion) => (
             <option key={emotion} value={emotion}>
@@ -140,9 +130,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
         max={200}
         step={0.1}
         value={settings.emotionOffsetX}
-        onChange={(e) =>
-          updateSettings({ emotionOffsetX: parseFloat(e.target.value) })
-        }
+        onChange={(e) => updateSettings({ emotionOffsetX: parseFloat(e.target.value) })}
       />
 
       <SliderGroup
@@ -151,9 +139,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
         max={200}
         step={0.1}
         value={settings.emotionOffsetY}
-        onChange={(e) =>
-          updateSettings({ emotionOffsetY: parseFloat(e.target.value) })
-        }
+        onChange={(e) => updateSettings({ emotionOffsetY: parseFloat(e.target.value) })}
       />
 
       <div>

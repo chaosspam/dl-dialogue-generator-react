@@ -11,10 +11,7 @@ interface CarouselProps {
   carouselSize: number;
 }
 
-export const Carousel: FunctionComponent<CarouselProps> = ({
-  items,
-  carouselSize,
-}) => {
+export const Carousel: FunctionComponent<CarouselProps> = ({ items, carouselSize }) => {
   const [index, setIndex] = useState(0);
   const [leftOver, setLeftOver] = useState(false);
   const [rightOver, setRightOver] = useState(false);

@@ -19,9 +19,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <LanguageContext.Provider
-      value={{ language, loc: language.loc, languages, changeLanguage }}
-    >
+    <LanguageContext.Provider value={{ language, loc: language.loc, languages, changeLanguage }}>
       {children}
     </LanguageContext.Provider>
   );

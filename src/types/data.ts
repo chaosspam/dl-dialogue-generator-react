@@ -38,10 +38,7 @@ export interface Layer {
   filter?: string;
 }
 
-export type UpdateLayer = (
-  updateLayerId: number | undefined,
-  updated: Partial<Layer>
-) => void;
+export type UpdateLayer = (updateLayerId: number | undefined, updated: Partial<Layer>) => void;
 
 export interface Settings {
   speaker: string;

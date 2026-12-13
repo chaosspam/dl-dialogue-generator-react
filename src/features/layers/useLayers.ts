@@ -26,10 +26,7 @@ export function useLayers(loc: Language["loc"]["layers"]) {
    * Add a new default layer
    */
   function addLayerDefault(): Layer {
-    return addLayer(
-      `${loc.newLayer} ${layers.length + 1}`,
-      "images/examplePortrait.png"
-    );
+    return addLayer(`${loc.newLayer} ${layers.length + 1}`, "images/examplePortrait.png");
   }
 
   /**
@@ -60,9 +57,7 @@ export function useLayers(loc: Language["loc"]["layers"]) {
       // Get the tabs
       setLayers((prevLayers) => {
         const layers = [...prevLayers];
-        const fromIndex = layers.findIndex(
-          (x) => `tab_${x.id}` === result.active.id
-        );
+        const fromIndex = layers.findIndex((x) => `tab_${x.id}` === result.active.id);
         const toIndex = layers.findIndex((x) => `tab_${x.id}` === over.id);
         if (fromIndex !== -1 && toIndex !== -1 && fromIndex !== toIndex) {
           const tmp = layers[fromIndex];
@@ -77,10 +72,7 @@ export function useLayers(loc: Language["loc"]["layers"]) {
     }
   }
 
-  function updateLayer(
-    updateLayerId: number | undefined,
-    updated: Partial<Layer>
-  ) {
+  function updateLayer(updateLayerId: number | undefined, updated: Partial<Layer>) {
     setLayers((prevLayers) =>
       prevLayers.map((layer) =>
         layer.id === updateLayerId ? Object.assign({}, layer, updated) : layer

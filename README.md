@@ -2,14 +2,12 @@
 
 ![screenshot](public/og-thumbnail.png)
 
-A dialogue generator for making custom dialogue screens in the style of the game
-_Dragalia Lost_.
+A dialogue generator for making custom dialogue screens in the style of the game _Dragalia Lost_.
 
 Try it here: [https://dldialogue.xyz/](https://dldialogue.xyz/)
 
 This is a rewrite of
-[DLDialogueScreenGenerator](https://github.com/chaosspam/DLDialogueScreenGenerator)
-using React.
+[DLDialogueScreenGenerator](https://github.com/chaosspam/DLDialogueScreenGenerator) using React.
 
 ## Developing
 
@@ -26,8 +24,8 @@ npm install
 npm run start
 ```
 
-This starts the app in development mode, open
-[http://localhost:5173](http://localhost:5173) to view it in the browser.
+This starts the app in development mode, open [http://localhost:5173](http://localhost:5173) to view
+it in the browser.
 
 To build the app for production to the `dist/` folder, run
 
@@ -44,8 +42,8 @@ To deploy, run
 npm version patch && git push --follow-tags
 ```
 
-This creates a version tag. Pushing the tag triggers the Deploy workflow, which
-will lint, typecheck, build the app, and deploy it to GitHub Pages.
+This creates a version tag. Pushing the tag triggers the Deploy workflow, which will lint,
+typecheck, build the app, and deploy it to GitHub Pages.
 
 ## Scripts
 
@@ -57,36 +55,32 @@ Other useful scripts
 
 ## Localization
 
-Localization data is stored in one file per language in [src/i18n/](src/i18n/).
-If something looks wrong, let me know with a report in issues. PRs are welcome
-if you are able to contribute 🙏.
+Localization data is stored in one file per language in [src/i18n/](src/i18n/). If something looks
+wrong, let me know with a report in issues. PRs are welcome if you are able to contribute 🙏.
 
 ## Reporting Issues
 
-If you think there's a bug when using the dialogue generator, please submit a
-report by
+If you think there's a bug when using the dialogue generator, please submit a report by
 [opening an issue here](https://github.com/chaosspam/dl-dialogue-generator-react/issues).
 
 ## Special Thanks
 
 Huge thanks to these amazing people!
 
-- [DLPortraits](https://github.com/sh0wer1ee/DLPortraits): The portrait picker
-  fetches data from [sh0wer1ee](https://github.com/sh0wer1ee)'s absolutely
-  amazing portrait viewer! 立繪部分的資料靠的是
-  [sh0wer1ee](https://github.com/sh0wer1ee) 提供的資料，感恩大神，讚嘆大神
-- [Dragalia Lost Wiki](https://dragalialost.wiki/w/Dragalia_Lost_Wiki): The
-  background picker uses images provided by the wiki, support them
+- [DLPortraits](https://github.com/sh0wer1ee/DLPortraits): The portrait picker fetches data from
+  [sh0wer1ee](https://github.com/sh0wer1ee)'s absolutely amazing portrait viewer!
+  立繪部分的資料靠的是 [sh0wer1ee](https://github.com/sh0wer1ee) 提供的資料，感恩大神，讚嘆大神
+- [Dragalia Lost Wiki](https://dragalialost.wiki/w/Dragalia_Lost_Wiki): The background picker uses
+  images provided by the wiki, support them
   [here](https://dragalialost.wiki/w/Dragalia_Lost_Wiki:Donate).
 
-Made in memory of _Dragalia Lost_. Thanks to everyone who kept the game alive in
-the wiki and in fan works.
+Made in memory of _Dragalia Lost_. Thanks to everyone who kept the game alive in the wiki and in fan
+works.
 
 ## License
 
-The source code is licensed under [MIT](LICENSE). Game assets are **not**
-covered by this license.
+The source code is licensed under [MIT](LICENSE). Game assets are **not** covered by this license.
 
-_Dragalia Lost_ and all related characters and images are the property of
-Cygames, Inc. and Nintendo Co., Ltd. This is an unofficial fan project and is
-not affiliated with, sponsored by, or endorsed by Cygames or Nintendo.
+_Dragalia Lost_ and all related characters and images are the property of Cygames, Inc. and Nintendo
+Co., Ltd. This is an unofficial fan project and is not affiliated with, sponsored by, or endorsed by
+Cygames or Nintendo.

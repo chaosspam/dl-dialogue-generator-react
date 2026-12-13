@@ -25,12 +25,7 @@ interface DLPortraitsPortraitData {
   names: Partial<Record<DLPortraitsLanguage, string>>;
   kind: DLPortraitsKind;
   offset: [x: number, y: number, sizeX: number, sizeY: number];
-  groups: [
-    eyesOpen: number,
-    eyesClosed: number,
-    mouthOpen: number,
-    mouthClosed: number,
-  ][];
+  groups: [eyesOpen: number, eyesClosed: number, mouthOpen: number, mouthClosed: number][];
   atlas: DLPortraitsAtlas;
 }
 
@@ -65,17 +60,12 @@ const portraitCanvas = document.createElement("canvas");
 portraitCanvas.width = 1024;
 portraitCanvas.height = 1024;
 
-const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
-  activeLayer,
-  updateLayer,
-}) => {
+const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updateLayer }) => {
   const { language, loc } = useLanguage();
   const portraitLoc = loc.layers.portrait;
 
   const [response, setResponse] = useState<DLPortraitsCharacters | null>(null);
-  const [drawOptions, setDrawOptions] = useState<PortraitDrawOptions | null>(
-    null
-  );
+  const [drawOptions, setDrawOptions] = useState<PortraitDrawOptions | null>(null);
   const [faces, setFaces] = useState<number[]>([]);
   const [mouths, setMouths] = useState<number[]>([]);
   const [useGroups, setUseGroups] = useState<boolean>(false);
@@ -225,31 +215,18 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
           text={portraitLoc.title}
           values={{
             link: (
-              <a
-                href="https://dlportraits.space/"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href="https://dlportraits.space/" target="_blank" rel="noreferrer">
                 {portraitLoc.link}
               </a>
             ),
           }}
         />
       </h3>
-      <input
-        type="text"
-        autoComplete="off"
-        list="portraitList"
-        onChange={validateDatalistInput}
-      />
+      <input type="text" autoComplete="off" list="portraitList" onChange={validateDatalistInput} />
       <datalist id="portraitList">{options}</datalist>
       <br />
       <label>{portraitLoc.useGroups}</label>
-      <input
-        type="checkbox"
-        checked={useGroups}
-        onChange={(e) => setUseGroups(e.target.checked)}
-      />
+      <input type="checkbox" checked={useGroups} onChange={(e) => setUseGroups(e.target.checked)} />
       <br />
       {useGroups && (
         <>
@@ -323,18 +300,10 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({
     if (!response) return;
 
     const newFaces = [
-      ...new Set(
-        response.characters[charId].groups
-          .map((group) => [group[0], group[1]])
-          .flat()
-      ),
+      ...new Set(response.characters[charId].groups.map((group) => [group[0], group[1]]).flat()),
     ];
     const newMouths = [
-      ...new Set(
-        response.characters[charId].groups
-          .map((group) => [group[2], group[3]])
-          .flat()
-      ),
+      ...new Set(response.characters[charId].groups.map((group) => [group[2], group[3]]).flat()),
     ];
 
     setFaces(newFaces);
@@ -399,9 +368,7 @@ async function drawPortraitAndRender(
   base.close();
   atlas.close();
 
-  const blob = await new Promise<Blob | null>((resolve) =>
-    portraitCanvas.toBlob(resolve)
-  );
+  const blob = await new Promise<Blob | null>((resolve) => portraitCanvas.toBlob(resolve));
   if (blob === null) return;
   const url = URL.createObjectURL(blob);
 

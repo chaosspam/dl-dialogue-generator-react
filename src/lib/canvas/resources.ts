@@ -52,18 +52,18 @@ export class DrawResources {
       this.loadCached(backgroundUri(dialogueType), CacheLifetime.Persistent),
       this.loadCached(emotionUri(settings), CacheLifetime.Persistent),
       this.loadCached(overlayUri(dialogueType, lang), CacheLifetime.Persistent),
-      this.loadCached(
-        `/images/${"skip_" + lang}.png`,
-        CacheLifetime.Persistent
-      ),
+      this.loadCached(`/images/${"skip_" + lang}.png`, CacheLifetime.Persistent),
     ]);
     const layerImages = Promise.all(
       layers.map((layer) => this.loadCached(layer.src, CacheLifetime.WhileRef))
     );
     const font = document.fonts.load(`30px dragalialost_${lang}`);
 
-    const [[background, emotion, overlay, skip], layerBitmaps] =
-      await Promise.all([textures, layerImages, font]);
+    const [[background, emotion, overlay, skip], layerBitmaps] = await Promise.all([
+      textures,
+      layerImages,
+      font,
+    ]);
 
     this.pruneUnused(layers.map((layer) => layer.src));
 
@@ -75,10 +75,7 @@ export class DrawResources {
    * @param uri - URI of the image file, or null/undefined for none
    * @returns The image, or null if there is none or it failed to load
    */
-  private async loadCached(
-    uri: string | null | undefined,
-    lifetime: CacheLifetime
-  ) {
+  private async loadCached(uri: string | null | undefined, lifetime: CacheLifetime) {
     if (!uri) return null;
 
     const cached = this.cache.get(uri);

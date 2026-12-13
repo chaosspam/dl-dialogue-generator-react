@@ -5,10 +5,7 @@ import type { Layer, UpdateLayer } from "@/types/data";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilter } from "@fortawesome/free-solid-svg-icons";
 
-const parameterInfo: Record<
-  string,
-  { unit: string; initial: string | number }
-> = {
+const parameterInfo: Record<string, { unit: string; initial: string | number }> = {
   length: {
     unit: "px",
     initial: 0,
@@ -99,10 +96,7 @@ interface FilterPanelProps {
   updateLayer: UpdateLayer;
 }
 
-const FilterPanel: FunctionComponent<FilterPanelProps> = ({
-  layer,
-  updateLayer,
-}) => {
+const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }) => {
   const loc = useLanguage().loc.layers;
 
   const [filterType, setFilterType] = useState<FilterType | "">("");
@@ -121,9 +115,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
       default:
         const { cssName, arguments: args } = filterArguments[type];
         if (!args) return cssName;
-        const joined = values
-          .map((v) => `${v.value}${parameterInfo[v.type].unit}`)
-          .join(" ");
+        const joined = values.map((v) => `${v.value}${parameterInfo[v.type].unit}`).join(" ");
         return `${cssName}(${joined})`;
     }
   }
@@ -165,9 +157,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
   function updateFilterValue(index: number, value: string) {
     applyFilter(
       filterType,
-      filterValue.map((prevVal, i) =>
-        i === index ? { ...prevVal, value } : prevVal
-      )
+      filterValue.map((prevVal, i) => (i === index ? { ...prevVal, value } : prevVal))
     );
   }
 
@@ -198,11 +188,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
       <div className="input-group--delete">
         <input
           type="text"
-          value={
-            filterType !== ""
-              ? `${originalValue} ${getFilter()}`.trim()
-              : layer.filter
-          }
+          value={filterType !== "" ? `${originalValue} ${getFilter()}`.trim() : layer.filter}
           disabled={filterType !== ""}
           onChange={(e) => {
             setOriginalValue(e.target.value);
@@ -223,9 +209,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({
           <label>{loc.filter.type.label}</label>
           <select
             value={filterType}
-            onChange={(e) =>
-              changeFilterType(e.target.value as FilterType | "")
-            }
+            onChange={(e) => changeFilterType(e.target.value as FilterType | "")}
           >
             <option value="">{loc.filter.type.options.none}</option>
             {filterTypes.map((type) => (

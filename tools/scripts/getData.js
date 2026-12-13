@@ -6,9 +6,9 @@ async function fetchBackgroundImages() {
     );
     if (response.ok) {
       let json = await response.json();
-      let imageTitles = json.query.pages[
-        Object.keys(json.query.pages)[0]
-      ].images.map((e) => e.title);
+      let imageTitles = json.query.pages[Object.keys(json.query.pages)[0]].images.map(
+        (e) => e.title
+      );
       let imagesrc = [];
       for (let i = 0; i < imageTitles.length; i++) {
         let imageResponse = await fetch(
@@ -18,8 +18,7 @@ async function fetchBackgroundImages() {
         if (imageResponse.ok) {
           let imageJson = await imageResponse.json();
           imagesrc.push({
-            url: imageJson.query.pages[Object.keys(imageJson.query.pages)[0]]
-              .imageinfo[0].url,
+            url: imageJson.query.pages[Object.keys(imageJson.query.pages)[0]].imageinfo[0].url,
           });
         } else {
           console.error(response.code);

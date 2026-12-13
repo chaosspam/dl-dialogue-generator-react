@@ -46,9 +46,7 @@ const App: FunctionComponent = () => {
   /**
    * Generate a download link and click it
    */
-  async function downloadImage(
-    e: React.MouseEvent<Element, MouseEvent>
-  ): Promise<void> {
+  async function downloadImage(e: React.MouseEvent<Element, MouseEvent>): Promise<void> {
     const downloadButton = e.currentTarget as HTMLButtonElement;
 
     const settingsLoc = loc.settings;
@@ -70,11 +68,7 @@ const App: FunctionComponent = () => {
   return (
     <>
       <header className={styles.header}>
-        <img
-          className={styles.brand}
-          src="/images/notice_l.png"
-          alt={loc.app.logoAlt}
-        />
+        <img className={styles.brand} src="/images/notice_l.png" alt={loc.app.logoAlt} />
         <div>
           <h1 className={styles.title}>{loc.app.header.title}</h1>
           <h2 className={styles.subtitle}>{loc.app.header.subtitle}</h2>
@@ -112,10 +106,7 @@ const App: FunctionComponent = () => {
         <FontAwesomeIcon icon={faThumbTack} />
         <span className="sr-only">{loc.app.pin}</span>
       </button>
-      <button
-        className={styles.backToTop}
-        onClick={() => window.scrollTo({ top: 0 })}
-      >
+      <button className={styles.backToTop} onClick={() => window.scrollTo({ top: 0 })}>
         <FontAwesomeIcon icon={faAngleUp} />
         <span className="sr-only">{loc.app.toTop}</span>
       </button>

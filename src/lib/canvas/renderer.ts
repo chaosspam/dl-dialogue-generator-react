@@ -7,9 +7,7 @@ import { wrapLines } from "./wrap";
  * 2D context the renderer draws with. Includes the OffscreenCanvas context so
  * the drawing code is ready for a switch to OffscreenCanvas.
  */
-export type Context2D =
-  | CanvasRenderingContext2D
-  | OffscreenCanvasRenderingContext2D;
+export type Context2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
 const emotionFromSide = 180;
 const emotionYPos = 250;
@@ -202,9 +200,7 @@ function drawEmotion(ctx: Context2D, settings: Settings, image: ImageBitmap) {
   drawImageWithData(
     ctx,
     image,
-    settings.emotionIsLeft
-      ? emotionFromSide
-      : ctx.canvas.width - emotionFromSide,
+    settings.emotionIsLeft ? emotionFromSide : ctx.canvas.width - emotionFromSide,
     emotionYPos,
     {
       offsetX: settings.emotionOffsetX,

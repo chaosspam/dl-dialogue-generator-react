@@ -1,12 +1,6 @@
 import { faVolumeUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  type FunctionComponent,
-  type MutableRefObject,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type FunctionComponent, type MutableRefObject, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
 
 const VolumeSlider: FunctionComponent = () => {

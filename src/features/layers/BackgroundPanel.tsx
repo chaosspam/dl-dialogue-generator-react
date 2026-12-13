@@ -16,31 +16,12 @@ interface BackgroundItem {
   url: string;
 }
 
-const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({
-  activeLayer,
-  updateLayer,
-}) => {
+const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updateLayer }) => {
   const loc = useLanguage().loc.layers.background;
-  const backgroundItems = getBackgroundItems(
-    backgroundData.background,
-    activeLayer,
-    updateLayer
-  );
-  const skyboxItems = getBackgroundItems(
-    backgroundData.skybox,
-    activeLayer,
-    updateLayer
-  );
-  const cloudItems = getBackgroundItems(
-    backgroundData.cloud,
-    activeLayer,
-    updateLayer
-  );
-  const overlayItems = getBackgroundItems(
-    backgroundData.overlay,
-    activeLayer,
-    updateLayer
-  );
+  const backgroundItems = getBackgroundItems(backgroundData.background, activeLayer, updateLayer);
+  const skyboxItems = getBackgroundItems(backgroundData.skybox, activeLayer, updateLayer);
+  const cloudItems = getBackgroundItems(backgroundData.cloud, activeLayer, updateLayer);
+  const overlayItems = getBackgroundItems(backgroundData.overlay, activeLayer, updateLayer);
 
   return (
     <div className={styles.panel}>

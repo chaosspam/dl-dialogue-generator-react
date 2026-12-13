@@ -30,10 +30,7 @@ const Footer: FunctionComponent = () => {
       </a>
       <br />
       <div className={styles.otherInfo}>
-        <a
-          href="https://github.com/chaosspam/dl-dialogue-generator-react"
-          title="Github"
-        >
+        <a href="https://github.com/chaosspam/dl-dialogue-generator-react" title="Github">
           <FontAwesomeIcon icon={faGithub} />
           <span className="sr-only">Github</span>
         </a>

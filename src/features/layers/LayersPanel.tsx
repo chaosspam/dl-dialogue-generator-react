@@ -16,11 +16,7 @@ import {
   TouchSensor,
   closestCenter,
 } from "@dnd-kit/core";
-import {
-  SortableContext,
-  useSortable,
-  rectSortingStrategy,
-} from "@dnd-kit/sortable";
+import { SortableContext, useSortable, rectSortingStrategy } from "@dnd-kit/sortable";
 import { restrictToWindowEdges, snapCenterToCursor } from "@dnd-kit/modifiers";
 
 import { useLanguage } from "@/i18n/language-context";
@@ -50,17 +46,13 @@ export interface LayerModifyProps {
   updateLayer: UpdateLayer;
 }
 
-export const LayersPanel: FunctionComponent<LayersPanelProps> = ({
-  layers,
-  layerOperations,
-}) => {
+export const LayersPanel: FunctionComponent<LayersPanelProps> = ({ layers, layerOperations }) => {
   const [activeTabId, setActiveTab] = useState(() => layers.at(-1)?.id ?? 0);
   const [portraitPanelActive, setPortraitPanelActive] = useState(false);
   const [backgroundPanelActive, setBackgroundPanelActive] = useState(false);
   const [deletePanelActive, setDeletePanelActive] = useState(false);
 
-  const { addLayerDefault, removeLayer, updateLayer, reorderLayer } =
-    layerOperations;
+  const { addLayerDefault, removeLayer, updateLayer, reorderLayer } = layerOperations;
 
   // Switch to the last layer whenever a layer is added or removed
   const [prevLayerCount, setPrevLayerCount] = useState(layers.length);
@@ -152,10 +144,7 @@ export const LayersPanel: FunctionComponent<LayersPanelProps> = ({
           <PortraitPanel activeLayer={activeTabId} updateLayer={updateLayer} />
         )}
         {backgroundPanelActive && (
-          <BackgroundPanel
-            activeLayer={activeTabId}
-            updateLayer={updateLayer}
-          />
+          <BackgroundPanel activeLayer={activeTabId} updateLayer={updateLayer} />
         )}
       </div>
       <LayerDeletePrompt
@@ -174,26 +163,18 @@ interface LayerTabProps {
   onClick: (layerId: number) => void;
 }
 
-const LayerTab: FunctionComponent<LayerTabProps> = ({
-  index,
-  activeTab,
-  layer,
-  onClick,
-}) => {
-  const { active, attributes, listeners, setNodeRef, transform, transition } =
-    useSortable({
-      id: `tab_${layer.id}`,
-      data: {
-        index: index,
-      },
-    });
+const LayerTab: FunctionComponent<LayerTabProps> = ({ index, activeTab, layer, onClick }) => {
+  const { active, attributes, listeners, setNodeRef, transform, transition } = useSortable({
+    id: `tab_${layer.id}`,
+    data: {
+      index: index,
+    },
+  });
 
   const isActive = active !== null && active.id === `tab_${layer.id}`;
 
   const style = {
-    transform: transform
-      ? `translate3d(${transform.x}px, ${transform.y}px, 0)`
-      : undefined,
+    transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
     transition,
   };
 
@@ -280,9 +261,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           max={1}
           step={0.01}
           value={layer.opacity !== undefined ? layer.opacity : 1}
-          onChange={(e) =>
-            updateLayer(layer.id, { opacity: parseFloat(e.target.value) })
-          }
+          onChange={(e) => updateLayer(layer.id, { opacity: parseFloat(e.target.value) })}
         />
         <SliderGroup
           label={
@@ -294,9 +273,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           max={400}
           step={1}
           value={layer.offsetX}
-          onChange={(e) =>
-            updateLayer(layer.id, { offsetX: parseFloat(e.target.value) })
-          }
+          onChange={(e) => updateLayer(layer.id, { offsetX: parseFloat(e.target.value) })}
         />
         <SliderGroup
           label={
@@ -308,9 +285,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           max={400}
           step={1}
           value={layer.offsetY}
-          onChange={(e) =>
-            updateLayer(layer.id, { offsetY: parseFloat(e.target.value) })
-          }
+          onChange={(e) => updateLayer(layer.id, { offsetY: parseFloat(e.target.value) })}
         />
         <SliderGroup
           label={
@@ -322,9 +297,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           max={180}
           step={0.1}
           value={layer.rotation !== undefined ? layer.rotation : 0}
-          onChange={(e) =>
-            updateLayer(layer.id, { rotation: parseFloat(e.target.value) })
-          }
+          onChange={(e) => updateLayer(layer.id, { rotation: parseFloat(e.target.value) })}
         />
         <SliderGroup
           label={
@@ -336,9 +309,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           max={3}
           step={0.1}
           value={layer.scale !== undefined ? layer.scale : 1}
-          onChange={(e) =>
-            updateLayer(layer.id, { scale: parseFloat(e.target.value) })
-          }
+          onChange={(e) => updateLayer(layer.id, { scale: parseFloat(e.target.value) })}
         />
         <label>
           <FontAwesomeIcon icon={faArrowRightArrowLeft} /> {loc.flipX}
@@ -375,16 +346,10 @@ const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
       <button className="button delete" onClick={openPrompt}>
         {loc.panelButtons.delete}
       </button>
-      <button
-        className={`button ${portraitActive ? "selected" : ""}`}
-        onClick={togglePortrait}
-      >
+      <button className={`button ${portraitActive ? "selected" : ""}`} onClick={togglePortrait}>
         {loc.panelButtons.portrait}
       </button>
-      <button
-        className={`button ${backgroundActive ? "selected" : ""}`}
-        onClick={toggleBackground}
-      >
+      <button className={`button ${backgroundActive ? "selected" : ""}`} onClick={toggleBackground}>
         {loc.panelButtons.background}
       </button>
     </>
