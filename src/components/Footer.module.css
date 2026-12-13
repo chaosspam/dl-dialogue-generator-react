@@ -19,7 +19,7 @@
     font-size: var(--font-size-xl);
 
     &:hover {
-      color: var(--danger);
+      color: var(--color-inverse-primary);
     }
   }
 }
