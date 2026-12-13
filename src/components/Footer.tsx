@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { FunctionComponent } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { LanguageSelect } from "./LanguageSelect";
+import { ThemeSelect } from "./ThemeSelect";
 
 const Footer: FunctionComponent = () => {
   const { loc } = useLanguage();
@@ -12,6 +13,7 @@ const Footer: FunctionComponent = () => {
   return (
     <footer className={styles.footer}>
       <LanguageSelect />
+      <ThemeSelect />
       <a href="https://ko-fi.com/N4N34N2U2" target="_blank" rel="noreferrer">
         <img
           width="95"

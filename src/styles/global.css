@@ -1,4 +1,6 @@
 :root {
+  /* Follows the OS by default; ThemeSelect sets data-theme to override */
+  color-scheme: light dark;
   font-size: 18px;
   --content-font-family:
     "DM Sans", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁",
@@ -9,59 +11,79 @@
     "Heiti TC", "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體",
     "Microsoft JhengHei", sans-serif;
 
-  --color-primary: rgb(26 53 102);
-  --color-surface-tint: rgb(70 93 145);
-  --color-on-primary: rgb(255 255 255);
-  --color-primary-container: rgb(85 108 161);
-  --color-on-primary-container: rgb(255 255 255);
-  --color-secondary: rgb(47 54 72);
-  --color-on-secondary: rgb(255 255 255);
-  --color-secondary-container: rgb(102 109 128);
-  --color-on-secondary-container: rgb(255 255 255);
-  --color-tertiary: rgb(71 45 73);
-  --color-on-tertiary: rgb(255 255 255);
-  --color-tertiary-container: rgb(129 99 130);
-  --color-on-tertiary-container: rgb(255 255 255);
-  --color-error: rgb(116 0 6);
-  --color-on-error: rgb(255 255 255);
-  --color-error-container: rgb(207 44 39);
-  --color-on-error-container: rgb(255 255 255);
-  --color-background: rgb(250 249 255);
-  --color-on-background: rgb(26 27 32);
-  --color-surface: rgb(250 249 255);
-  --color-on-surface: rgb(15 17 22);
-  --color-surface-variant: rgb(225 226 236);
-  --color-on-surface-variant: rgb(52 54 62);
-  --color-outline: rgb(80 82 90);
-  --color-outline-variant: rgb(107 109 117);
+  --color-primary: light-dark(rgb(26 53 102), rgb(208 220 255));
+  --color-surface-tint: light-dark(rgb(70 93 145), rgb(175 198 255));
+  --color-on-primary: light-dark(rgb(255 255 255), rgb(4 35 85));
+  --color-primary-container: light-dark(rgb(85 108 161), rgb(120 144 199));
+  --color-on-primary-container: light-dark(rgb(255 255 255), rgb(0 0 0));
+  --color-secondary: light-dark(rgb(47 54 72), rgb(213 220 243));
+  --color-on-secondary: light-dark(rgb(255 255 255), rgb(30 37 54));
+  --color-secondary-container: light-dark(rgb(102 109 128), rgb(137 144 165));
+  --color-on-secondary-container: light-dark(rgb(255 255 255), rgb(0 0 0));
+  --color-tertiary: light-dark(rgb(71 45 73), rgb(246 209 244));
+  --color-on-tertiary: light-dark(rgb(255 255 255), rgb(53 29 55));
+  --color-tertiary-container: light-dark(rgb(129 99 130), rgb(167 134 167));
+  --color-on-tertiary-container: light-dark(rgb(255 255 255), rgb(0 0 0));
+  --color-error: light-dark(rgb(116 0 6), rgb(255 210 204));
+  --color-on-error: light-dark(rgb(255 255 255), rgb(84 0 3));
+  --color-error-container: light-dark(rgb(207 44 39), rgb(255 84 73));
+  --color-on-error-container: light-dark(rgb(255 255 255), rgb(0 0 0));
+  --color-background: light-dark(rgb(250 249 255), rgb(18 19 24));
+  --color-on-background: light-dark(rgb(26 27 32), rgb(226 226 233));
+  --color-surface: light-dark(rgb(250 249 255), rgb(18 19 24));
+  --color-on-surface: light-dark(rgb(15 17 22), rgb(255 255 255));
+  --color-surface-variant: light-dark(rgb(225 226 236), rgb(68 70 79));
+  --color-on-surface-variant: light-dark(rgb(52 54 62), rgb(219 220 230));
+  --color-outline: light-dark(rgb(80 82 90), rgb(176 177 187));
+  --color-outline-variant: light-dark(rgb(107 109 117), rgb(142 144 153));
   --color-shadow: rgb(0 0 0);
   --color-scrim: rgb(0 0 0);
-  --color-inverse-surface: rgb(47 48 54);
-  --color-inverse-on-surface: rgb(241 240 247);
-  --color-inverse-primary: rgb(175 198 255);
-  --color-primary-fixed: rgb(85 108 161);
-  --color-on-primary-fixed: rgb(255 255 255);
-  --color-primary-fixed-dim: rgb(60 84 135);
-  --color-on-primary-fixed-variant: rgb(255 255 255);
-  --color-secondary-fixed: rgb(102 109 128);
-  --color-on-secondary-fixed: rgb(255 255 255);
-  --color-secondary-fixed-dim: rgb(77 85 103);
-  --color-on-secondary-fixed-variant: rgb(255 255 255);
-  --color-tertiary-fixed: rgb(129 99 130);
-  --color-on-tertiary-fixed: rgb(255 255 255);
-  --color-tertiary-fixed-dim: rgb(103 75 105);
-  --color-on-tertiary-fixed-variant: rgb(255 255 255);
-  --color-surface-dim: rgb(198 198 205);
-  --color-surface-bright: rgb(250 249 255);
-  --color-surface-container-lowest: rgb(255 255 255);
-  --color-surface-container-low: rgb(243 243 250);
-  --color-surface-container: rgb(232 231 239);
-  --color-surface-container-high: rgb(220 220 227);
-  --color-surface-container-highest: rgb(209 209 216);
+  --color-inverse-surface: light-dark(rgb(47 48 54), rgb(226 226 233));
+  --color-inverse-on-surface: light-dark(rgb(241 240 247), rgb(40 42 47));
+  --color-inverse-primary: light-dark(rgb(175 198 255), rgb(46 71 121));
+  --color-primary-fixed: light-dark(rgb(85 108 161), rgb(217 226 255));
+  --color-on-primary-fixed: light-dark(rgb(255 255 255), rgb(0 16 47));
+  --color-primary-fixed-dim: light-dark(rgb(60 84 135), rgb(175 198 255));
+  --color-on-primary-fixed-variant: light-dark(
+    rgb(255 255 255),
+    rgb(26 53 102)
+  );
+  --color-secondary-fixed: light-dark(rgb(102 109 128), rgb(219 226 249));
+  --color-on-secondary-fixed: light-dark(rgb(255 255 255), rgb(9 17 33));
+  --color-secondary-fixed-dim: light-dark(rgb(77 85 103), rgb(191 198 220));
+  --color-on-secondary-fixed-variant: light-dark(
+    rgb(255 255 255),
+    rgb(47 54 72)
+  );
+  --color-tertiary-fixed: light-dark(rgb(129 99 130), rgb(252 215 251));
+  --color-on-tertiary-fixed: light-dark(rgb(255 255 255), rgb(30 8 33));
+  --color-tertiary-fixed-dim: light-dark(rgb(103 75 105), rgb(223 187 222));
+  --color-on-tertiary-fixed-variant: light-dark(
+    rgb(255 255 255),
+    rgb(71 45 73)
+  );
+  --color-surface-dim: light-dark(rgb(198 198 205), rgb(18 19 24));
+  --color-surface-bright: light-dark(rgb(250 249 255), rgb(67 68 74));
+  --color-surface-container-lowest: light-dark(rgb(255 255 255), rgb(6 7 12));
+  --color-surface-container-low: light-dark(rgb(243 243 250), rgb(28 29 35));
+  --color-surface-container: light-dark(rgb(232 231 239), rgb(38 40 45));
+  --color-surface-container-high: light-dark(rgb(220 220 227), rgb(49 50 56));
+  --color-surface-container-highest: light-dark(
+    rgb(209 209 216),
+    rgb(60 61 67)
+  );
 
   --color-input-background: var(--color-surface);
   --color-input-text: var(--color-on-surface);
   --color-input-border: var(--color-outline);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 html {
@@ -370,60 +392,6 @@ textarea {
   position: absolute !important;
   width: 1px !important;
   white-space: nowrap !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: rgb(208 220 255);
-    --color-surface-tint: rgb(175 198 255);
-    --color-on-primary: rgb(4 35 85);
-    --color-primary-container: rgb(120 144 199);
-    --color-on-primary-container: rgb(0 0 0);
-    --color-secondary: rgb(213 220 243);
-    --color-on-secondary: rgb(30 37 54);
-    --color-secondary-container: rgb(137 144 165);
-    --color-on-secondary-container: rgb(0 0 0);
-    --color-tertiary: rgb(246 209 244);
-    --color-on-tertiary: rgb(53 29 55);
-    --color-tertiary-container: rgb(167 134 167);
-    --color-on-tertiary-container: rgb(0 0 0);
-    --color-error: rgb(255 210 204);
-    --color-on-error: rgb(84 0 3);
-    --color-error-container: rgb(255 84 73);
-    --color-on-error-container: rgb(0 0 0);
-    --color-background: rgb(18 19 24);
-    --color-on-background: rgb(226 226 233);
-    --color-surface: rgb(18 19 24);
-    --color-on-surface: rgb(255 255 255);
-    --color-surface-variant: rgb(68 70 79);
-    --color-on-surface-variant: rgb(219 220 230);
-    --color-outline: rgb(176 177 187);
-    --color-outline-variant: rgb(142 144 153);
-    --color-shadow: rgb(0 0 0);
-    --color-scrim: rgb(0 0 0);
-    --color-inverse-surface: rgb(226 226 233);
-    --color-inverse-on-surface: rgb(40 42 47);
-    --color-inverse-primary: rgb(46 71 121);
-    --color-primary-fixed: rgb(217 226 255);
-    --color-on-primary-fixed: rgb(0 16 47);
-    --color-primary-fixed-dim: rgb(175 198 255);
-    --color-on-primary-fixed-variant: rgb(26 53 102);
-    --color-secondary-fixed: rgb(219 226 249);
-    --color-on-secondary-fixed: rgb(9 17 33);
-    --color-secondary-fixed-dim: rgb(191 198 220);
-    --color-on-secondary-fixed-variant: rgb(47 54 72);
-    --color-tertiary-fixed: rgb(252 215 251);
-    --color-on-tertiary-fixed: rgb(30 8 33);
-    --color-tertiary-fixed-dim: rgb(223 187 222);
-    --color-on-tertiary-fixed-variant: rgb(71 45 73);
-    --color-surface-dim: rgb(18 19 24);
-    --color-surface-bright: rgb(67 68 74);
-    --color-surface-container-lowest: rgb(6 7 12);
-    --color-surface-container-low: rgb(28 29 35);
-    --color-surface-container: rgb(38 40 45);
-    --color-surface-container-high: rgb(49 50 56);
-    --color-surface-container-highest: rgb(60 61 67);
-  }
 }
 
 @media (max-width: 768px) {

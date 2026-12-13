@@ -41,6 +41,13 @@
       rel="stylesheet"
     />
     <title>Dragalia Lost Dialogue Screen Generator</title>
+    <script>
+      // Apply a saved manual theme before first paint (see ThemeSelect)
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.dataset.theme = theme;
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

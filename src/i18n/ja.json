@@ -144,7 +144,11 @@
     },
     "footer": {
       "disclaimer": "当サイトに記載されている写真・イラストの著作権はCygames/任天堂に帰属します",
-      "languageSelect": "言語"
+      "languageSelect": "言語",
+      "themeSelect": "テーマ",
+      "themeSystem": "システム設定",
+      "themeLight": "ライト",
+      "themeDark": "ダーク"
     }
   }
 }

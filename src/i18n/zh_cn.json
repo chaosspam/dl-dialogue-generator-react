@@ -144,7 +144,11 @@
     },
     "footer": {
       "disclaimer": "角色/图像均为Cygames/任天堂所有 ",
-      "languageSelect": "语言"
+      "languageSelect": "语言",
+      "themeSelect": "主题",
+      "themeSystem": "跟随系统",
+      "themeLight": "浅色",
+      "themeDark": "深色"
     }
   }
 }

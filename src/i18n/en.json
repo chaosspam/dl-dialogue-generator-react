@@ -144,7 +144,11 @@
     },
     "footer": {
       "disclaimer": "All characters/images belong to Cygames and Nintendo",
-      "languageSelect": "Language"
+      "languageSelect": "Language",
+      "themeSelect": "Theme",
+      "themeSystem": "System",
+      "themeLight": "Light",
+      "themeDark": "Dark"
     }
   }
 }
