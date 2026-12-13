@@ -195,7 +195,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
           </>
         }
       >
-        <div className="input-group--delete">
+        <div className={styles.filterRow}>
           <TextInput
             value={filterType !== "" ? `${originalValue} ${getFilter()}`.trim() : layer.filter}
             disabled={filterType !== ""}
