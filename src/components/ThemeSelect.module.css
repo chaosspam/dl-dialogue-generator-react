@@ -1,5 +1,16 @@
+.wrapper {
+  display: inline-flex;
+  /* Baseline so the select lines up with the language select beside it */
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 15px 10px 0 10px;
+}
+
+.icon {
+  color: var(--color-on-surface-variant);
+}
+
 select.themeSelect {
   width: 150px;
-  margin: 15px 10px 0 10px;
   display: inline-block;
 }
