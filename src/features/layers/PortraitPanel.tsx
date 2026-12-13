@@ -226,33 +226,41 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
       </h3>
       <TextInput autoComplete="off" list="portraitList" onChange={validateDatalistInput} />
       <datalist id="portraitList">{options}</datalist>
-      <br />
-      <label>{portraitLoc.useGroups}</label>
-      <Checkbox checked={useGroups} onChange={(e) => setUseGroups(e.target.checked)} />
-      <br />
-      {useGroups && (
-        <>
-          <label>{portraitLoc.mouthOpen}</label>
-          <Checkbox checked={mouthOpen} onChange={(e) => setMouthOpen(e.target.checked)} />
-          <label>{portraitLoc.eyesClosed}</label>
-          <Checkbox checked={eyesClosed} onChange={(e) => setEyesClosed(e.target.checked)} />
-        </>
-      )}
-      <br />
+      <div className={styles.toggles}>
+        <Checkbox
+          label={portraitLoc.useGroups}
+          checked={useGroups}
+          onChange={(e) => setUseGroups(e.target.checked)}
+        />
+        {useGroups && (
+          <div className={styles.toggleRow}>
+            <Checkbox
+              label={portraitLoc.mouthOpen}
+              checked={mouthOpen}
+              onChange={(e) => setMouthOpen(e.target.checked)}
+            />
+            <Checkbox
+              label={portraitLoc.eyesClosed}
+              checked={eyesClosed}
+              onChange={(e) => setEyesClosed(e.target.checked)}
+            />
+          </div>
+        )}
+      </div>
 
       {useGroups ? (
         <>
-          <label>{portraitLoc.groups}</label>
+          <h4 className={styles.sectionTitle}>{portraitLoc.groups}</h4>
           <hr />
           <div className={styles.container}>{groupItems}</div>
         </>
       ) : (
         <>
-          <label>{portraitLoc.face}</label>
+          <h4 className={styles.sectionTitle}>{portraitLoc.face}</h4>
           <hr />
           <div className={styles.container}>{faceParts}</div>
 
-          <label>{portraitLoc.mouth}</label>
+          <h4 className={styles.sectionTitle}>{portraitLoc.mouth}</h4>
           <hr />
           <div className={styles.container}>{mouthParts}</div>
         </>

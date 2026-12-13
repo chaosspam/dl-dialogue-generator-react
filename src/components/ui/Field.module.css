@@ -1,0 +1,23 @@
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  padding: 0;
+
+  svg {
+    width: 25px;
+    margin-right: var(--space-1);
+  }
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}

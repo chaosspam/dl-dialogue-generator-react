@@ -1,4 +1,5 @@
 import type { FunctionComponent, JSX } from "react";
+import { Field } from "./ui/Field";
 import { NumberInput } from "./ui/Input";
 import { Slider } from "./ui/Slider";
 
@@ -20,13 +21,12 @@ const SliderGroup: FunctionComponent<SliderGroupProps> = ({
   onChange,
 }) => {
   return (
-    <div>
-      <label>{label}</label>
+    <Field label={label}>
       <div className="input-group">
         <NumberInput min={min} max={max} step={step} value={value} onChange={onChange} />
         <Slider min={min} max={max} step={step} value={value} onChange={onChange} />
       </div>
-    </div>
+    </Field>
   );
 };
 

@@ -6,6 +6,7 @@ import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
+import { Field } from "@/components/ui/Field";
 import { FileInput, TextInput } from "@/components/ui/Input";
 // import VolumeSlider from "./VolumeSlider";
 
@@ -218,7 +219,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <h2>
           <FontAwesomeIcon icon={faImage} /> {loc.image.label}
         </h2>
-        <label>{loc.image.recommendedSize}</label>
+        <p className={styles.hint}>{loc.image.recommendedSize}</p>
         <div className={styles.imgContainer}>
           <img
             src={layer.src}
@@ -239,11 +240,14 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         />
         {panelButtons}
       </div>
-      <div>
-        <div>
-          <label>
-            <FontAwesomeIcon icon={faPen} /> {loc.name}
-          </label>
+      <div className={styles.fields}>
+        <Field
+          label={
+            <>
+              <FontAwesomeIcon icon={faPen} /> {loc.name}
+            </>
+          }
+        >
           <TextInput
             placeholder={loc.name}
             defaultValue={layer.name}
@@ -251,7 +255,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
               updateLayer(layer.id, { name: e.target.value });
             }}
           />
-        </div>
+        </Field>
         <SliderGroup
           label={
             <>
@@ -312,10 +316,12 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           value={layer.scale !== undefined ? layer.scale : 1}
           onChange={(e) => updateLayer(layer.id, { scale: parseFloat(e.target.value) })}
         />
-        <label>
-          <FontAwesomeIcon icon={faArrowRightArrowLeft} /> {loc.flipX}
-        </label>
         <Checkbox
+          label={
+            <>
+              <FontAwesomeIcon icon={faArrowRightArrowLeft} /> {loc.flipX}
+            </>
+          }
           defaultChecked={layer.flipX}
           onChange={(e) => updateLayer(layer.id, { flipX: e.target.checked })}
         />

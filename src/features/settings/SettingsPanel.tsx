@@ -7,6 +7,7 @@ import { DialogueType, Emotion, type Settings } from "@/types/data";
 import SliderGroup from "@/components/SliderGroup";
 import { Button } from "@/components/ui/Button";
 import { Radio } from "@/components/ui/Checkbox";
+import { Field, FieldSet } from "@/components/ui/Field";
 import { TextArea, TextInput } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 
@@ -44,36 +45,31 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
   }
 
   return (
-    <div id="dialogueArea" className="settings">
-      <div>
-        <label>{loc.speakerName}</label>
+    <div id="dialogueArea" className={styles.panel}>
+      <Field label={loc.speakerName}>
         <TextInput
           placeholder={loc.speakerName}
-          id="name"
           value={settings.speaker}
           onChange={(e) => updateSettings({ speaker: e.target.value })}
         />
-      </div>
+      </Field>
 
-      <div>
-        <label>{loc.dialogueText}</label>
+      <Field label={loc.dialogueText}>
         <TextArea
-          id="dialogue"
           cols={45}
           rows={5}
           value={settings.dialogueText}
           onChange={(e) => updateSettings({ dialogueText: e.target.value })}
         />
-      </div>
+      </Field>
 
       <div>
-        <Button id="autoWrap" className={styles.button} onClick={autoWrap}>
+        <Button id="autoWrap" onClick={autoWrap}>
           {loc.autoWrap}
         </Button>
       </div>
 
-      <div>
-        <label>{loc.dialogueType.label}</label>
+      <Field label={loc.dialogueType.label}>
         <Select value={settings.dialogueType} onChange={updateDialogueType}>
           {Object.values(DialogueType).map((type) => (
             <option key={type} value={type}>
@@ -81,10 +77,9 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
             </option>
           ))}
         </Select>
-      </div>
+      </Field>
 
-      <div>
-        <label>{loc.font.label}</label>
+      <Field label={loc.font.label}>
         <Select value={settings.font} onChange={updateFont}>
           {Object.entries(loc.font.options).map(([font, name]) => (
             <option key={font} value={font}>
@@ -92,12 +87,10 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
             </option>
           ))}
         </Select>
-      </div>
+      </Field>
 
-      <div>
-        <label>{loc.emotion.label}</label>
+      <Field label={loc.emotion.label}>
         <Select
-          id="emotion"
           value={settings.emotion}
           onChange={(e) => updateSettings({ emotion: e.target.value as Emotion })}
         >
@@ -107,25 +100,22 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
             </option>
           ))}
         </Select>
-      </div>
+      </Field>
 
-      <div>
-        <label>{loc.emotionSide}</label>
+      <FieldSet label={loc.emotionSide}>
         <Radio
-          id="left"
+          label={loc.left}
           name="emotionside"
           checked={settings.emotionIsLeft}
           onChange={() => updateEmotionSide(true)}
         />
-        <label htmlFor="left">{loc.left}</label>
         <Radio
-          id="right"
+          label={loc.right}
           name="emotionside"
           checked={!settings.emotionIsLeft}
           onChange={() => updateEmotionSide(false)}
         />
-        <label htmlFor="right">{loc.right}</label>
-      </div>
+      </FieldSet>
 
       <SliderGroup
         label={loc.emotionOffsetX}
@@ -146,7 +136,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
       />
 
       <div>
-        <Button id="download" className={styles.button} onClick={downloadImage}>
+        <Button id="download" onClick={downloadImage}>
           {loc.download}
         </Button>
       </div>

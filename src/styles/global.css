@@ -131,16 +131,6 @@ section > div {
   margin: 0 var(--space-2);
 }
 
-label {
-  display: block;
-  margin: var(--space-2) 0;
-
-  svg {
-    width: 25px;
-    margin-right: var(--space-1);
-  }
-}
-
 summary {
   margin: var(--space-2) 0;
   cursor: pointer;
@@ -149,12 +139,6 @@ summary {
 .input-group {
   display: flex;
   align-items: center;
-}
-
-input ~ label {
-  display: inline;
-  margin-right: var(--space-4);
-  cursor: pointer;
 }
 
 .input-group--delete {
@@ -178,9 +162,5 @@ input ~ label {
 @media (max-width: 768px) {
   body {
     padding: var(--space-2);
-  }
-
-  input[type="radio"] ~ label {
-    margin-right: var(--space-2);
   }
 }

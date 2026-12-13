@@ -2,7 +2,8 @@ import styles from "./FilterPanel.module.css";
 
 import SliderGroup from "@/components/SliderGroup";
 import { Button } from "@/components/ui/Button";
-import { TextInput } from "@/components/ui/Input";
+import { Field } from "@/components/ui/Field";
+import { ColorInput, TextInput } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { type FunctionComponent, useState } from "react";
 import { type Language, useLanguage } from "@/i18n/language-context";
@@ -186,42 +187,48 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
   }
 
   return (
-    <div className="filter-panel">
-      <label>
-        <FontAwesomeIcon icon={faFilter} /> {loc.filter.label}
-      </label>
-      <div className="input-group--delete">
-        <TextInput
-          value={filterType !== "" ? `${originalValue} ${getFilter()}`.trim() : layer.filter}
-          disabled={filterType !== ""}
-          onChange={(e) => {
-            setOriginalValue(e.target.value);
-            updateLayer(layer.id, { filter: e.target.value });
-          }}
-          onFocus={showPanel}
-          onBlur={(e) => {
-            if (!e.relatedTarget) hidePanel();
-          }}
-        />
-        <Button variant="danger" onClick={clearFilter}>
-          ×
-        </Button>
-      </div>
+    <div className={styles.panel}>
+      <Field
+        label={
+          <>
+            <FontAwesomeIcon icon={faFilter} /> {loc.filter.label}
+          </>
+        }
+      >
+        <div className="input-group--delete">
+          <TextInput
+            value={filterType !== "" ? `${originalValue} ${getFilter()}`.trim() : layer.filter}
+            disabled={filterType !== ""}
+            onChange={(e) => {
+              setOriginalValue(e.target.value);
+              updateLayer(layer.id, { filter: e.target.value });
+            }}
+            onFocus={showPanel}
+            onBlur={(e) => {
+              if (!e.relatedTarget) hidePanel();
+            }}
+          />
+          <Button variant="danger" onClick={clearFilter}>
+            ×
+          </Button>
+        </div>
+      </Field>
 
       {panelOpen && (
-        <div>
-          <label>{loc.filter.type.label}</label>
-          <Select
-            value={filterType}
-            onChange={(e) => changeFilterType(e.target.value as FilterType | "")}
-          >
-            <option value="">{loc.filter.type.options.none}</option>
-            {filterTypes.map((type) => (
-              <option key={type} value={type}>
-                {loc.filter.type.options[type]}
-              </option>
-            ))}
-          </Select>
+        <div className={styles.panel}>
+          <Field label={loc.filter.type.label}>
+            <Select
+              value={filterType}
+              onChange={(e) => changeFilterType(e.target.value as FilterType | "")}
+            >
+              <option value="">{loc.filter.type.options.none}</option>
+              {filterTypes.map((type) => (
+                <option key={type} value={type}>
+                  {loc.filter.type.options[type]}
+                </option>
+              ))}
+            </Select>
+          </Field>
 
           {filterValue.map((item, index) => {
             switch (item.type) {
@@ -263,22 +270,20 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
                 );
               case "color":
                 return (
-                  <div key={`color-${index}`}>
-                    <label>{item.name}</label>
-                    <input
-                      type="color"
+                  <Field key={`color-${index}`} label={item.name}>
+                    <ColorInput
                       value={item.value}
                       onChange={(e) => updateFilterValue(index, e.target.value)}
                     />
-                  </div>
+                  </Field>
                 );
               default:
                 return undefined;
             }
           })}
-          <Button className={styles.save} onClick={hidePanel}>
-            {loc.filter.save}
-          </Button>
+          <div>
+            <Button onClick={hidePanel}>{loc.filter.save}</Button>
+          </div>
         </div>
       )}
     </div>
