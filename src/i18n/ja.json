@@ -74,6 +74,7 @@
       "portrait": {
         "title": "立ち絵 ({link}から)",
         "link": "sh0wer1eeさんの立ち絵ビューア",
+        "search": "キャラクター名",
         "face": "目",
         "mouth": "口",
         "useGroups": "グループを使用",

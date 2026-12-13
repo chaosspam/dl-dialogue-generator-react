@@ -74,6 +74,7 @@
       "portrait": {
         "title": "美术图 (以 {link}提供)",
         "link": "sh0wer1ee大佬的美术图生成器",
+        "search": "角色名称",
         "face": "脸部",
         "mouth": "嘴部",
         "useGroups": "使用组合",

@@ -6,6 +6,7 @@ import { useLanguage } from "@/i18n/language-context";
 import { LocText } from "@/i18n/LocText";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { TextInput } from "@/components/ui/Input";
+import { Field } from "@/components/ui/Field";
 import type { LayerModifyProps } from "./LayersPanel";
 import type { UpdateLayer } from "@/types/data";
 import type { FunctionComponent } from "react";
@@ -224,7 +225,9 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
           }}
         />
       </h3>
-      <TextInput autoComplete="off" list="portraitList" onChange={validateDatalistInput} />
+      <Field label={portraitLoc.search}>
+        <TextInput autoComplete="off" list="portraitList" onChange={validateDatalistInput} />
+      </Field>
       <datalist id="portraitList">{options}</datalist>
       <div className={styles.toggles}>
         <Checkbox

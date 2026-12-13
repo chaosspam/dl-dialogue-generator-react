@@ -74,6 +74,7 @@
       "portrait": {
         "title": "Character (Powered by {link})",
         "link": "sh0wer1ee's Portrait Viewer",
+        "search": "Character Name",
         "face": "Facial Expression",
         "mouth": "Mouth Expression",
         "useGroups": "Use Groups",
