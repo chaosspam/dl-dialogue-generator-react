@@ -20,17 +20,17 @@
   align-items: center;
   justify-content: center;
 
-  font-size: 20px;
+  font-size: var(--font-size-lg);
 }
 
 .backToTop {
-  right: 20px;
-  bottom: 15px;
+  right: var(--space-4);
+  bottom: var(--space-3);
 }
 
 .pin {
-  left: 20px;
-  bottom: 15px;
+  left: var(--space-4);
+  bottom: var(--space-3);
 }
 
 .previewCanvas {
@@ -49,8 +49,8 @@
   display: flex;
   align-items: center;
 
-  margin-bottom: 30px;
-  margin-right: 10px;
+  margin-bottom: var(--space-6);
+  margin-right: var(--space-2);
 }
 
 .title,
@@ -61,20 +61,20 @@
 
 .title {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--font-size-2xl);
   animation: fade-in-left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s both;
 }
 
 .subtitle {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--font-size-md);
   animation: fade-in-left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s both;
 }
 
 .brand {
   width: 40px;
   height: auto;
-  margin-right: 10px;
+  margin-right: var(--space-2);
   transform-origin: bottom right;
   animation: spin-out 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
@@ -114,13 +114,13 @@
     display: block;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 50px;
+    margin-bottom: var(--space-12);
   }
 
   .previewCanvas.pinned {
     position: fixed;
-    top: 10px;
-    left: 10px;
+    top: var(--space-2);
+    left: var(--space-2);
     width: 125px;
     height: 222px;
   }
@@ -133,7 +133,7 @@
     display: block;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 50px;
+    margin-bottom: var(--space-12);
   }
 
   .editSection {
@@ -142,15 +142,15 @@
 
   .header {
     justify-content: center;
-    margin: 10px 0 20px 0;
+    margin: var(--space-2) 0 var(--space-4) 0;
   }
 
   .title {
-    font-size: 1.5rem;
+    font-size: var(--font-size-xl);
   }
 
   .subtitle {
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
   }
 
   .backToTop,

@@ -1,22 +1,22 @@
 .footer {
-  padding-top: 15px;
+  padding-top: var(--space-3);
   text-align: center;
 }
 
 .disclaimer {
-  margin: 5px 0;
-  font-size: 12px;
+  margin: var(--space-1) 0;
+  font-size: var(--font-size-xs);
 }
 
 .otherInfo {
-  margin: 5px 0;
+  margin: var(--space-1) 0;
   display: flex;
   justify-content: center;
   align-items: center;
 
   svg {
     color: var(--color-on-surface);
-    font-size: 1.5rem;
+    font-size: var(--font-size-xl);
 
     &:hover {
       color: var(--danger);

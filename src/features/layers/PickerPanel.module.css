@@ -2,8 +2,8 @@
   --color-picker-item: var(--color-secondary-container);
   --color-picker-item-hover: var(--color-inverse-primary);
 
-  padding: 20px;
-  border-radius: 0 0 5px 5px;
+  padding: var(--space-4);
+  border-radius: 0 0 var(--radius) var(--radius);
 
   background-color: var(--color-surface-container-highest);
   color: var(--color-on-surface);
@@ -24,7 +24,7 @@
 .item {
   width: 128px;
   height: 128px;
-  margin: 4px;
+  margin: var(--space-1);
   display: block;
   cursor: pointer;
   background-color: var(--color-picker-item);

@@ -8,7 +8,7 @@
 }
 
 .tabPane h2 {
-  font-size: 1.2em;
+  font-size: var(--font-size-lg);
   margin: 0;
   color: var(--color-primary);
 }
@@ -23,11 +23,11 @@
 }
 
 .tabBar li {
-  padding: 0.5rem 0.75rem;
-  margin: 0 4px 0 0;
-  font-size: 0.95rem;
+  padding: var(--space-2) var(--space-3);
+  margin: 0 var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
   border: none;
-  border-radius: 5px 5px 0 0;
+  border-radius: var(--radius) var(--radius) 0 0;
   background-color: var(--color-tab);
   font-family: var(--content-font-family);
   color: var(--color-on-tab);
@@ -56,7 +56,7 @@
 }
 
 .tabBar li.dragging {
-  border-radius: 5px;
+  border-radius: var(--radius);
   background-color: color-mix(in srgb, var(--color-tab), var(--color-on-tab) var(--state-dragged));
   box-shadow: 5px 5px rgba(128, 128, 128, 0.25);
   cursor: grab;
@@ -68,7 +68,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-around;
-  padding: 20px 0px;
+  padding: var(--space-4) 0px;
   background-color: var(--color-tab-active);
   color: var(--color-on-tab-active);
   display: none;
@@ -98,7 +98,7 @@
 }
 
 .tabPane > div {
-  margin: 0 1em;
+  margin: 0 var(--space-4);
 }
 
 .imgContainer {
@@ -109,9 +109,9 @@
 @media (max-width: 768px) {
   .tabBar li {
     box-sizing: border-box;
-    padding: 7px 16px;
+    padding: var(--space-2) var(--space-4);
     margin: 0 2px 0 0;
-    font-size: 14px;
+    font-size: var(--font-size-xs);
     width: calc((100% / 3) - 4px);
     height: 32px;
   }

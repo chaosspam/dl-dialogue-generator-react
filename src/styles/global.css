@@ -1,13 +1,34 @@
 :root {
   /* Follows the OS by default; ThemeSelect sets data-theme to override */
   color-scheme: light dark;
-  font-size: 18px;
+
   --content-font-family:
     "DM Sans", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁", "Heiti TC",
     "蘋果儷中黑", "Apple LiGothic Medium", "微軟正黑體", "Microsoft JhengHei", sans-serif;
   --title-font-family:
     "Inter", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "黑體-繁", "Heiti TC", "蘋果儷中黑",
     "Apple LiGothic Medium", "微軟正黑體", "Microsoft JhengHei", sans-serif;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-12: 3rem;
+
+  --radius: 5px;
+
+  /* Font sizes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.75rem;
+
+  /* Checkbox, radio and slider thumb */
+  --control-size: 1rem;
 
   --color-primary: light-dark(rgb(26 53 102), rgb(208 220 255));
   --color-surface-tint: light-dark(rgb(70 93 145), rgb(175 198 255));
@@ -81,7 +102,7 @@ html {
 }
 
 body {
-  padding: 20px;
+  padding: var(--space-4);
 
   background: var(--color-surface);
   color: var(--color-on-surface);
@@ -97,7 +118,7 @@ canvas {
   background-repeat: no-repeat;
   background-size: 25%;
   background-color: black;
-  margin: 15px 0;
+  margin: var(--space-3) 0;
 }
 
 .hidden {
@@ -107,21 +128,21 @@ canvas {
 /* Input settings */
 
 section > div {
-  margin: 0 10px;
+  margin: 0 var(--space-2);
 }
 
 label {
   display: block;
-  margin: 7px 0;
+  margin: var(--space-2) 0;
 
   svg {
     width: 25px;
-    margin-right: 5px;
+    margin-right: var(--space-1);
   }
 }
 
 summary {
-  margin: 7px 0;
+  margin: var(--space-2) 0;
   cursor: pointer;
 }
 
@@ -136,7 +157,7 @@ input {
 
 input ~ label {
   display: inline;
-  margin-right: 1rem;
+  margin-right: var(--space-4);
   cursor: pointer;
 }
 
@@ -154,10 +175,10 @@ input[type="file"] {
   border: none;
   border-bottom: 1px solid var(--color-outline);
   border-radius: 0;
-  padding: 0.375rem;
+  padding: var(--space-2);
 
   color: var(--color-on-surface);
-  font-size: 1rem;
+  font-size: var(--font-size-md);
   font-family: var(--content-font-family);
   line-height: 1.2;
 
@@ -197,8 +218,8 @@ input[type="range"]:hover {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: var(--control-size);
+  height: var(--control-size);
   background: var(--color-primary);
   cursor: pointer; /* Cursor on hover */
   border-radius: 50%;
@@ -207,8 +228,8 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: var(--control-size);
+  height: var(--control-size);
   background: var(--color-primary);
   cursor: pointer; /* Cursor on hover */
   border-radius: 50%;
@@ -224,15 +245,15 @@ input[type="range"]:focus::-moz-range-thumb {
 
 input[type="number"] {
   width: 4em;
-  padding: 0.25rem;
-  margin-right: 0.5rem;
+  padding: var(--space-1);
+  margin-right: var(--space-2);
 }
 
 input[type="file"]::file-selector-button {
-  padding: 0.375rem 0.75rem;
-  margin: -0.375rem -0.75rem;
-  -webkit-margin-end: 0.75rem;
-  margin-inline-end: 0.75rem;
+  padding: var(--space-2) var(--space-3);
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3));
+  -webkit-margin-end: var(--space-3);
+  margin-inline-end: var(--space-3);
   color: var(--color-on-surface);
   background-color: var(--color-surface);
   pointer-events: none;
@@ -260,15 +281,15 @@ input[type="file"]:hover:not(:disabled):not([readonly])::file-selector-button {
 
 input[type="file"] {
   overflow: hidden;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
 }
 
 input[type="checkbox"],
 input[type="radio"] {
-  width: 18px;
-  height: 18px;
-  margin: 5px 0.25rem 0 0;
+  width: var(--control-size);
+  height: var(--control-size);
+  margin: var(--space-1) var(--space-1) 0 0;
   cursor: pointer;
 }
 
@@ -289,14 +310,14 @@ input:disabled {
 select {
   display: block;
   width: 100%;
-  padding: 0.375rem 2.25rem 0.375rem 0.75rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
-  padding-left: 0.5rem;
+  padding: var(--space-2) 2.25rem var(--space-2) var(--space-3);
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+  padding-left: var(--space-2);
   -moz-padding-start: calc(0.75rem - 3px);
 
   font-family: var(--content-font-family);
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   font-weight: 400;
   line-height: 1.2;
 
@@ -310,7 +331,7 @@ select {
     url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dbdce6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e")
   );
   background-repeat: no-repeat;
-  background-position: right 0.75rem center;
+  background-position: right var(--space-3) center;
   background-size: 16px 12px;
 
   border: none;
@@ -336,9 +357,9 @@ textarea {
 
 .button {
   display: inline-block;
-  margin: 0.75rem 0;
-  font-size: 1em;
-  padding: 0.5em;
+  margin: var(--space-3) 0;
+  font-size: var(--font-size-md);
+  padding: var(--space-2);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
   text-decoration: none;
@@ -401,10 +422,10 @@ textarea {
 
 @media (max-width: 768px) {
   body {
-    padding: 10px;
+    padding: var(--space-2);
   }
 
   input[type="radio"] ~ label {
-    margin-right: 10px;
+    margin-right: var(--space-2);
   }
 }
