@@ -12,7 +12,8 @@
       "logoAlt": "ストーリー画面メーカーのロゴ",
       "saveHint": "右クリックで保存",
       "pin": "固定",
-      "toTop": "トップへ戻る"
+      "toTop": "トップへ戻る",
+      "moreInfo": "詳細"
     },
     "layers": {
       "defaultNames": {
@@ -22,7 +23,7 @@
       "newLayer": "レイヤー",
       "image": {
         "label": "画像",
-        "recommendedSize": "(おすすめのサイズ: 750x1334)"
+        "recommendedSize": "おすすめのサイズ: 750x1334"
       },
       "name": "レイヤー名",
       "opacity": "不透明度",

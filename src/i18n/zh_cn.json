@@ -12,7 +12,8 @@
       "logoAlt": "对话生成器标志",
       "saveHint": "右键点击以保存",
       "pin": "固定",
-      "toTop": "回到顶部"
+      "toTop": "回到顶部",
+      "moreInfo": "更多信息"
     },
     "layers": {
       "defaultNames": {
@@ -22,7 +23,7 @@
       "newLayer": "图层",
       "image": {
         "label": "图片",
-        "recommendedSize": "(建议大小: 750x1334)"
+        "recommendedSize": "建议大小: 750x1334"
       },
       "name": "图层名称",
       "opacity": "不透明度",

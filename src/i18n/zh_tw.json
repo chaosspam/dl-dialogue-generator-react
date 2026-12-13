@@ -12,7 +12,8 @@
       "logoAlt": "對話生成器標誌",
       "saveHint": "右鍵點擊以儲存",
       "pin": "固定",
-      "toTop": "回到頂部"
+      "toTop": "回到頂部",
+      "moreInfo": "更多資訊"
     },
     "layers": {
       "defaultNames": {
@@ -22,7 +23,7 @@
       "newLayer": "圖層",
       "image": {
         "label": "圖片",
-        "recommendedSize": "(建議大小: 750x1334)"
+        "recommendedSize": "建議大小: 750x1334"
       },
       "name": "圖層名稱",
       "opacity": "不透明度",

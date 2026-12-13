@@ -101,10 +101,6 @@
   margin: 0 var(--space-4);
 }
 
-.hint {
-  margin: var(--space-2) 0;
-}
-
 .fields {
   display: flex;
   flex-direction: column;

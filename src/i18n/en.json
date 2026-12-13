@@ -12,7 +12,8 @@
       "logoAlt": "Dialogue Generator Logo",
       "saveHint": "Right click to save",
       "pin": "Pin",
-      "toTop": "To Top"
+      "toTop": "To Top",
+      "moreInfo": "More info"
     },
     "layers": {
       "defaultNames": {
@@ -22,7 +23,7 @@
       "newLayer": "Layer",
       "image": {
         "label": "Layer Image",
-        "recommendedSize": "(Recommended Size: 750x1334)"
+        "recommendedSize": "Recommended Size: 750x1334"
       },
       "name": "Layer Name",
       "opacity": "Opacity",

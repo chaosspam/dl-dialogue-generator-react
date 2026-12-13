@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Field } from "@/components/ui/Field";
 import { FileInput, TextInput } from "@/components/ui/Input";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
 // import VolumeSlider from "./VolumeSlider";
 
 import { type FunctionComponent, type JSX, useState } from "react";
@@ -31,6 +32,7 @@ import {
   faArrowRightArrowLeft,
   faArrowsLeftRight,
   faArrowsUpDown,
+  faCircleInfo,
   faEye,
   faImage,
   faMaximize,
@@ -212,14 +214,20 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
   active,
   panelButtons,
 }) => {
-  const loc = useLanguage().loc.layers;
+  const { loc: allLoc } = useLanguage();
+  const loc = allLoc.layers;
   return (
     <div className={`${styles.tabPane} ${active ? styles.active : ""}`}>
       <div>
         <h2>
-          <FontAwesomeIcon icon={faImage} /> {loc.image.label}
+          <FontAwesomeIcon icon={faImage} /> {loc.image.label}{" "}
+          <Popover>
+            <PopoverTrigger title={allLoc.app.moreInfo}>
+              <FontAwesomeIcon icon={faCircleInfo} />
+            </PopoverTrigger>
+            <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
+          </Popover>
         </h2>
-        <p className={styles.hint}>{loc.image.recommendedSize}</p>
         <div className={styles.imgContainer}>
           <img
             src={layer.src}
