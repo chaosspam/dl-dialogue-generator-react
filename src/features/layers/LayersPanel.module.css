@@ -101,6 +101,10 @@
   margin: 0 var(--space-4);
 }
 
+.panelButtons {
+  margin: var(--space-3) 0;
+}
+
 .imgContainer {
   max-width: 250px;
   max-height: 250px;

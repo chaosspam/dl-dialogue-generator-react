@@ -1,3 +1,5 @@
+import styles from "./SettingsPanel.module.css";
+
 import React, { type FunctionComponent } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { DialogueType, Emotion, type Settings } from "@/types/data";
@@ -65,7 +67,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
       </div>
 
       <div>
-        <Button id="autoWrap" onClick={autoWrap}>
+        <Button id="autoWrap" className={styles.button} onClick={autoWrap}>
           {loc.autoWrap}
         </Button>
       </div>
@@ -144,7 +146,7 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
       />
 
       <div>
-        <Button id="download" onClick={downloadImage}>
+        <Button id="download" className={styles.button} onClick={downloadImage}>
           {loc.download}
         </Button>
       </div>

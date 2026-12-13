@@ -1,6 +1,5 @@
 .button {
   display: inline-block;
-  margin: var(--space-3) 0;
   font-size: var(--font-size-md);
   padding: var(--space-2);
   background-color: var(--color-primary);

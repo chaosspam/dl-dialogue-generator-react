@@ -342,7 +342,7 @@ const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
 }) => {
   const loc = useLanguage().loc.layers;
   return (
-    <>
+    <div className={styles.panelButtons}>
       <Button variant="danger" onClick={openPrompt}>
         {loc.panelButtons.delete}
       </Button>
@@ -352,6 +352,6 @@ const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
       <Button selected={backgroundActive} onClick={toggleBackground}>
         {loc.panelButtons.background}
       </Button>
-    </>
+    </div>
   );
 };

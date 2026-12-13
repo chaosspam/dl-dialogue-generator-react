@@ -1,3 +1,5 @@
+import styles from "./FilterPanel.module.css";
+
 import SliderGroup from "@/components/SliderGroup";
 import { Button } from "@/components/ui/Button";
 import { TextInput } from "@/components/ui/Input";
@@ -274,7 +276,9 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
                 return undefined;
             }
           })}
-          <Button onClick={hidePanel}>{loc.filter.save}</Button>
+          <Button className={styles.save} onClick={hidePanel}>
+            {loc.filter.save}
+          </Button>
         </div>
       )}
     </div>
