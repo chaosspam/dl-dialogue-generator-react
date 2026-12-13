@@ -1,0 +1,42 @@
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: var(--color-primary);
+  outline: none;
+  opacity: 0.7;
+  -webkit-transition: 0.2s;
+  transition: opacity 0.2s;
+}
+
+.slider:hover {
+  opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--control-size);
+  height: var(--control-size);
+  background: var(--color-primary);
+  cursor: pointer; /* Cursor on hover */
+  border-radius: 50%;
+  border: none;
+  box-shadow: none;
+}
+
+.slider::-moz-range-thumb {
+  width: var(--control-size);
+  height: var(--control-size);
+  background: var(--color-primary);
+  cursor: pointer; /* Cursor on hover */
+  border-radius: 50%;
+  border: none;
+  box-shadow: none;
+}
+
+.slider:focus::-moz-range-thumb {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 50%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--color-primary-container) 50%, transparent);
+}

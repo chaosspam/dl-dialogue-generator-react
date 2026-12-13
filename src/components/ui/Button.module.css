@@ -1,0 +1,50 @@
+.button {
+  display: inline-block;
+  margin: var(--space-3) 0;
+  font-size: var(--font-size-md);
+  padding: var(--space-2);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--content-font-family);
+}
+
+.button:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary),
+    var(--color-on-primary) var(--state-hover)
+  );
+}
+
+.button.selected {
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary),
+    var(--color-on-primary) var(--state-hover)
+  );
+}
+
+.button.selected:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary),
+    var(--color-on-primary) var(--state-hover)
+  );
+}
+
+.button.danger {
+  background-color: var(--color-error);
+  color: var(--color-on-error);
+}
+
+.button.danger:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--color-error),
+    var(--color-on-error) var(--state-hover)
+  );
+  color: var(--color-on-error);
+}

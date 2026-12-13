@@ -1,5 +1,6 @@
 import type { FunctionComponent } from "react";
 import { useLanguage } from "@/i18n/language-context";
+import { Button } from "@/components/ui/Button";
 import styles from "./LayerDeletePrompt.module.css";
 
 interface LayerDeletePromptProps {
@@ -19,18 +20,16 @@ const LayerDeletePrompt: FunctionComponent<LayerDeletePromptProps> = ({
     <div className={`${styles.prompt} ${active ? "" : "hidden"}`}>
       <div>
         <p>{loc.message}</p>
-        <button
-          className="button delete"
+        <Button
+          variant="danger"
           onClick={() => {
             removeLayer();
             closePrompt();
           }}
         >
           {loc.confirm}
-        </button>
-        <button className="button" onClick={closePrompt}>
-          {loc.cancel}
-        </button>
+        </Button>
+        <Button onClick={closePrompt}>{loc.cancel}</Button>
       </div>
     </div>
   );

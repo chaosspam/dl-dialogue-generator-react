@@ -4,6 +4,9 @@ import BackgroundPanel from "./BackgroundPanel";
 import LayerDeletePrompt from "./LayerDeletePrompt";
 import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
+import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { FileInput, TextInput } from "@/components/ui/Input";
 // import VolumeSlider from "./VolumeSlider";
 
 import { type FunctionComponent, type JSX, useState } from "react";
@@ -224,8 +227,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
             crossOrigin="anonymous"
           />
         </div>
-        <input
-          type="file"
+        <FileInput
           accept="image/*"
           onChange={(e) => {
             const input: HTMLInputElement = e.currentTarget;
@@ -242,8 +244,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           <label>
             <FontAwesomeIcon icon={faPen} /> {loc.name}
           </label>
-          <input
-            type="text"
+          <TextInput
             placeholder={loc.name}
             defaultValue={layer.name}
             onChange={(e) => {
@@ -314,8 +315,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <label>
           <FontAwesomeIcon icon={faArrowRightArrowLeft} /> {loc.flipX}
         </label>
-        <input
-          type="checkbox"
+        <Checkbox
           defaultChecked={layer.flipX}
           onChange={(e) => updateLayer(layer.id, { flipX: e.target.checked })}
         />
@@ -343,15 +343,15 @@ const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
   const loc = useLanguage().loc.layers;
   return (
     <>
-      <button className="button delete" onClick={openPrompt}>
+      <Button variant="danger" onClick={openPrompt}>
         {loc.panelButtons.delete}
-      </button>
-      <button className={`button ${portraitActive ? "selected" : ""}`} onClick={togglePortrait}>
+      </Button>
+      <Button selected={portraitActive} onClick={togglePortrait}>
         {loc.panelButtons.portrait}
-      </button>
-      <button className={`button ${backgroundActive ? "selected" : ""}`} onClick={toggleBackground}>
+      </Button>
+      <Button selected={backgroundActive} onClick={toggleBackground}>
         {loc.panelButtons.background}
-      </button>
+      </Button>
     </>
   );
 };

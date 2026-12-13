@@ -1,9 +1,9 @@
 import styles from "./ThemeSelect.module.css";
 
 import { faCircleHalfStroke } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type FunctionComponent, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
+import { Select } from "./ui/Select";
 
 type Theme = "system" | "light" | "dark";
 
@@ -27,18 +27,16 @@ export const ThemeSelect: FunctionComponent = () => {
   }
 
   return (
-    <span className={styles.wrapper}>
-      <FontAwesomeIcon icon={faCircleHalfStroke} className={styles.icon} aria-hidden />
-      <select
-        onChange={(e) => changeTheme(e.target.value as Theme)}
-        value={theme}
-        className={styles.themeSelect}
-        aria-label={loc.footer.themeSelect}
-      >
-        <option value="system">{loc.footer.themeSystem}</option>
-        <option value="light">{loc.footer.themeLight}</option>
-        <option value="dark">{loc.footer.themeDark}</option>
-      </select>
-    </span>
+    <Select
+      icon={faCircleHalfStroke}
+      onChange={(e) => changeTheme(e.target.value as Theme)}
+      value={theme}
+      className={styles.themeSelect}
+      aria-label={loc.footer.themeSelect}
+    >
+      <option value="system">{loc.footer.themeSystem}</option>
+      <option value="light">{loc.footer.themeLight}</option>
+      <option value="dark">{loc.footer.themeDark}</option>
+    </Select>
   );
 };

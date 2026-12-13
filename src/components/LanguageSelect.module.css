@@ -1,16 +1,8 @@
-.wrapper {
-  display: inline-flex;
-  align-items: center;
+.languageSelect {
   vertical-align: middle;
-  gap: var(--space-2);
   margin: 0 var(--space-2);
 }
 
-.icon {
-  color: var(--color-on-surface-variant);
-}
-
-select.languageSelect {
+.languageSelect select {
   width: 150px;
-  display: inline-block;
 }

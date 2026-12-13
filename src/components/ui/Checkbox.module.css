@@ -1,0 +1,6 @@
+.choice {
+  width: var(--control-size);
+  height: var(--control-size);
+  margin: var(--space-1) var(--space-1) 0 0;
+  cursor: pointer;
+}

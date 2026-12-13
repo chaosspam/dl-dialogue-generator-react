@@ -4,6 +4,8 @@ import { loadBitmap } from "@/lib/canvas/image";
 import React, { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { LocText } from "@/i18n/LocText";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { TextInput } from "@/components/ui/Input";
 import type { LayerModifyProps } from "./LayersPanel";
 import type { UpdateLayer } from "@/types/data";
 import type { FunctionComponent } from "react";
@@ -222,26 +224,18 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
           }}
         />
       </h3>
-      <input type="text" autoComplete="off" list="portraitList" onChange={validateDatalistInput} />
+      <TextInput autoComplete="off" list="portraitList" onChange={validateDatalistInput} />
       <datalist id="portraitList">{options}</datalist>
       <br />
       <label>{portraitLoc.useGroups}</label>
-      <input type="checkbox" checked={useGroups} onChange={(e) => setUseGroups(e.target.checked)} />
+      <Checkbox checked={useGroups} onChange={(e) => setUseGroups(e.target.checked)} />
       <br />
       {useGroups && (
         <>
           <label>{portraitLoc.mouthOpen}</label>
-          <input
-            type="checkbox"
-            checked={mouthOpen}
-            onChange={(e) => setMouthOpen(e.target.checked)}
-          />
+          <Checkbox checked={mouthOpen} onChange={(e) => setMouthOpen(e.target.checked)} />
           <label>{portraitLoc.eyesClosed}</label>
-          <input
-            type="checkbox"
-            checked={eyesClosed}
-            onChange={(e) => setEyesClosed(e.target.checked)}
-          />
+          <Checkbox checked={eyesClosed} onChange={(e) => setEyesClosed(e.target.checked)} />
         </>
       )}
       <br />

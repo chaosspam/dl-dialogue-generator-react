@@ -2,6 +2,8 @@ import { faVolumeUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { type FunctionComponent, type MutableRefObject, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
+import { NumberInput } from "./ui/Input";
+import { Slider } from "./ui/Slider";
 
 const VolumeSlider: FunctionComponent = () => {
   const [volume, setVolume] = useState(0);
@@ -34,8 +36,7 @@ const VolumeSlider: FunctionComponent = () => {
         <FontAwesomeIcon icon={faVolumeUp} /> {loc.layers.volume}
       </label>
       <div className="input-group">
-        <input
-          type="number"
+        <NumberInput
           min={0}
           max={1}
           step={0.01}
@@ -44,8 +45,7 @@ const VolumeSlider: FunctionComponent = () => {
           onClickCapture={startPlaying}
           onTouchStartCapture={startPlaying}
         />
-        <input
-          type="range"
+        <Slider
           min={0}
           max={1}
           step={0.01}
