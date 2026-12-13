@@ -270,7 +270,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
                 );
               case "color":
                 return (
-                  <Field key={`color-${index}`} label={item.name}>
+                  <Field key={`color-${index}`} label={item.name} inline>
                     <ColorInput
                       value={item.value}
                       onChange={(e) => updateFilterValue(index, e.target.value)}
