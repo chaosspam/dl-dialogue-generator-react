@@ -1,17 +1,30 @@
 import styles from "./Checkbox.module.css";
 
 import type { ComponentProps, FunctionComponent, ReactNode } from "react";
+import { useField } from "./field-context";
 
-interface ChoiceProps extends Omit<ComponentProps<"input">, "type" | "className"> {
+type InputProps = Omit<ComponentProps<"input">, "type" | "className">;
+
+interface ChoiceProps extends InputProps {
   label: ReactNode;
 }
 
-export const Checkbox: FunctionComponent<ChoiceProps> = ({ label, ...props }) => (
-  <label className={styles.label}>
-    <input type="checkbox" className={styles.choice} {...props} />
-    {label}
-  </label>
-);
+interface CheckboxProps extends InputProps {
+  /** Omit to be labelled by the enclosing Field instead */
+  label?: ReactNode;
+}
+
+export const Checkbox: FunctionComponent<CheckboxProps> = ({ label, ...props }) => {
+  const field = useField();
+  const input = <input type="checkbox" id={field?.id} className={styles.choice} {...props} />;
+  if (label === undefined) return input;
+  return (
+    <label className={styles.label}>
+      {input}
+      {label}
+    </label>
+  );
+};
 
 export const Radio: FunctionComponent<ChoiceProps> = ({ label, ...props }) => (
   <label className={styles.label}>

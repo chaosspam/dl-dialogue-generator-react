@@ -136,11 +136,6 @@ summary {
   cursor: pointer;
 }
 
-.input-group {
-  display: flex;
-  align-items: center;
-}
-
 .input-group--delete {
   display: flex;
 }

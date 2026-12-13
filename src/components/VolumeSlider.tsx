@@ -33,32 +33,31 @@ const VolumeSlider: FunctionComponent = () => {
 
   return (
     <Field
+      inline
       label={
         <>
           <FontAwesomeIcon icon={faVolumeUp} /> {loc.layers.volume}
         </>
       }
     >
-      <div className="input-group">
-        <NumberInput
-          min={0}
-          max={1}
-          step={0.01}
-          value={volume}
-          onChange={(e) => setVolume(parseFloat(e.currentTarget.value))}
-          onClickCapture={startPlaying}
-          onTouchStartCapture={startPlaying}
-        />
-        <Slider
-          min={0}
-          max={1}
-          step={0.01}
-          value={volume}
-          onChange={(e) => setVolume(parseFloat(e.currentTarget.value))}
-          onClickCapture={startPlaying}
-          onTouchStartCapture={startPlaying}
-        />
-      </div>
+      <Slider
+        min={0}
+        max={1}
+        step={0.01}
+        value={volume}
+        onChange={(e) => setVolume(parseFloat(e.currentTarget.value))}
+        onClickCapture={startPlaying}
+        onTouchStartCapture={startPlaying}
+      />
+      <NumberInput
+        min={0}
+        max={1}
+        step={0.01}
+        value={volume}
+        onChange={(e) => setVolume(parseFloat(e.currentTarget.value))}
+        onClickCapture={startPlaying}
+        onTouchStartCapture={startPlaying}
+      />
     </Field>
   );
 };

@@ -43,7 +43,6 @@
 .number {
   width: 4em;
   padding: var(--space-1);
-  margin-right: var(--space-2);
 }
 
 .textarea {

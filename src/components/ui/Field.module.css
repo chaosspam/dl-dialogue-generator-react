@@ -9,6 +9,28 @@
   }
 }
 
+.inline {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  .label {
+    flex: 0 0 40%;
+    margin-bottom: 0;
+    cursor: pointer;
+  }
+}
+
+.controls {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
 .fieldset {
   margin: 0;
   padding: 0;

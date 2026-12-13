@@ -316,15 +316,19 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           value={layer.scale !== undefined ? layer.scale : 1}
           onChange={(e) => updateLayer(layer.id, { scale: parseFloat(e.target.value) })}
         />
-        <Checkbox
+        <Field
+          inline
           label={
             <>
               <FontAwesomeIcon icon={faArrowRightArrowLeft} /> {loc.flipX}
             </>
           }
-          defaultChecked={layer.flipX}
-          onChange={(e) => updateLayer(layer.id, { flipX: e.target.checked })}
-        />
+        >
+          <Checkbox
+            defaultChecked={layer.flipX}
+            onChange={(e) => updateLayer(layer.id, { flipX: e.target.checked })}
+          />
+        </Field>
         {!isWebkit && <FilterPanel layer={layer} updateLayer={updateLayer} />}
       </div>
     </div>

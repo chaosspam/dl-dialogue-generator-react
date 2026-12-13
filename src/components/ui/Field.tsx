@@ -8,15 +8,22 @@ interface FieldProps {
   children: ReactNode;
 }
 
-export const Field: FunctionComponent<FieldProps> = ({ label, children }) => {
+interface InlineFieldProps extends FieldProps {
+  /** Label and controls on one row, label in a fixed-width column */
+  inline?: boolean;
+}
+
+export const Field: FunctionComponent<InlineFieldProps> = ({ label, inline, children }) => {
   const id = useId();
   const labelId = `${id}label`;
   return (
-    <div>
+    <div className={inline ? styles.inline : undefined}>
       <label id={labelId} htmlFor={id} className={styles.label}>
         {label}
       </label>
-      <FieldContext.Provider value={{ id, labelId }}>{children}</FieldContext.Provider>
+      <FieldContext.Provider value={{ id, labelId }}>
+        {inline ? <div className={styles.controls}>{children}</div> : children}
+      </FieldContext.Provider>
     </div>
   );
 };
