@@ -3,7 +3,7 @@
   --color-on-tab: var(--color-on-surface);
   --color-tab-active: var(--color-surface-container);
   --color-on-tab-active: var(--color-on-surface);
-  --color-tab-hover: hsl(from var(--color-tab) h s calc(l + 5));
+  --color-tab-hover: color-mix(in srgb, var(--color-tab), var(--color-on-tab) var(--state-hover));
   --color-on-tab-hover: var(--color-on-tab);
 }
 
@@ -57,7 +57,7 @@
 
 .tabBar li.dragging {
   border-radius: 5px;
-  background-color: rgb(84, 104, 98);
+  background-color: color-mix(in srgb, var(--color-tab), var(--color-on-tab) var(--state-dragged));
   box-shadow: 5px 5px rgba(128, 128, 128, 0.25);
   cursor: grab;
   z-index: 100;

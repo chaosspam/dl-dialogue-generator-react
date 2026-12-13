@@ -62,6 +62,10 @@
   --color-input-background: var(--color-surface);
   --color-input-text: var(--color-on-surface);
   --color-input-border: var(--color-outline);
+
+  /* State layers */
+  --state-hover: 8%;
+  --state-dragged: 16%;
 }
 
 :root[data-theme="light"] {
@@ -299,7 +303,12 @@ select {
   color: var(--color-on-surface);
   background-color: var(--color-surface);
 
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2334363e' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  /* Data-URI SVGs can't read CSS variables: stroke is --color-on-surface-variant per theme */
+  background-image: light-dark(
+    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2334363e' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e"),
+    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dbdce6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e")
+  );
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 16px 12px;
@@ -339,15 +348,27 @@ textarea {
 }
 
 .button:hover {
-  background-color: hsl(from var(--color-primary) h s calc(l + 5));
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary),
+    var(--color-on-primary) var(--state-hover)
+  );
 }
 
 .button.selected {
-  background-color: hsl(from var(--color-primary) h s calc(l + 5));
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary),
+    var(--color-on-primary) var(--state-hover)
+  );
 }
 
 .button.selected:hover {
-  background-color: hsl(from var(--color-primary) h s calc(l + 5));
+  background-color: color-mix(
+    in srgb,
+    var(--color-primary),
+    var(--color-on-primary) var(--state-hover)
+  );
 }
 
 .button.delete {
@@ -356,7 +377,11 @@ textarea {
 }
 
 .button.delete:hover {
-  background-color: hsl(from var(--color-error) h s calc(l + 5));
+  background-color: color-mix(
+    in srgb,
+    var(--color-error),
+    var(--color-on-error) var(--state-hover)
+  );
   color: var(--color-on-error);
 }
 

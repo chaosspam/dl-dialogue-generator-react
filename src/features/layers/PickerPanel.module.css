@@ -18,7 +18,7 @@
 }
 
 .panel a:hover {
-  color: hsl(from var(--color-primary) h s calc(l + 5));
+  color: color-mix(in srgb, var(--color-primary), var(--color-on-surface) var(--state-hover));
 }
 
 .item {
