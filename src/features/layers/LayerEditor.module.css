@@ -1,14 +1,4 @@
-.editor h2 {
-  font-size: var(--font-size-lg);
-  margin: 0;
-  color: var(--color-primary);
-}
-
 .editor {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-around;
   padding: var(--space-4) 0px;
 }
 

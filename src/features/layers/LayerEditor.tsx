@@ -59,7 +59,7 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
       {/* Keyed so uncontrolled inputs reset when the selected layer changes */}
       <div key={layer.id} className={styles.editor}>
         <div>
-          <h2>
+          <FieldLabel>
             <Image /> {loc.image.label}{" "}
             <Popover>
               <PopoverTrigger title={allLoc.app.moreInfo}>
@@ -67,7 +67,7 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
               </PopoverTrigger>
               <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
             </Popover>
-          </h2>
+          </FieldLabel>
           <div className={styles.imgContainer}>
             <img
               src={layer.src}

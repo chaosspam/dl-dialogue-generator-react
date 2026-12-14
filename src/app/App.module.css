@@ -141,7 +141,7 @@
     display: block;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-4);
   }
 
   .previewCanvas.pinned {
@@ -160,7 +160,7 @@
     display: block;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: var(--space-12);
+    margin-bottom: var(--space-4);
   }
 
   .editSection {

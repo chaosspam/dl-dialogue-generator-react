@@ -18,7 +18,8 @@ import { restrictToParentElement, restrictToVerticalAxis } from "@dnd-kit/modifi
 import { useLanguage } from "@/i18n/language-context";
 import type { Layer } from "@/types/data";
 import type { LayerOperations } from "./useLayers";
-import { GripVertical, Plus, Trash2 } from "lucide-react";
+import { Layers2, GripVertical, Plus, Trash2 } from "lucide-react";
+import { FieldLegend, FieldSet } from "@/components/ui/Field";
 
 interface LayerListProps {
   layers: Layer[];
@@ -57,33 +58,42 @@ export const LayerList: FunctionComponent<LayerListProps> = ({
 
   return (
     <div className={styles.layerList}>
-      <DndContext
-        sensors={sensors}
-        onDragEnd={reorderLayer}
-        collisionDetection={closestCenter}
-        modifiers={[restrictToVerticalAxis, restrictToParentElement]}
-      >
-        <ul className={styles.list}>
-          <SortableContext
-            items={displayed.map((layer) => `tab_${layer.id}`)}
-            strategy={verticalListSortingStrategy}
-          >
-            {displayed.map((layer) => (
-              <LayerListItem
-                key={layer.id}
-                layer={layer}
-                active={layer.id === activeLayerId}
-                canDelete={canDelete}
-                onSelect={selectLayer}
-                onDelete={setDeleteTargetId}
-              />
-            ))}
-          </SortableContext>
-        </ul>
-      </DndContext>
-      <Button onClick={addLayerDefault}>
-        <Plus /> {loc.addLayer}
-      </Button>
+      <FieldSet>
+        <FieldLegend>
+          <Layers2 /> {loc.newLayer}
+        </FieldLegend>
+        <Button
+          onClick={addLayerDefault}
+          title={loc.addLayer}
+          style={{ position: "relative", top: 0, marginTop: "-var(--space-2)" }}
+        >
+          <Plus /> {loc.addLayer}
+        </Button>
+        <DndContext
+          sensors={sensors}
+          onDragEnd={reorderLayer}
+          collisionDetection={closestCenter}
+          modifiers={[restrictToVerticalAxis, restrictToParentElement]}
+        >
+          <ul className={styles.list}>
+            <SortableContext
+              items={displayed.map((layer) => `tab_${layer.id}`)}
+              strategy={verticalListSortingStrategy}
+            >
+              {displayed.map((layer) => (
+                <LayerListItem
+                  key={layer.id}
+                  layer={layer}
+                  active={layer.id === activeLayerId}
+                  canDelete={canDelete}
+                  onSelect={selectLayer}
+                  onDelete={setDeleteTargetId}
+                />
+              ))}
+            </SortableContext>
+          </ul>
+        </DndContext>
+      </FieldSet>
       <LayerDeletePrompt
         active={deleteTargetId !== null}
         removeLayer={() => {

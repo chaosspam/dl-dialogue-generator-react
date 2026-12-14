@@ -54,17 +54,6 @@ const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
         </FieldLegend>
 
         <Field>
-          <FieldLabel>{loc.type.label}</FieldLabel>
-          <Select value={dialogue.type} onChange={updateDialogueType}>
-            {Object.values(DialogueType).map((type) => (
-              <option key={type} value={type}>
-                {loc.type.options[type]}
-              </option>
-            ))}
-          </Select>
-        </Field>
-
-        <Field>
           <FieldLabel>{loc.title.label}</FieldLabel>
           <TextInput
             placeholder={loc.title.placeholder}
@@ -92,6 +81,17 @@ const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
             updateContent(rawContent, e.target.checked, dialogue.type);
           }}
         />
+
+        <Field>
+          <FieldLabel>{loc.type.label}</FieldLabel>
+          <Select value={dialogue.type} onChange={updateDialogueType}>
+            {Object.values(DialogueType).map((type) => (
+              <option key={type} value={type}>
+                {loc.type.options[type]}
+              </option>
+            ))}
+          </Select>
+        </Field>
 
         <Field>
           <FieldLabel>{loc.font.label}</FieldLabel>
