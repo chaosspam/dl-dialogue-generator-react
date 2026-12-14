@@ -9,6 +9,8 @@ import { useLanguage } from "@/i18n/language-context";
 import type { Layer } from "@/types/data";
 import type { LayerOperations } from "@/features/layers/useLayers";
 
+import { Layers2, WandSparkles, MessageSquareText } from "lucide-react";
+
 type Tab = "layerList" | "layer" | "settings";
 
 interface EditorPanelProps {
@@ -37,8 +39,9 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
 
   const activeLayer = layers.find((layer) => layer.id === activeLayerId);
 
-  const tabs: { id: Tab; content: ReactNode }[] = [
+  const tabs: { icon: ReactNode; id: Tab; content: ReactNode }[] = [
     {
+      icon: <Layers2 />,
       id: "layerList",
       content: (
         <LayerList
@@ -50,18 +53,19 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
       ),
     },
     {
+      icon: <WandSparkles />,
       id: "layer",
       content: activeLayer && (
         <LayerEditor layer={activeLayer} updateLayer={layerOperations.updateLayer} />
       ),
     },
-    { id: "settings", content: settingsPanel },
+    { icon: <MessageSquareText />, id: "settings", content: settingsPanel },
   ];
 
   return (
     <div className={styles.editorPanel}>
       <div role="tablist" className={styles.tabBar}>
-        {tabs.map(({ id }) => (
+        {tabs.map(({ id, icon }) => (
           <button
             key={id}
             role="tab"
@@ -70,7 +74,7 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
             aria-controls={`editorPanel_${id}`}
             onClick={() => setActiveTab(id)}
           >
-            {loc[id]}
+            {icon} {loc[id]}
           </button>
         ))}
       </div>
