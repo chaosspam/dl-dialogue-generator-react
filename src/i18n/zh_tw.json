@@ -17,7 +17,9 @@
         "layerList": "圖層列表",
         "layer": "圖層",
         "dialogue": "對話"
-      }
+      },
+      "download": "下載",
+      "generating": "圖片生成中..."
     },
     "layers": {
       "defaultNames": {
@@ -101,15 +103,15 @@
         "overlay": "前景"
       }
     },
-    "settings": {
+    "dialogue": {
       "autoWrap": "自動換行",
       "default": {
-        "speaker": "芙露璐",
-        "dialogueText": "好～人家要創造好多夏天的回憶，\n然後把它們全部用畫記錄下來！"
+        "title": "芙露璐",
+        "content": "好～人家要創造好多夏天的回憶，\n然後把它們全部用畫記錄下來！"
       },
-      "speakerName": "角色名稱",
-      "dialogueText": "對話內容",
-      "dialogueType": {
+      "title": "角色名稱",
+      "content": "對話內容",
+      "type": {
         "label": "對話類型",
         "options": {
           "dialogue": "一般",
@@ -149,9 +151,7 @@
       "left": "左",
       "right": "右",
       "emotionOffsetX": "表情左右調整",
-      "emotionOffsetY": "表情上下調整",
-      "download": "下載",
-      "generating": "圖片生成中..."
+      "emotionOffsetY": "表情上下調整"
     },
     "footer": {
       "disclaimer": "角色/圖像均為Cygames/任天堂所有 ",

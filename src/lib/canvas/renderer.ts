@@ -1,4 +1,4 @@
-import { DialogueType, type Layer, type Settings } from "@/types/data";
+import { DialogueType, type Layer, type Dialogue } from "@/types/data";
 import { DrawResources, type LoadedResources } from "./resources";
 import { drawDialogueText } from "./text";
 import { wrapLines } from "./wrap";
@@ -15,7 +15,7 @@ const canvasWidth = 750;
 const canvasHeight = 1334;
 
 export interface DrawRequest {
-  settings: Settings;
+  dialogue: Dialogue;
   layers: Layer[];
   preview?: HTMLCanvasElement;
 }
@@ -50,8 +50,8 @@ export class DialogueRenderer {
    * started painting yet
    * @param preview - Canvas to copy the result onto, scaled to fit
    */
-  draw(settings: Settings, layers: Layer[], preview?: HTMLCanvasElement) {
-    this.pending = { settings, layers, preview };
+  draw(dialogue: Dialogue, layers: Layer[], preview?: HTMLCanvasElement) {
+    this.pending = { dialogue, layers, preview };
     this.queue ??= this.processQueue();
   }
 
@@ -87,9 +87,9 @@ export class DialogueRenderer {
   }
 
   private paint(request: DrawRequest, resources: LoadedResources) {
-    const { settings, layers, preview } = request;
+    const { dialogue, layers, preview } = request;
     const ctx = this.ctx;
-    const dialogueType = settings.dialogueType;
+    const dialogueType = dialogue.type;
 
     // Clear the canvas
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
@@ -111,14 +111,14 @@ export class DialogueRenderer {
       );
     });
 
-    if (resources.emotion) drawEmotion(ctx, settings, resources.emotion);
+    if (resources.emotion) drawEmotion(ctx, dialogue, resources.emotion);
 
     if (resources.overlay) ctx.drawImage(resources.overlay, 0, 0);
 
     // If language is not English, we draw the skip button in other language
     if (resources.skip) ctx.drawImage(resources.skip, 0, 0);
 
-    drawDialogueText(settings, dialogueType, ctx, settings.font);
+    drawDialogueText(dialogue, dialogueType, ctx, dialogue.font);
 
     // Draw the editor canvas on the smaller preview canvas
     if (preview) {
@@ -196,15 +196,15 @@ function drawImageWithData(
  * @param ctx - Context of the canvas to draw on
  * @param image - Emotion balloon texture for the chosen side
  */
-function drawEmotion(ctx: Context2D, settings: Settings, image: ImageBitmap) {
+function drawEmotion(ctx: Context2D, dialogue: Dialogue, image: ImageBitmap) {
   drawImageWithData(
     ctx,
     image,
-    settings.emotionIsLeft ? emotionFromSide : ctx.canvas.width - emotionFromSide,
+    dialogue.emotionIsLeft ? emotionFromSide : ctx.canvas.width - emotionFromSide,
     emotionYPos,
     {
-      offsetX: settings.emotionOffsetX,
-      offsetY: settings.emotionOffsetY,
+      offsetX: dialogue.emotionOffsetX,
+      offsetY: dialogue.emotionOffsetY,
       scale: 1,
     }
   );

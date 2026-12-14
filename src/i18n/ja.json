@@ -17,7 +17,9 @@
         "layerList": "レイヤー一覧",
         "layer": "レイヤー",
         "dialogue": "セリフ"
-      }
+      },
+      "download": "ダウンロード",
+      "generating": "LOADING..."
     },
     "layers": {
       "defaultNames": {
@@ -101,15 +103,15 @@
         "overlay": "前景"
       }
     },
-    "settings": {
+    "dialogue": {
       "autoWrap": "おまかせ改行",
       "default": {
-        "speaker": "フルル",
-        "dialogueText": "よーし、(夏){なつ}の(思){おも}い(出){で}をたくさん(作){つく}って、\n(絵){え}にしましょう！"
+        "title": "フルル",
+        "content": "よーし、(夏){なつ}の(思){おも}い(出){で}をたくさん(作){つく}って、\n(絵){え}にしましょう！"
       },
-      "speakerName": "キャラ名",
-      "dialogueText": "文章",
-      "dialogueType": {
+      "title": "キャラ名",
+      "content": "文章",
+      "type": {
         "label": "タイプ",
         "options": {
           "dialogue": "会話",
@@ -149,9 +151,7 @@
       "left": "左",
       "right": "右",
       "emotionOffsetX": "吹き出しの左右位置",
-      "emotionOffsetY": "吹き出しの上下位置",
-      "download": "ダウンロード",
-      "generating": "LOADING..."
+      "emotionOffsetY": "吹き出しの上下位置"
     },
     "footer": {
       "disclaimer": "当サイトに記載されている写真・イラストの著作権はCygames/任天堂に帰属します",

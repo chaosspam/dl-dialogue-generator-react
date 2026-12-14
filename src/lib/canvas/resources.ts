@@ -1,4 +1,4 @@
-import { DialogueType, Emotion, type Settings } from "@/types/data";
+import { DialogueType, Emotion, type Dialogue } from "@/types/data";
 import type { DrawRequest } from "./renderer";
 import { loadBitmap } from "./image";
 
@@ -44,13 +44,13 @@ export class DrawResources {
   /**
    * Loads everything a draw request needs. Await this before painting.
    */
-  async load({ settings, layers }: DrawRequest): Promise<LoadedResources> {
-    const dialogueType = settings.dialogueType;
-    const lang = settings.font;
+  async load({ dialogue, layers }: DrawRequest): Promise<LoadedResources> {
+    const dialogueType = dialogue.type;
+    const lang = dialogue.font;
 
     const textures = Promise.all([
       this.loadCached(backgroundUri(dialogueType), CacheLifetime.Persistent),
-      this.loadCached(emotionUri(settings), CacheLifetime.Persistent),
+      this.loadCached(emotionUri(dialogue), CacheLifetime.Persistent),
       this.loadCached(overlayUri(dialogueType, lang), CacheLifetime.Persistent),
       this.loadCached(`/images/${"skip_" + lang}.png`, CacheLifetime.Persistent),
     ]);
@@ -128,9 +128,9 @@ function backgroundUri(dialogueType: DialogueType) {
 /**
  * Returns the file name of the emotion balloon, or null for no emotion.
  */
-function emotionUri(settings: Settings) {
-  if (settings.emotion === Emotion.None) return null;
-  return `/images/${settings.emotion + (settings.emotionIsLeft ? "_l" : "_r")}.png`;
+function emotionUri(dialogue: Dialogue) {
+  if (dialogue.emotion === Emotion.None) return null;
+  return `/images/${dialogue.emotion + (dialogue.emotionIsLeft ? "_l" : "_r")}.png`;
 }
 
 /**

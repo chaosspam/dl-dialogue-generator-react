@@ -1,4 +1,4 @@
-import { DialogueType, type Settings, type TextProperties } from "@/types/data";
+import { DialogueType, type Dialogue, type TextProperties } from "@/types/data";
 import textPropData from "@/data/text_properties.json";
 import type { Context2D } from "./renderer";
 
@@ -26,15 +26,14 @@ function stripFurigana(text: string) {
  * @param lang - Language of the font to draw with
  */
 function drawDialogueText(
-  settings: Settings,
+  dialogue: Dialogue,
   dialogueType: DialogueType,
   ctx: Context2D,
   lang: string
 ) {
   // Get text property and text to draw
   const textProp = textProperties[lang];
-  const speakerName = settings.speaker;
-  const dialogue = settings.dialogueText;
+  const { title, content } = dialogue;
 
   // Draw speaker name
   ctx.textAlign = "left";
@@ -46,22 +45,22 @@ function drawDialogueText(
     case DialogueType.Caption:
       ctx.font = `${textProp.titleSize}px dragalialost_${lang}`;
       ctx.fillText(
-        speakerName,
-        (ctx.canvas.width - ctx.measureText(speakerName).width) / 2,
+        title,
+        (ctx.canvas.width - ctx.measureText(title).width) / 2,
         textProp.titleYPos
       );
       ctx.fillRect(0, 430, ctx.canvas.width, 1);
       break;
     case DialogueType.Intro:
-      drawSpeakerNameIntro(ctx, textProp, lang, speakerName);
+      drawSpeakerNameIntro(ctx, textProp, lang, title);
       break;
     case DialogueType.Dialogue:
-      ctx.fillText(speakerName, textProp.speakerXPos, textProp.speakerYPos);
+      ctx.fillText(title, textProp.speakerXPos, textProp.speakerYPos);
       break;
   }
 
   // Draw dialogue
-  let lines = dialogue.split("\n");
+  let lines = content.split("\n");
 
   let fontSize = textProp.dialogueSize;
   let fontWeight = textProp.fontWeight ? textProp.fontWeight : "";
@@ -72,7 +71,7 @@ function drawDialogueText(
   ctx.fillStyle = "#012231";
 
   if (dialogueType === DialogueType.Intro) {
-    drawTitleIntro(ctx, textProp, lang, dialogue);
+    drawTitleIntro(ctx, textProp, lang, content);
     return;
   }
 

@@ -8,7 +8,7 @@ import { Download, LoaderCircle, Pin } from "lucide-react";
 
 import { DialogueRenderer } from "@/lib/canvas/renderer";
 
-import { DialogueType, Emotion, type Settings } from "@/types/data";
+import { DialogueType, Emotion, type Dialogue } from "@/types/data";
 import { type FunctionComponent, useEffect, useRef, useState } from "react";
 
 import { useLanguage } from "@/i18n/language-context";
@@ -21,10 +21,10 @@ const App: FunctionComponent = () => {
   const { language, loc } = useLanguage();
   const { layers, layerOperations } = useLayers(loc.layers);
 
-  const [settings, setSettings] = useState<Settings>({
-    speaker: loc.settings.default.speaker,
-    dialogueText: loc.settings.default.dialogueText,
-    dialogueType: DialogueType.Dialogue,
+  const [dialogue, setDialogue] = useState<Dialogue>({
+    title: loc.dialogue.default.title,
+    content: loc.dialogue.default.content,
+    type: DialogueType.Dialogue,
     font: language.code,
     emotion: Emotion.None,
     emotionIsLeft: true,
@@ -36,11 +36,11 @@ const App: FunctionComponent = () => {
   const [generating, setGenerating] = useState(false);
 
   useEffect(() => {
-    renderer.draw(settings, layers, previewRef.current ?? undefined);
-  }, [renderer, layers, settings]);
+    renderer.draw(dialogue, layers, previewRef.current ?? undefined);
+  }, [renderer, layers, dialogue]);
 
-  function updateSettings(updated: Partial<Settings>) {
-    setSettings((prevSettings) => Object.assign({}, prevSettings, updated));
+  function updateDialogue(updated: Partial<Dialogue>) {
+    setDialogue((prevDialogue) => Object.assign({}, prevDialogue, updated));
   }
 
   /**
@@ -53,7 +53,7 @@ const App: FunctionComponent = () => {
       if (blob === null) throw new Error("Failed to generate image");
       let link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = `${settings.speaker.toLowerCase()}_dialogue_screen.png`;
+      link.download = `${dialogue.title.toLowerCase()}_dialogue_screen.png`;
       link.click();
     } catch (error) {
       console.error(error);
@@ -89,11 +89,9 @@ const App: FunctionComponent = () => {
           layerOperations={layerOperations}
           dialoguePanel={
             <DialoguePanel
-              settings={settings}
-              updateSettings={updateSettings}
-              wrapLines={(dialogue, dialogueType, lang) =>
-                renderer.wrapLines(dialogue, dialogueType, lang)
-              }
+              dialogue={dialogue}
+              updateDialogue={updateDialogue}
+              wrapLines={(text, dialogueType, lang) => renderer.wrapLines(text, dialogueType, lang)}
             />
           }
         />
@@ -110,12 +108,10 @@ const App: FunctionComponent = () => {
         className={styles.download}
         onClick={downloadImage}
         disabled={generating}
-        title={generating ? loc.settings.generating : loc.settings.download}
+        title={generating ? loc.app.generating : loc.app.download}
       >
         {generating ? <LoaderCircle className={styles.spin} /> : <Download />}
-        <span className="sr-only">
-          {generating ? loc.settings.generating : loc.settings.download}
-        </span>
+        <span className="sr-only">{generating ? loc.app.generating : loc.app.download}</span>
       </button>
       <Filters />
     </>

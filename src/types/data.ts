@@ -40,10 +40,10 @@ export interface Layer {
 
 export type UpdateLayer = (updateLayerId: number | undefined, updated: Partial<Layer>) => void;
 
-export interface Settings {
-  speaker: string;
-  dialogueText: string;
-  dialogueType: DialogueType;
+export interface Dialogue {
+  title: string;
+  content: string;
+  type: DialogueType;
   font: string;
   emotion: Emotion;
   emotionIsLeft: boolean;
