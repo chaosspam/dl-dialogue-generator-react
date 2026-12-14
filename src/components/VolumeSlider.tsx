@@ -1,7 +1,7 @@
 import { Volume2 } from "lucide-react";
 import { type FunctionComponent, type MutableRefObject, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
-import { Field } from "./ui/Field";
+import { Field, FieldLabel } from "./ui/Field";
 import { NumberInput } from "./ui/Input";
 import { Slider } from "./ui/Slider";
 
@@ -31,14 +31,10 @@ const VolumeSlider: FunctionComponent = () => {
   }, [volume]);
 
   return (
-    <Field
-      inline
-      label={
-        <>
-          <Volume2 /> {loc.layers.volume}
-        </>
-      }
-    >
+    <Field orientation="horizontal">
+      <FieldLabel>
+        <Volume2 /> {loc.layers.volume}
+      </FieldLabel>
       <Slider
         min={0}
         max={1}

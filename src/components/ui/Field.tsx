@@ -1,36 +1,45 @@
 import styles from "./Field.module.css";
 
 import { type FunctionComponent, type ReactNode, useId } from "react";
-import { FieldContext } from "./field-context";
+import { FieldContext, useField } from "./field-context";
 
-interface FieldProps {
-  label: ReactNode;
+interface ChildrenProps {
   children: ReactNode;
 }
 
-interface InlineFieldProps extends FieldProps {
-  /** Label and controls on one row, label in a fixed-width column */
-  inline?: boolean;
+interface FieldProps extends ChildrenProps {
+  /** horizontal: label and controls on one row, label in a fixed-width column */
+  orientation?: "vertical" | "horizontal";
 }
 
-export const Field: FunctionComponent<InlineFieldProps> = ({ label, inline, children }) => {
+export const Field: FunctionComponent<FieldProps> = ({ orientation = "vertical", children }) => {
   const id = useId();
-  const labelId = `${id}label`;
   return (
-    <div className={inline ? styles.inline : undefined}>
-      <label id={labelId} htmlFor={id} className={styles.label}>
-        {label}
-      </label>
-      <FieldContext.Provider value={{ id, labelId }}>
-        {inline ? <div className={styles.controls}>{children}</div> : children}
-      </FieldContext.Provider>
-    </div>
+    <FieldContext.Provider value={{ id, labelId: `${id}label` }}>
+      <div className={orientation === "horizontal" ? styles.horizontal : undefined}>{children}</div>
+    </FieldContext.Provider>
   );
 };
 
-export const FieldSet: FunctionComponent<FieldProps> = ({ label, children }) => (
-  <fieldset className={styles.fieldset}>
-    <legend className={styles.label}>{label}</legend>
-    <div className={styles.options}>{children}</div>
-  </fieldset>
+export const FieldLabel: FunctionComponent<ChildrenProps> = ({ children }) => {
+  const field = useField();
+  return (
+    <label id={field?.labelId} htmlFor={field?.id} className={styles.label}>
+      {children}
+    </label>
+  );
+};
+
+export const FieldSet: FunctionComponent<ChildrenProps> = ({ children }) => (
+  <fieldset className={styles.fieldset}>{children}</fieldset>
 );
+
+interface FieldLegendProps extends ChildrenProps {
+  /** label: styled like FieldLabel, for a group of controls such as radios */
+  variant?: "legend" | "label";
+}
+
+export const FieldLegend: FunctionComponent<FieldLegendProps> = ({
+  variant = "legend",
+  children,
+}) => <legend className={styles[variant]}>{children}</legend>;

@@ -104,13 +104,14 @@
       }
     },
     "dialogue": {
+      "label": "セリフ",
       "autoWrap": "おまかせ改行",
       "default": {
         "title": "フルル",
         "content": "よーし、(夏){なつ}の(思){おも}い(出){で}をたくさん(作){つく}って、\n(絵){え}にしましょう！"
       },
-      "title": "キャラ名",
-      "content": "文章",
+      "title": { "label": "タイトル", "placeholder": "キャラクター名" },
+      "content": { "label": "文章", "placeholder": "文章を入力..." },
       "type": {
         "label": "タイプ",
         "options": {
@@ -133,6 +134,12 @@
       },
       "emotion": {
         "label": "吹き出し",
+        "type": "タイプ",
+        "side": "位置",
+        "left": "左",
+        "right": "右",
+        "offsetX": "左右位置",
+        "offsetY": "上下位置",
         "options": {
           "none": "なし",
           "anger": "怒り",
@@ -146,12 +153,7 @@
           "sleep": "ZZZ",
           "sweat": "汗"
         }
-      },
-      "emotionSide": "吹き出しの位置",
-      "left": "左",
-      "right": "右",
-      "emotionOffsetX": "吹き出しの左右位置",
-      "emotionOffsetY": "吹き出しの上下位置"
+      }
     },
     "footer": {
       "disclaimer": "当サイトに記載されている写真・イラストの著作権はCygames/任天堂に帰属します",

@@ -32,3 +32,7 @@ export const Radio: FunctionComponent<ChoiceProps> = ({ label, ...props }) => (
     {label}
   </label>
 );
+
+export const RadioGroup: FunctionComponent<{ children: ReactNode }> = ({ children }) => (
+  <div className={styles.group}>{children}</div>
+);

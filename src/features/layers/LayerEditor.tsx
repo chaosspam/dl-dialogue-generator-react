@@ -5,7 +5,7 @@ import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
-import { Field } from "@/components/ui/Field";
+import { Field, FieldLabel } from "@/components/ui/Field";
 import { FileInput, TextInput } from "@/components/ui/Input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
 // import VolumeSlider from "./VolumeSlider";
@@ -94,13 +94,10 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
           />
         </div>
         <div className={styles.fields}>
-          <Field
-            label={
-              <>
-                <Pen /> {loc.name}
-              </>
-            }
-          >
+          <Field>
+            <FieldLabel>
+              <Pen /> {loc.name}
+            </FieldLabel>
             <TextInput
               placeholder={loc.name}
               defaultValue={layer.name}
@@ -169,14 +166,10 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
             value={layer.scale !== undefined ? layer.scale : 1}
             onChange={(e) => updateLayer(layer.id, { scale: parseFloat(e.target.value) })}
           />
-          <Field
-            inline
-            label={
-              <>
-                <ArrowLeftRight /> {loc.flipX}
-              </>
-            }
-          >
+          <Field orientation="horizontal">
+            <FieldLabel>
+              <ArrowLeftRight /> {loc.flipX}
+            </FieldLabel>
             <Checkbox
               defaultChecked={layer.flipX}
               onChange={(e) => updateLayer(layer.id, { flipX: e.target.checked })}

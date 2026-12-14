@@ -104,15 +104,16 @@
       }
     },
     "dialogue": {
+      "label": "Dialogue",
       "autoWrap": "Auto Wrap",
       "default": {
         "title": "Fleur",
         "content": "I'm gonna make tons of memories this\nsummer and turn them all into paintings!"
       },
-      "title": "Speaker Name",
-      "content": "Dialogue Text",
+      "title": { "label": "Title", "placeholder": "Speaker Name or Caption Title" },
+      "content": { "label": "Content", "placeholder": "Enter content..." },
       "type": {
-        "label": "Dialogue Type",
+        "label": "Type",
         "options": {
           "dialogue": "Dialogue",
           "intro": "Intro",
@@ -133,6 +134,12 @@
       },
       "emotion": {
         "label": "Emotion",
+        "type": "Type",
+        "side": "Side",
+        "left": "Left",
+        "right": "Right",
+        "offsetX": "Offset X",
+        "offsetY": "Offset Y",
         "options": {
           "none": "None",
           "anger": "Anger",
@@ -146,12 +153,7 @@
           "sleep": "Sleep",
           "sweat": "Sweat"
         }
-      },
-      "emotionSide": "Emotion Side",
-      "left": "Left",
-      "right": "Right",
-      "emotionOffsetX": "Emotion Offset X",
-      "emotionOffsetY": "Emotion Offset Y"
+      }
     },
     "footer": {
       "disclaimer": "All characters/images belong to Cygames and Nintendo",

@@ -104,15 +104,16 @@
       }
     },
     "dialogue": {
+      "label": "对话",
       "autoWrap": "自动换行",
       "default": {
         "title": "芙露璐",
         "content": "好～人家要创造好多夏天的回忆，\n然后把它们全部用画记录下来！"
       },
-      "title": "角色名称",
-      "content": "对话内容",
+      "title": { "label": "角色名称", "placeholder": "角色名称" },
+      "content": { "label": "对话内容", "placeholder": "对话内容" },
       "type": {
-        "label": "对话类型",
+        "label": "类型",
         "options": {
           "dialogue": "一般",
           "intro": "进场",
@@ -133,6 +134,12 @@
       },
       "emotion": {
         "label": "表情",
+        "type": "类型",
+        "side": "位置",
+        "left": "左",
+        "right": "右",
+        "offsetX": "左右调整",
+        "offsetY": "上下调整",
         "options": {
           "none": "无",
           "anger": "生气",
@@ -146,12 +153,7 @@
           "sleep": "睡觉",
           "sweat": "汗"
         }
-      },
-      "emotionSide": "位置",
-      "left": "左",
-      "right": "右",
-      "emotionOffsetX": "表情左右调整",
-      "emotionOffsetY": "表情上下调整"
+      }
     },
     "footer": {
       "disclaimer": "角色/图像均为Cygames/任天堂所有 ",

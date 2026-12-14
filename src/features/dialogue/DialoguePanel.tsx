@@ -6,10 +6,12 @@ import { DialogueType, Emotion, type Dialogue } from "@/types/data";
 
 import SliderGroup from "@/components/SliderGroup";
 import { Button } from "@/components/ui/Button";
-import { Radio } from "@/components/ui/Checkbox";
-import { Field, FieldSet } from "@/components/ui/Field";
+import { Radio, RadioGroup } from "@/components/ui/Checkbox";
+import { Field, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/Field";
 import { TextArea, TextInput } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+
+import { BookBookmark, MessageCircle, TextWrap } from "lucide-react";
 
 interface DialoguePanelProps {
   dialogue: Dialogue;
@@ -44,94 +46,116 @@ const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
 
   return (
     <div id="dialogueArea" className={styles.panel}>
-      <Field label={loc.title}>
-        <TextInput
-          placeholder={loc.title}
-          value={dialogue.title}
-          onChange={(e) => updateDialogue({ title: e.target.value })}
-        />
-      </Field>
+      <FieldSet>
+        <FieldLegend>
+          <BookBookmark /> {loc.label}
+        </FieldLegend>
 
-      <Field label={loc.content}>
-        <TextArea
-          cols={45}
-          rows={5}
-          value={dialogue.content}
-          onChange={(e) => updateDialogue({ content: e.target.value })}
-        />
-      </Field>
+        <Field>
+          <FieldLabel>{loc.type.label}</FieldLabel>
+          <Select value={dialogue.type} onChange={updateDialogueType}>
+            {Object.values(DialogueType).map((type) => (
+              <option key={type} value={type}>
+                {loc.type.options[type]}
+              </option>
+            ))}
+          </Select>
+        </Field>
 
-      <div>
-        <Button id="autoWrap" onClick={autoWrap}>
-          {loc.autoWrap}
-        </Button>
-      </div>
+        <Field>
+          <FieldLabel>{loc.title.label}</FieldLabel>
+          <TextInput
+            placeholder={loc.title.placeholder}
+            value={dialogue.title}
+            onChange={(e) => updateDialogue({ title: e.target.value })}
+          />
+        </Field>
 
-      <Field label={loc.type.label}>
-        <Select value={dialogue.type} onChange={updateDialogueType}>
-          {Object.values(DialogueType).map((type) => (
-            <option key={type} value={type}>
-              {loc.type.options[type]}
-            </option>
-          ))}
-        </Select>
-      </Field>
+        <Field>
+          <FieldLabel>{loc.content.label}</FieldLabel>
+          <div>
+            <Button id="autoWrap" onClick={autoWrap}>
+              <TextWrap /> {loc.autoWrap}
+            </Button>
+            <TextArea
+              cols={45}
+              rows={5}
+              placeholder={loc.content.placeholder}
+              value={dialogue.content}
+              onChange={(e) => updateDialogue({ content: e.target.value })}
+            />
+          </div>
+        </Field>
 
-      <Field label={loc.font.label}>
-        <Select value={dialogue.font} onChange={updateFont}>
-          {Object.entries(loc.font.options).map(([font, name]) => (
-            <option key={font} value={font}>
-              {name}
-            </option>
-          ))}
-        </Select>
-      </Field>
-
-      <Field label={loc.emotion.label}>
-        <Select
-          value={dialogue.emotion}
-          onChange={(e) => updateDialogue({ emotion: e.target.value as Emotion })}
-        >
-          {Object.values(Emotion).map((emotion) => (
-            <option key={emotion} value={emotion}>
-              {loc.emotion.options[emotion]}
-            </option>
-          ))}
-        </Select>
-      </Field>
-
-      <FieldSet label={loc.emotionSide}>
-        <Radio
-          label={loc.left}
-          name="emotionside"
-          checked={dialogue.emotionIsLeft}
-          onChange={() => updateEmotionSide(true)}
-        />
-        <Radio
-          label={loc.right}
-          name="emotionside"
-          checked={!dialogue.emotionIsLeft}
-          onChange={() => updateEmotionSide(false)}
-        />
+        <Field>
+          <FieldLabel>{loc.font.label}</FieldLabel>
+          <Select value={dialogue.font} onChange={updateFont}>
+            {Object.entries(loc.font.options).map(([font, name]) => (
+              <option key={font} value={font}>
+                {name}
+              </option>
+            ))}
+          </Select>
+        </Field>
       </FieldSet>
 
-      <SliderGroup
-        label={loc.emotionOffsetX}
-        min={-200}
-        max={200}
-        step={0.1}
-        value={dialogue.emotionOffsetX}
-        onChange={(e) => updateDialogue({ emotionOffsetX: parseFloat(e.target.value) })}
-      />
+      <hr className={styles.separator} />
 
-      <SliderGroup
-        label={loc.emotionOffsetY}
-        min={-200}
-        max={200}
-        step={0.1}
-        value={dialogue.emotionOffsetY}
-        onChange={(e) => updateDialogue({ emotionOffsetY: parseFloat(e.target.value) })}
-      />
+      <FieldSet>
+        <FieldLegend>
+          <MessageCircle /> {loc.emotion.label}
+        </FieldLegend>
+
+        <Field>
+          <FieldLabel>{loc.emotion.type}</FieldLabel>
+          <Select
+            value={dialogue.emotion}
+            onChange={(e) => updateDialogue({ emotion: e.target.value as Emotion })}
+          >
+            {Object.values(Emotion).map((emotion) => (
+              <option key={emotion} value={emotion}>
+                {loc.emotion.options[emotion]}
+              </option>
+            ))}
+          </Select>
+        </Field>
+
+        <FieldSet>
+          <FieldLegend variant="label">{loc.emotion.side}</FieldLegend>
+          <RadioGroup>
+            <Radio
+              label={loc.emotion.left}
+              name="emotionside"
+              checked={dialogue.emotionIsLeft}
+              onChange={() => updateEmotionSide(true)}
+            />
+            <Radio
+              label={loc.emotion.right}
+              name="emotionside"
+              checked={!dialogue.emotionIsLeft}
+              onChange={() => updateEmotionSide(false)}
+            />
+          </RadioGroup>
+        </FieldSet>
+
+        <SliderGroup
+          label={loc.emotion.offsetX}
+          min={-200}
+          max={200}
+          step={0.1}
+          value={dialogue.emotionOffsetX}
+          onChange={(e) => updateDialogue({ emotionOffsetX: parseFloat(e.target.value) })}
+        />
+
+        <SliderGroup
+          label={loc.emotion.offsetY}
+          min={-200}
+          max={200}
+          step={0.1}
+          value={dialogue.emotionOffsetY}
+          onChange={(e) => updateDialogue({ emotionOffsetY: parseFloat(e.target.value) })}
+        />
+      </FieldSet>
     </div>
   );
 };

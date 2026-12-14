@@ -4,6 +4,13 @@
   gap: var(--space-2);
 }
 
+.editor {
+  padding-left: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 .filterRow {
   display: flex;
 }

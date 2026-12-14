@@ -1,5 +1,5 @@
 import type { FunctionComponent, JSX } from "react";
-import { Field } from "./ui/Field";
+import { Field, FieldLabel } from "./ui/Field";
 import { NumberInput } from "./ui/Input";
 import { Slider } from "./ui/Slider";
 
@@ -21,7 +21,8 @@ const SliderGroup: FunctionComponent<SliderGroupProps> = ({
   onChange,
 }) => {
   return (
-    <Field inline label={label}>
+    <Field orientation="horizontal">
+      <FieldLabel>{label}</FieldLabel>
       <Slider min={min} max={max} step={step} value={value} onChange={onChange} />
       <NumberInput min={min} max={max} step={step} value={value} onChange={onChange} />
     </Field>

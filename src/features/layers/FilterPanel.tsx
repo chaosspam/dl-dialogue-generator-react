@@ -2,7 +2,7 @@ import styles from "./FilterPanel.module.css";
 
 import SliderGroup from "@/components/SliderGroup";
 import { Button } from "@/components/ui/Button";
-import { Field } from "@/components/ui/Field";
+import { Field, FieldLabel } from "@/components/ui/Field";
 import { ColorInput, TextInput } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { type FunctionComponent, useState } from "react";
@@ -187,13 +187,10 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
 
   return (
     <div className={styles.panel}>
-      <Field
-        label={
-          <>
-            <Sparkles /> {loc.filter.label}
-          </>
-        }
-      >
+      <Field orientation="horizontal">
+        <FieldLabel>
+          <Sparkles /> {loc.filter.label}
+        </FieldLabel>
         <div className={styles.filterRow}>
           <TextInput
             value={filterType !== "" ? `${originalValue} ${getFilter()}`.trim() : layer.filter}
@@ -214,8 +211,9 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
       </Field>
 
       {panelOpen && (
-        <div className={styles.panel}>
-          <Field label={loc.filter.type.label}>
+        <div className={styles.editor}>
+          <Field>
+            <FieldLabel>{loc.filter.type.label}</FieldLabel>
             <Select
               value={filterType}
               onChange={(e) => changeFilterType(e.target.value as FilterType | "")}
@@ -269,7 +267,8 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
                 );
               case "color":
                 return (
-                  <Field key={`color-${index}`} label={item.name} inline>
+                  <Field key={`color-${index}`} orientation="horizontal">
+                    <FieldLabel>{item.name}</FieldLabel>
                     <ColorInput
                       value={item.value}
                       onChange={(e) => updateFilterValue(index, e.target.value)}
