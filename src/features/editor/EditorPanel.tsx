@@ -11,7 +11,7 @@ import type { LayerOperations } from "@/features/layers/useLayers";
 
 import { Layers2, WandSparkles, MessageSquareText } from "lucide-react";
 
-type Tab = "layerList" | "layer" | "dialogue";
+type Tab = "layerList" | "edit" | "dialogue";
 
 interface EditorPanelProps {
   layers: Layer[];
@@ -54,7 +54,7 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
     },
     {
       icon: <WandSparkles />,
-      id: "layer",
+      id: "edit",
       content: activeLayer && (
         <LayerEditor layer={activeLayer} updateLayer={layerOperations.updateLayer} />
       ),
