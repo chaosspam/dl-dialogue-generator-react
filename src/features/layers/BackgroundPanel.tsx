@@ -25,22 +25,7 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, upd
 
   return (
     <div className={styles.panel}>
-      <h3>
-        <LocText
-          text={loc.title}
-          values={{
-            link: (
-              <a
-                href="https://dragalialost.wiki/w/Category:Background_Art"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {loc.link}
-              </a>
-            ),
-          }}
-        />
-      </h3>
+      <h3>{loc.title}</h3>
       <div>
         <h4 className={styles.sectionTitle}>{loc.full}</h4>
         <hr />
@@ -67,6 +52,25 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, upd
           <Carousel items={overlayItems} carouselSize={CAROUSEL_SIZE} />
         </details>
       </div>
+
+      <p>
+        <small>
+          <LocText
+            text={loc.attribution}
+            values={{
+              link: (
+                <a
+                  href="https://dragalialost.wiki/w/Category:Background_Art"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {loc.link}
+                </a>
+              ),
+            }}
+          />
+        </small>
+      </p>
     </div>
   );
 };

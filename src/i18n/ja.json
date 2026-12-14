@@ -73,8 +73,10 @@
         "save": "保存"
       },
       "portrait": {
-        "title": "立ち絵 ({link}から)",
-        "link": "sh0wer1eeさんの立ち絵ビューア",
+        "title": "立ち絵",
+        "attribution": "{author}さんの{link}より取得",
+        "link": "DLPortraits",
+        "author": "sh0wer1ee",
         "search": "キャラクター名",
         "face": "目",
         "mouth": "口",
@@ -84,7 +86,8 @@
         "groups": "グループ"
       },
       "background": {
-        "title": "背景 ({link}から)",
+        "title": "背景",
+        "attribution": "{link}より取得",
         "link": "Dragalia Lost Wiki",
         "full": "全景",
         "skybox": "空",

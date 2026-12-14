@@ -73,8 +73,10 @@
         "save": "儲存"
       },
       "portrait": {
-        "title": "美術圖 (以 {link}提供)",
-        "link": "sh0wer1ee大神的美術圖生成器",
+        "title": "美術圖",
+        "attribution": "取自 {author} 的 {link}",
+        "link": "DLPortraits",
+        "author": "sh0wer1ee",
         "search": "角色名稱",
         "face": "臉部",
         "mouth": "嘴部",
@@ -84,7 +86,8 @@
         "groups": "組合"
       },
       "background": {
-        "title": "背景圖 (由 {link} 提供)",
+        "title": "背景圖",
+        "attribution": "取自 {link}",
         "link": "Dragalia Lost Wiki",
         "full": "全景",
         "skybox": "天空",

@@ -213,18 +213,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
 
   return (
     <div className={styles.panel}>
-      <h3>
-        <LocText
-          text={portraitLoc.title}
-          values={{
-            link: (
-              <a href="https://dlportraits.space/" target="_blank" rel="noreferrer">
-                {portraitLoc.link}
-              </a>
-            ),
-          }}
-        />
-      </h3>
+      <h3>{portraitLoc.title}</h3>
       <Field label={portraitLoc.search}>
         <TextInput autoComplete="off" list="portraitList" onChange={validateDatalistInput} />
       </Field>
@@ -268,6 +257,26 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
           <div className={styles.container}>{mouthParts}</div>
         </>
       )}
+
+      <p>
+        <small>
+          <LocText
+            text={portraitLoc.attribution}
+            values={{
+              link: (
+                <a href="https://dlportraits.space/" target="_blank" rel="noreferrer">
+                  {portraitLoc.link}
+                </a>
+              ),
+              author: (
+                <a href="https://github.com/sh0wer1ee/" target="_blank" rel="noreferrer">
+                  {portraitLoc.author}
+                </a>
+              ),
+            }}
+          />
+        </small>
+      </p>
     </div>
   );
   /**

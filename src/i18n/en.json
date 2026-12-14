@@ -73,8 +73,10 @@
         "save": "Save"
       },
       "portrait": {
-        "title": "Character (Powered by {link})",
-        "link": "sh0wer1ee's Portrait Viewer",
+        "title": "Character Art",
+        "attribution": "Retrieved from {link} by {author}",
+        "link": "DLPortraits",
+        "author": "sh0wer1ee",
         "search": "Character Name",
         "face": "Facial Expression",
         "mouth": "Mouth Expression",
@@ -84,7 +86,8 @@
         "groups": "Groups"
       },
       "background": {
-        "title": "Background Art (From {link})",
+        "title": "Background Art",
+        "attribution": "Retrieved from {link}",
         "link": "Dragalia Lost Wiki",
         "full": "Full",
         "skybox": "Skybox",
