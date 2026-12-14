@@ -1,0 +1,92 @@
+import styles from "./EditorPanel.module.css";
+
+import { LayerList } from "@/features/layers/LayerList";
+import { LayerEditor } from "@/features/layers/LayerEditor";
+
+import { type FunctionComponent, type ReactNode, useState } from "react";
+
+import { useLanguage } from "@/i18n/language-context";
+import type { Layer } from "@/types/data";
+import type { LayerOperations } from "@/features/layers/useLayers";
+
+type Tab = "layerList" | "layer" | "settings";
+
+interface EditorPanelProps {
+  layers: Layer[];
+  layerOperations: LayerOperations;
+  settingsPanel: ReactNode;
+}
+
+export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
+  layers,
+  layerOperations,
+  settingsPanel,
+}) => {
+  const [activeTab, setActiveTab] = useState<Tab>("layerList");
+  const [activeLayerId, setActiveLayerId] = useState(() => layers.at(-1)?.id ?? 0);
+  const loc = useLanguage().loc.app.tabs;
+
+  // Select a newly added layer, or the topmost layer if the selected one was removed
+  const [prevLayerCount, setPrevLayerCount] = useState(layers.length);
+  if (layers.length !== prevLayerCount) {
+    setPrevLayerCount(layers.length);
+    if (layers.length > prevLayerCount || !layers.some((layer) => layer.id === activeLayerId)) {
+      setActiveLayerId(layers.at(-1)?.id ?? 0);
+    }
+  }
+
+  const activeLayer = layers.find((layer) => layer.id === activeLayerId);
+
+  const tabs: { id: Tab; content: ReactNode }[] = [
+    {
+      id: "layerList",
+      content: (
+        <LayerList
+          layers={layers}
+          activeLayerId={activeLayerId}
+          selectLayer={setActiveLayerId}
+          layerOperations={layerOperations}
+        />
+      ),
+    },
+    {
+      id: "layer",
+      content: activeLayer && (
+        <LayerEditor layer={activeLayer} updateLayer={layerOperations.updateLayer} />
+      ),
+    },
+    { id: "settings", content: settingsPanel },
+  ];
+
+  return (
+    <div className={styles.editorPanel}>
+      <div role="tablist" className={styles.tabBar}>
+        {tabs.map(({ id }) => (
+          <button
+            key={id}
+            role="tab"
+            id={`editorTab_${id}`}
+            aria-selected={id === activeTab}
+            aria-controls={`editorPanel_${id}`}
+            onClick={() => setActiveTab(id)}
+          >
+            {loc[id]}
+          </button>
+        ))}
+      </div>
+      {/* Inactive tabs stay mounted so their local state (e.g. picker results) survives */}
+      {tabs.map(({ id, content }) => (
+        <div
+          key={id}
+          role="tabpanel"
+          id={`editorPanel_${id}`}
+          aria-labelledby={`editorTab_${id}`}
+          className={styles.tabPanel}
+          hidden={id !== activeTab}
+        >
+          {content}
+        </div>
+      ))}
+    </div>
+  );
+};

@@ -1,0 +1,48 @@
+.editorPanel {
+  --color-tab: var(--color-surface-container-highest);
+  --color-on-tab: var(--color-on-surface);
+  --color-tab-active: var(--color-surface-container);
+  --color-on-tab-active: var(--color-on-surface);
+  --color-tab-hover: color-mix(in srgb, var(--color-tab), var(--color-on-tab) var(--state-hover));
+  --color-on-tab-hover: var(--color-on-tab);
+}
+
+.tabBar {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.tabBar button {
+  padding: var(--space-2) var(--space-3);
+  min-width: 100px;
+  font-size: var(--font-size-sm);
+  font-family: var(--content-font-family);
+  border: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background-color: var(--color-tab);
+  color: var(--color-on-tab);
+  cursor: pointer;
+}
+
+.tabBar button:hover {
+  background-color: var(--color-tab-hover);
+  color: var(--color-on-tab-hover);
+}
+
+.tabBar button[aria-selected="true"] {
+  background-color: var(--color-tab-active);
+  color: var(--color-on-tab-active);
+}
+
+.tabPanel {
+  background-color: var(--color-tab-active);
+  color: var(--color-on-tab-active);
+}
+
+@media (max-width: 768px) {
+  .tabBar button {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--font-size-xs);
+  }
+}

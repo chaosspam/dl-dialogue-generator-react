@@ -7,7 +7,7 @@ import { LocText } from "@/i18n/LocText";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { TextInput } from "@/components/ui/Input";
 import { Field } from "@/components/ui/Field";
-import type { LayerModifyProps } from "./LayersPanel";
+import type { LayerModifyProps } from "./LayerEditor";
 import type { UpdateLayer } from "@/types/data";
 import type { FunctionComponent } from "react";
 

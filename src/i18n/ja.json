@@ -13,7 +13,12 @@
       "saveHint": "右クリックで保存",
       "pin": "固定",
       "toTop": "トップへ戻る",
-      "moreInfo": "詳細"
+      "moreInfo": "詳細",
+      "tabs": {
+        "layerList": "レイヤー一覧",
+        "layer": "レイヤー",
+        "settings": "設定"
+      }
     },
     "layers": {
       "defaultNames": {
@@ -21,6 +26,8 @@
         "portrait": "イラスト"
       },
       "newLayer": "レイヤー",
+      "addLayer": "レイヤーを追加",
+      "reorder": "ドラッグで並べ替え",
       "image": {
         "label": "画像",
         "recommendedSize": "おすすめのサイズ: 750x1334"

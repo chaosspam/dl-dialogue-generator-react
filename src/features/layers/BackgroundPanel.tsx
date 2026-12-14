@@ -4,7 +4,7 @@ import type { FunctionComponent } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { LocText } from "@/i18n/LocText";
 import { Carousel, CarouselItem } from "@/components/Carousel";
-import type { LayerModifyProps } from "./LayersPanel";
+import type { LayerModifyProps } from "./LayerEditor";
 import type { UpdateLayer } from "@/types/data";
 import backgroundData from "@/data/background_data.json";
 

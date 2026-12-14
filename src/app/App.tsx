@@ -1,6 +1,6 @@
 import styles from "./App.module.css";
 
-import { LayersPanel } from "@/features/layers/LayersPanel";
+import { EditorPanel } from "@/features/editor/EditorPanel";
 import SettingsPanel from "@/features/settings/SettingsPanel";
 import Footer from "@/components/Footer";
 import Filters from "@/features/layers/Filters";
@@ -86,13 +86,18 @@ const App: FunctionComponent = () => {
       ></canvas>
       {canvasPinned && <div className={styles.dummy}></div>}
       <section className={styles.editSection}>
-        <LayersPanel layers={layers} layerOperations={layerOperations} />
-        <SettingsPanel
-          settings={settings}
-          updateSettings={updateSettings}
-          downloadImage={downloadImage}
-          wrapLines={(dialogue, dialogueType, lang) =>
-            renderer.wrapLines(dialogue, dialogueType, lang)
+        <EditorPanel
+          layers={layers}
+          layerOperations={layerOperations}
+          settingsPanel={
+            <SettingsPanel
+              settings={settings}
+              updateSettings={updateSettings}
+              downloadImage={downloadImage}
+              wrapLines={(dialogue, dialogueType, lang) =>
+                renderer.wrapLines(dialogue, dialogueType, lang)
+              }
+            />
           }
         />
       </section>

@@ -1,0 +1,51 @@
+.editor h2 {
+  font-size: var(--font-size-lg);
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  padding: var(--space-4) 0px;
+}
+
+.editor label {
+  color: var(--color-on-surface);
+}
+
+.editor input[type="range"]::-webkit-slider-thumb {
+  background: var(--color-primary);
+}
+
+.editor input[type="range"]::-moz-range-thumb {
+  background: var(--color-primary);
+}
+
+.editor img {
+  max-height: 250px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+.editor > div {
+  margin: 0 var(--space-4);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.panelButtons {
+  margin: var(--space-3) 0;
+}
+
+.imgContainer {
+  max-width: 250px;
+  max-height: 250px;
+}

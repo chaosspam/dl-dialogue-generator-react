@@ -13,7 +13,12 @@
       "saveHint": "Right click to save",
       "pin": "Pin",
       "toTop": "To Top",
-      "moreInfo": "More info"
+      "moreInfo": "More info",
+      "tabs": {
+        "layerList": "Layers",
+        "layer": "Layer",
+        "settings": "Settings"
+      }
     },
     "layers": {
       "defaultNames": {
@@ -21,6 +26,8 @@
         "portrait": "Portrait"
       },
       "newLayer": "Layer",
+      "addLayer": "Add Layer",
+      "reorder": "Drag to reorder",
       "image": {
         "label": "Layer Image",
         "recommendedSize": "Recommended Size: 750x1334"

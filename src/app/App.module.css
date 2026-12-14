@@ -86,9 +86,6 @@
 
 .editSection {
   margin-left: 275px;
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
 }
 
 @keyframes spin-out {
