@@ -1,4 +1,4 @@
-import styles from "./SettingsPanel.module.css";
+import styles from "./DialoguePanel.module.css";
 
 import React, { type FunctionComponent } from "react";
 import { useLanguage } from "@/i18n/language-context";
@@ -11,17 +11,15 @@ import { Field, FieldSet } from "@/components/ui/Field";
 import { TextArea, TextInput } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 
-interface SettingPanelProps {
+interface DialoguePanelProps {
   settings: Settings;
   updateSettings: (updated: Partial<Settings>) => void;
-  downloadImage: (e: React.MouseEvent<Element, MouseEvent>) => Promise<void>;
   wrapLines: (dialogue: string, dialogueType: DialogueType, lang: string) => string;
 }
 
-const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
+const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
   settings,
   updateSettings,
-  downloadImage,
   wrapLines,
 }) => {
   const { language } = useLanguage();
@@ -134,14 +132,8 @@ const SettingsPanel: FunctionComponent<SettingPanelProps> = ({
         value={settings.emotionOffsetY}
         onChange={(e) => updateSettings({ emotionOffsetY: parseFloat(e.target.value) })}
       />
-
-      <div>
-        <Button id="download" onClick={downloadImage}>
-          {loc.download}
-        </Button>
-      </div>
     </div>
   );
 };
 
-export default SettingsPanel;
+export default DialoguePanel;

@@ -12,12 +12,11 @@
       "logoAlt": "對話生成器標誌",
       "saveHint": "右鍵點擊以儲存",
       "pin": "固定",
-      "toTop": "回到頂部",
       "moreInfo": "更多資訊",
       "tabs": {
         "layerList": "圖層列表",
         "layer": "圖層",
-        "settings": "設定"
+        "dialogue": "對話"
       }
     },
     "layers": {

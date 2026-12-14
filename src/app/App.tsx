@@ -1,10 +1,10 @@
 import styles from "./App.module.css";
 
 import { EditorPanel } from "@/features/editor/EditorPanel";
-import SettingsPanel from "@/features/settings/SettingsPanel";
+import DialoguePanel from "@/features/dialogue/DialoguePanel";
 import Footer from "@/components/Footer";
 import Filters from "@/features/layers/Filters";
-import { ChevronUp, Pin } from "lucide-react";
+import { Download, LoaderCircle, Pin } from "lucide-react";
 
 import { DialogueRenderer } from "@/lib/canvas/renderer";
 
@@ -33,6 +33,7 @@ const App: FunctionComponent = () => {
   });
 
   const [canvasPinned, setCanvasPinned] = useState(false);
+  const [generating, setGenerating] = useState(false);
 
   useEffect(() => {
     renderer.draw(settings, layers, previewRef.current ?? undefined);
@@ -45,22 +46,19 @@ const App: FunctionComponent = () => {
   /**
    * Generate a download link and click it
    */
-  async function downloadImage(e: React.MouseEvent<Element, MouseEvent>): Promise<void> {
-    const downloadButton = e.currentTarget as HTMLButtonElement;
-
-    const settingsLoc = loc.settings;
-    downloadButton.innerText = settingsLoc.generating;
+  async function downloadImage(): Promise<void> {
+    setGenerating(true);
     try {
       const blob = await renderer.toBlob();
       if (blob === null) throw new Error("Failed to generate image");
-      downloadButton.innerText = settingsLoc.download;
       let link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
       link.download = `${settings.speaker.toLowerCase()}_dialogue_screen.png`;
       link.click();
     } catch (error) {
       console.error(error);
-      downloadButton.innerText = settingsLoc.download;
+    } finally {
+      setGenerating(false);
     }
   }
 
@@ -81,7 +79,7 @@ const App: FunctionComponent = () => {
         title={loc.app.saveHint}
         onContextMenu={(e) => {
           e.preventDefault();
-          downloadImage(e);
+          downloadImage();
         }}
       ></canvas>
       {canvasPinned && <div className={styles.dummy}></div>}
@@ -89,11 +87,10 @@ const App: FunctionComponent = () => {
         <EditorPanel
           layers={layers}
           layerOperations={layerOperations}
-          settingsPanel={
-            <SettingsPanel
+          dialoguePanel={
+            <DialoguePanel
               settings={settings}
               updateSettings={updateSettings}
-              downloadImage={downloadImage}
               wrapLines={(dialogue, dialogueType, lang) =>
                 renderer.wrapLines(dialogue, dialogueType, lang)
               }
@@ -109,9 +106,16 @@ const App: FunctionComponent = () => {
         <Pin />
         <span className="sr-only">{loc.app.pin}</span>
       </button>
-      <button className={styles.backToTop} onClick={() => window.scrollTo({ top: 0 })}>
-        <ChevronUp />
-        <span className="sr-only">{loc.app.toTop}</span>
+      <button
+        className={styles.download}
+        onClick={downloadImage}
+        disabled={generating}
+        title={generating ? loc.settings.generating : loc.settings.download}
+      >
+        {generating ? <LoaderCircle className={styles.spin} /> : <Download />}
+        <span className="sr-only">
+          {generating ? loc.settings.generating : loc.settings.download}
+        </span>
       </button>
       <Filters />
     </>

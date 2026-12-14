@@ -1,4 +1,4 @@
-.backToTop,
+.download,
 .pin {
   display: none;
 
@@ -23,9 +23,18 @@
   font-size: var(--font-size-lg);
 }
 
-.backToTop {
+.download {
+  display: flex;
   right: var(--space-4);
   bottom: var(--space-3);
+}
+
+.download:disabled {
+  cursor: progress;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
 }
 
 .pin {
@@ -99,6 +108,12 @@
   }
 }
 
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes fade-in-left {
   from {
     opacity: 0;
@@ -155,7 +170,6 @@
     font-size: var(--font-size-xs);
   }
 
-  .backToTop,
   .pin {
     display: flex;
   }

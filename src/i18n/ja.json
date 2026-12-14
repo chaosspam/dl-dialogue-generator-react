@@ -12,12 +12,11 @@
       "logoAlt": "ストーリー画面メーカーのロゴ",
       "saveHint": "右クリックで保存",
       "pin": "固定",
-      "toTop": "トップへ戻る",
       "moreInfo": "詳細",
       "tabs": {
         "layerList": "レイヤー一覧",
         "layer": "レイヤー",
-        "settings": "設定"
+        "dialogue": "セリフ"
       }
     },
     "layers": {

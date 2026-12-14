@@ -11,18 +11,18 @@ import type { LayerOperations } from "@/features/layers/useLayers";
 
 import { Layers2, WandSparkles, MessageSquareText } from "lucide-react";
 
-type Tab = "layerList" | "layer" | "settings";
+type Tab = "layerList" | "layer" | "dialogue";
 
 interface EditorPanelProps {
   layers: Layer[];
   layerOperations: LayerOperations;
-  settingsPanel: ReactNode;
+  dialoguePanel: ReactNode;
 }
 
 export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
   layers,
   layerOperations,
-  settingsPanel,
+  dialoguePanel,
 }) => {
   const [activeTab, setActiveTab] = useState<Tab>("layerList");
   const [activeLayerId, setActiveLayerId] = useState(() => layers.at(-1)?.id ?? 0);
@@ -59,7 +59,7 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
         <LayerEditor layer={activeLayer} updateLayer={layerOperations.updateLayer} />
       ),
     },
-    { icon: <MessageSquareText />, id: "settings", content: settingsPanel },
+    { icon: <MessageSquareText />, id: "dialogue", content: dialoguePanel },
   ];
 
   return (

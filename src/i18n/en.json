@@ -12,12 +12,11 @@
       "logoAlt": "Dialogue Generator Logo",
       "saveHint": "Right click to save",
       "pin": "Pin",
-      "toTop": "To Top",
       "moreInfo": "More info",
       "tabs": {
         "layerList": "Layers",
         "layer": "Layer",
-        "settings": "Settings"
+        "dialogue": "Dialogue"
       }
     },
     "layers": {

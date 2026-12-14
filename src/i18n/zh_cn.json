@@ -12,12 +12,11 @@
       "logoAlt": "对话生成器标志",
       "saveHint": "右键点击以保存",
       "pin": "固定",
-      "toTop": "回到顶部",
       "moreInfo": "更多信息",
       "tabs": {
         "layerList": "图层列表",
         "layer": "图层",
-        "settings": "设置"
+        "dialogue": "对话"
       }
     },
     "layers": {
