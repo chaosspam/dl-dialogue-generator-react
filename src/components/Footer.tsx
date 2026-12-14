@@ -10,23 +10,24 @@ const Footer: FunctionComponent = () => {
 
   return (
     <footer className={styles.footer}>
-      <LanguageSelect />
-      <ThemeSelect />
-      <a href="https://ko-fi.com/N4N34N2U2" target="_blank" rel="noreferrer">
-        <img
-          width="95"
-          height="24"
-          style={{
-            border: "0px",
-            height: "24px",
-            width: "95px",
-            verticalAlign: "middle",
-          }}
-          src="https://cdn.ko-fi.com/cdn/kofi1.png?v=2"
-          alt="Buy Me a Coffee at ko-fi.com"
-        />
-      </a>
-      <br />
+      <div className={styles.controls}>
+        <LanguageSelect />
+        <ThemeSelect />
+        <a href="https://ko-fi.com/N4N34N2U2" target="_blank" rel="noreferrer">
+          <img
+            width="95"
+            height="24"
+            style={{
+              border: "0px",
+              height: "24px",
+              width: "95px",
+              verticalAlign: "middle",
+            }}
+            src="https://cdn.ko-fi.com/cdn/kofi1.png?v=2"
+            alt="Buy Me a Coffee at ko-fi.com"
+          />
+        </a>
+      </div>
       <div className={styles.otherInfo}>
         <a href="https://github.com/chaosspam/dl-dialogue-generator-react" title="Github">
           <svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden>

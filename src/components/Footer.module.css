@@ -3,6 +3,12 @@
   text-align: center;
 }
 
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .disclaimer {
   margin: var(--space-1) 0;
   font-size: var(--font-size-xs);
@@ -21,5 +27,12 @@
     &:hover {
       color: var(--color-inverse-primary);
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    gap: var(--space-2);
   }
 }
