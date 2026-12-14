@@ -8,7 +8,7 @@
   -moz-padding-start: calc(0.75rem - 3px);
 
   font-family: var(--content-font-family);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   font-weight: 400;
   line-height: 1.2;
 

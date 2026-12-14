@@ -1,7 +1,7 @@
 .button {
   display: inline-block;
   font-size: var(--font-size-md);
-  padding: var(--space-2);
+  padding: var(--space-1) var(--space-2);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
   text-decoration: none;
