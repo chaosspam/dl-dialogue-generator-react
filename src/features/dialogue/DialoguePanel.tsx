@@ -1,17 +1,16 @@
 import styles from "./DialoguePanel.module.css";
 
-import React, { type FunctionComponent } from "react";
+import React, { type FunctionComponent, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { DialogueType, Emotion, type Dialogue } from "@/types/data";
 
 import SliderGroup from "@/components/SliderGroup";
-import { Button } from "@/components/ui/Button";
-import { Radio, RadioGroup } from "@/components/ui/Checkbox";
+import { Checkbox, Radio, RadioGroup } from "@/components/ui/Checkbox";
 import { Field, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/Field";
 import { TextArea, TextInput } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 
-import { BookBookmark, MessageCircle, TextWrap } from "lucide-react";
+import { BookBookmark, MessageCircle } from "lucide-react";
 
 interface DialoguePanelProps {
   dialogue: Dialogue;
@@ -27,13 +26,16 @@ const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
   const { language } = useLanguage();
   const loc = language.loc.dialogue;
 
-  function autoWrap() {
-    const wrapped = wrapLines(dialogue.content, dialogue.type, language.code);
-    updateDialogue({ content: wrapped });
+  const [rawContent, setRawContent] = useState(dialogue.content);
+  const [autoWrap, setAutoWrap] = useState(true);
+
+  function updateContent(raw: string, wrap: boolean, type: DialogueType) {
+    setRawContent(raw);
+    updateDialogue({ content: wrap ? wrapLines(raw, type, language.code) : raw, type });
   }
 
   function updateDialogueType(e: React.ChangeEvent<HTMLSelectElement>) {
-    updateDialogue({ type: e.currentTarget.value as DialogueType });
+    updateContent(rawContent, autoWrap, e.currentTarget.value as DialogueType);
   }
 
   function updateFont(e: React.ChangeEvent<HTMLSelectElement>) {
@@ -73,19 +75,23 @@ const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
 
         <Field>
           <FieldLabel>{loc.content.label}</FieldLabel>
-          <div>
-            <Button id="autoWrap" onClick={autoWrap}>
-              <TextWrap /> {loc.autoWrap}
-            </Button>
-            <TextArea
-              cols={45}
-              rows={5}
-              placeholder={loc.content.placeholder}
-              value={dialogue.content}
-              onChange={(e) => updateDialogue({ content: e.target.value })}
-            />
-          </div>
+          <TextArea
+            cols={45}
+            rows={5}
+            placeholder={loc.content.placeholder}
+            value={rawContent}
+            onChange={(e) => updateContent(e.target.value, autoWrap, dialogue.type)}
+          />
         </Field>
+
+        <Checkbox
+          label={loc.autoWrap}
+          checked={autoWrap}
+          onChange={(e) => {
+            setAutoWrap(e.target.checked);
+            updateContent(rawContent, e.target.checked, dialogue.type);
+          }}
+        />
 
         <Field>
           <FieldLabel>{loc.font.label}</FieldLabel>
@@ -125,13 +131,13 @@ const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
           <RadioGroup>
             <Radio
               label={loc.emotion.left}
-              name="emotionside"
+              name="emotionSide"
               checked={dialogue.emotionIsLeft}
               onChange={() => updateEmotionSide(true)}
             />
             <Radio
               label={loc.emotion.right}
-              name="emotionside"
+              name="emotionSide"
               checked={!dialogue.emotionIsLeft}
               onChange={() => updateEmotionSide(false)}
             />
