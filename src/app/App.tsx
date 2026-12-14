@@ -64,38 +64,42 @@ const App: FunctionComponent = () => {
 
   return (
     <>
-      <header className={styles.header}>
-        <img className={styles.brand} src="/images/notice_l.png" alt={loc.app.logoAlt} />
-        <div>
-          <h1 className={styles.title}>{loc.app.header.title}</h1>
-          <h2 className={styles.subtitle}>{loc.app.header.subtitle}</h2>
-        </div>
-      </header>
-      <canvas
-        className={`${styles.previewCanvas}${canvasPinned ? ` ${styles.pinned}` : ""}`}
-        ref={previewRef}
-        width="500"
-        height="890"
-        title={loc.app.saveHint}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          downloadImage();
-        }}
-      ></canvas>
-      {canvasPinned && <div className={styles.dummy}></div>}
-      <section className={styles.editSection}>
-        <EditorPanel
-          layers={layers}
-          layerOperations={layerOperations}
-          dialoguePanel={
-            <DialoguePanel
-              dialogue={dialogue}
-              updateDialogue={updateDialogue}
-              wrapLines={(text, dialogueType, lang) => renderer.wrapLines(text, dialogueType, lang)}
-            />
-          }
-        />
-      </section>
+      <main className={styles.main}>
+        <header className={styles.header}>
+          <img className={styles.brand} src="/images/notice_l.png" alt={loc.app.logoAlt} />
+          <div>
+            <h1 className={styles.title}>{loc.app.header.title}</h1>
+            <h2 className={styles.subtitle}>{loc.app.header.subtitle}</h2>
+          </div>
+        </header>
+        <canvas
+          className={`${styles.previewCanvas}${canvasPinned ? ` ${styles.pinned}` : ""}`}
+          ref={previewRef}
+          width="500"
+          height="890"
+          title={loc.app.saveHint}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            downloadImage();
+          }}
+        ></canvas>
+        {canvasPinned && <div className={styles.dummy}></div>}
+        <section className={styles.editSection}>
+          <EditorPanel
+            layers={layers}
+            layerOperations={layerOperations}
+            dialoguePanel={
+              <DialoguePanel
+                dialogue={dialogue}
+                updateDialogue={updateDialogue}
+                wrapLines={(text, dialogueType, lang) =>
+                  renderer.wrapLines(text, dialogueType, lang)
+                }
+              />
+            }
+          />
+        </section>
+      </main>
       <Footer />
       <button
         className={canvasPinned ? `${styles.pin} ${styles.active}` : styles.pin}

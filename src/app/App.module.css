@@ -59,6 +59,12 @@
   display: none;
 }
 
+.main {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: var(--space-6) var(--space-12);
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -126,6 +132,10 @@
 }
 
 @media (max-width: 768px) {
+  .main {
+    padding: 0;
+  }
+
   .previewCanvas {
     position: initial;
     display: block;

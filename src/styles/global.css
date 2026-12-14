@@ -103,7 +103,6 @@ html {
 
 body {
   margin: 0;
-  padding: var(--space-6) var(--space-12);
 
   background: var(--color-surface);
   color: var(--color-on-surface);
@@ -142,10 +141,4 @@ canvas {
   position: absolute !important;
   width: 1px !important;
   white-space: nowrap !important;
-}
-
-@media (max-width: 768px) {
-  body {
-    padding: 0;
-  }
 }
