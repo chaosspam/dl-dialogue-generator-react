@@ -1,6 +1,6 @@
 import styles from "./ThemeSelect.module.css";
 
-import { faCircleHalfStroke } from "@fortawesome/free-solid-svg-icons";
+import { Contrast } from "lucide-react";
 import { type FunctionComponent, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { Select } from "./ui/Select";
@@ -28,7 +28,7 @@ export const ThemeSelect: FunctionComponent = () => {
 
   return (
     <Select
-      icon={faCircleHalfStroke}
+      icon={Contrast}
       onChange={(e) => changeTheme(e.target.value as Theme)}
       value={theme}
       className={styles.themeSelect}

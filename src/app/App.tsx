@@ -4,8 +4,7 @@ import { LayersPanel } from "@/features/layers/LayersPanel";
 import SettingsPanel from "@/features/settings/SettingsPanel";
 import Footer from "@/components/Footer";
 import Filters from "@/features/layers/Filters";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faAngleUp, faThumbTack } from "@fortawesome/free-solid-svg-icons";
+import { ChevronUp, Pin } from "lucide-react";
 
 import { DialogueRenderer } from "@/lib/canvas/renderer";
 
@@ -102,11 +101,11 @@ const App: FunctionComponent = () => {
         className={canvasPinned ? `${styles.pin} ${styles.active}` : styles.pin}
         onClick={() => setCanvasPinned(!canvasPinned)}
       >
-        <FontAwesomeIcon icon={faThumbTack} />
+        <Pin />
         <span className="sr-only">{loc.app.pin}</span>
       </button>
       <button className={styles.backToTop} onClick={() => window.scrollTo({ top: 0 })}>
-        <FontAwesomeIcon icon={faAngleUp} />
+        <ChevronUp />
         <span className="sr-only">{loc.app.toTop}</span>
       </button>
       <Filters />

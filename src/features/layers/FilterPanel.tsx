@@ -8,8 +8,7 @@ import { Select } from "@/components/ui/Select";
 import { type FunctionComponent, useState } from "react";
 import { type Language, useLanguage } from "@/i18n/language-context";
 import type { Layer, UpdateLayer } from "@/types/data";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFilter } from "@fortawesome/free-solid-svg-icons";
+import { Sparkles } from "lucide-react";
 
 const parameterInfo: Record<string, { unit: string; initial: string | number }> = {
   length: {
@@ -191,7 +190,7 @@ const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }
       <Field
         label={
           <>
-            <FontAwesomeIcon icon={faFilter} /> {loc.filter.label}
+            <Sparkles /> {loc.filter.label}
           </>
         }
       >

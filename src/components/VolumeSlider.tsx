@@ -1,5 +1,4 @@
-import { faVolumeUp } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Volume2 } from "lucide-react";
 import { type FunctionComponent, type MutableRefObject, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { Field } from "./ui/Field";
@@ -36,7 +35,7 @@ const VolumeSlider: FunctionComponent = () => {
       inline
       label={
         <>
-          <FontAwesomeIcon icon={faVolumeUp} /> {loc.layers.volume}
+          <Volume2 /> {loc.layers.volume}
         </>
       }
     >

@@ -122,6 +122,10 @@ canvas {
   margin: var(--space-3) 0;
 }
 
+.lucide {
+  vertical-align: -0.125em;
+}
+
 .hidden {
   display: none !important;
 }

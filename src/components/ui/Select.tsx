@@ -1,25 +1,23 @@
 import styles from "./Select.module.css";
 
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { ChevronDown, type LucideIcon } from "lucide-react";
 import type { ComponentProps, FunctionComponent } from "react";
 import { useField } from "./field-context";
 
 interface SelectProps extends ComponentProps<"select"> {
   /** Shown before the select */
-  icon?: IconDefinition;
+  icon?: LucideIcon;
 }
 
 /** className goes on the wrapper, not the <select> */
-export const Select: FunctionComponent<SelectProps> = ({ icon, className, ...props }) => {
+export const Select: FunctionComponent<SelectProps> = ({ icon: Icon, className, ...props }) => {
   const field = useField();
-  const classes = [styles.wrapper, icon && styles.withIcon, className];
+  const classes = [styles.wrapper, Icon && styles.withIcon, className];
   return (
     <span className={classes.filter(Boolean).join(" ")}>
-      {icon && <FontAwesomeIcon icon={icon} className={styles.icon} aria-hidden />}
+      {Icon && <Icon className={styles.icon} aria-hidden />}
       <select id={field?.id} className={styles.select} {...props} />
-      <FontAwesomeIcon icon={faChevronDown} className={styles.chevron} aria-hidden />
+      <ChevronDown className={styles.chevron} aria-hidden />
     </span>
   );
 };

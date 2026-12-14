@@ -27,18 +27,17 @@ import { restrictToWindowEdges, snapCenterToCursor } from "@dnd-kit/modifiers";
 import { useLanguage } from "@/i18n/language-context";
 import type { Layer, UpdateLayer } from "@/types/data";
 import type { LayerOperations } from "./useLayers";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faArrowRightArrowLeft,
-  faArrowsLeftRight,
-  faArrowsUpDown,
-  faCircleInfo,
-  faEye,
-  faImage,
-  faMaximize,
-  faPen,
-  faRotate,
-} from "@fortawesome/free-solid-svg-icons";
+  ArrowLeftRight,
+  Image,
+  Info,
+  MoveHorizontal,
+  MoveVertical,
+  Opacity,
+  Pen,
+  RotateCw,
+  Scaling,
+} from "lucide-react";
 
 const isWebkit = navigator.userAgent.indexOf("AppleWebKit") !== -1;
 
@@ -220,10 +219,10 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
     <div className={`${styles.tabPane} ${active ? styles.active : ""}`}>
       <div>
         <h2>
-          <FontAwesomeIcon icon={faImage} /> {loc.image.label}{" "}
+          <Image /> {loc.image.label}{" "}
           <Popover>
             <PopoverTrigger title={allLoc.app.moreInfo}>
-              <FontAwesomeIcon icon={faCircleInfo} />
+              <Info />
             </PopoverTrigger>
             <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
           </Popover>
@@ -252,7 +251,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <Field
           label={
             <>
-              <FontAwesomeIcon icon={faPen} /> {loc.name}
+              <Pen /> {loc.name}
             </>
           }
         >
@@ -267,7 +266,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <SliderGroup
           label={
             <>
-              <FontAwesomeIcon icon={faEye} /> {loc.opacity}
+              <Opacity /> {loc.opacity}
             </>
           }
           min={0}
@@ -279,7 +278,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <SliderGroup
           label={
             <>
-              <FontAwesomeIcon icon={faArrowsLeftRight} /> {loc.offsetX}
+              <MoveHorizontal /> {loc.offsetX}
             </>
           }
           min={-400}
@@ -291,7 +290,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <SliderGroup
           label={
             <>
-              <FontAwesomeIcon icon={faArrowsUpDown} /> {loc.offsetY}
+              <MoveVertical /> {loc.offsetY}
             </>
           }
           min={-400}
@@ -303,7 +302,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <SliderGroup
           label={
             <>
-              <FontAwesomeIcon icon={faRotate} /> {loc.rotation}
+              <RotateCw /> {loc.rotation}
             </>
           }
           min={-180}
@@ -315,7 +314,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
         <SliderGroup
           label={
             <>
-              <FontAwesomeIcon icon={faMaximize} /> {loc.scale}
+              <Scaling /> {loc.scale}
             </>
           }
           min={0}
@@ -328,7 +327,7 @@ const LayerTabPane: FunctionComponent<LayerTabPaneProps> = ({
           inline
           label={
             <>
-              <FontAwesomeIcon icon={faArrowRightArrowLeft} /> {loc.flipX}
+              <ArrowLeftRight /> {loc.flipX}
             </>
           }
         >

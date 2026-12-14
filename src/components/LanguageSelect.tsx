@@ -1,6 +1,6 @@
 import styles from "./LanguageSelect.module.css";
 
-import { faGlobe } from "@fortawesome/free-solid-svg-icons";
+import { Globe } from "lucide-react";
 import type { FunctionComponent } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { Select } from "./ui/Select";
@@ -10,7 +10,7 @@ export const LanguageSelect: FunctionComponent = () => {
 
   return (
     <Select
-      icon={faGlobe}
+      icon={Globe}
       onChange={(e) => changeLanguage(e.target.value)}
       value={language.code}
       className={styles.languageSelect}
