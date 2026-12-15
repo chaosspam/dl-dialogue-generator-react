@@ -26,7 +26,6 @@ import {
   RotateCw,
   Scaling,
   Shapes,
-  WandSparkles,
 } from "lucide-react";
 
 const isWebkit = navigator.userAgent.indexOf("AppleWebKit") !== -1;
