@@ -29,7 +29,7 @@ const parameterInfo: Record<string, { unit: string; initial: string | number }> 
   },
 };
 
-type FilterLoc = Language["loc"]["layers"]["filter"];
+type FilterLoc = Language["loc"]["editor"]["edit"]["filter"];
 type FilterType = Exclude<keyof FilterLoc["type"]["options"], "none">;
 
 interface FilterArgument {
