@@ -131,9 +131,18 @@
         },
         "flipX": "Flip X",
         "image": {
-          "label": "Layer Image",
-          "recommendedSize": "Recommended Size: 750x1334"
+          "label": "Image",
+          "recommendedSize": "Recommended Size: 750x1334",
+          "sourceType": {
+            "label": "Source Type",
+            "options": {
+              "background": "Background Art",
+              "character": "Character Art",
+              "fileUpload": "File Upload"
+            }
+          }
         },
+        "label": "Edit",
         "name": "Layer Name",
         "newLayer": "Layer",
         "offsetX": "Offset X",
@@ -155,6 +164,9 @@
           "search": "Character Name",
           "title": "Character Art",
           "useGroups": "Use Groups"
+        },
+        "properties": {
+          "label": "Properties"
         },
         "rotation": "Rotation",
         "scale": "Scale",

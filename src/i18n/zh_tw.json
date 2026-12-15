@@ -132,8 +132,17 @@
         "flipX": "水平翻轉",
         "image": {
           "label": "圖片",
-          "recommendedSize": "建議大小: 750x1334"
+          "recommendedSize": "建議大小: 750x1334",
+          "sourceType": {
+            "label": "來源類型",
+            "options": {
+              "background": "背景圖",
+              "character": "美術圖",
+              "fileUpload": "上傳檔案"
+            }
+          }
         },
+        "label": "編輯",
         "name": "圖層名稱",
         "newLayer": "圖層",
         "offsetX": "左右調整",
@@ -155,6 +164,9 @@
           "search": "角色名稱",
           "title": "美術圖",
           "useGroups": "使用組合"
+        },
+        "properties": {
+          "label": "屬性"
         },
         "rotation": "旋轉",
         "scale": "放大/縮小",

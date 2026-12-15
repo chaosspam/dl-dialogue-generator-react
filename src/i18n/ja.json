@@ -132,8 +132,17 @@
         "flipX": "左右反転",
         "image": {
           "label": "画像",
-          "recommendedSize": "おすすめのサイズ: 750x1334"
+          "recommendedSize": "おすすめのサイズ: 750x1334",
+          "sourceType": {
+            "label": "ソースタイプ",
+            "options": {
+              "background": "背景",
+              "character": "立ち絵",
+              "fileUpload": "アップロード"
+            }
+          }
         },
+        "label": "編集",
         "name": "レイヤー名",
         "newLayer": "レイヤー",
         "offsetX": "左右位置調整",
@@ -155,6 +164,9 @@
           "search": "キャラクター名",
           "title": "立ち絵",
           "useGroups": "グループを使用"
+        },
+        "properties": {
+          "label": "プロパティ"
         },
         "rotation": "回転",
         "scale": "拡大・縮小",

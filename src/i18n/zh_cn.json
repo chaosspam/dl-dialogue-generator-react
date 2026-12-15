@@ -132,8 +132,17 @@
         "flipX": "水平翻转",
         "image": {
           "label": "图片",
-          "recommendedSize": "建议大小: 750x1334"
+          "recommendedSize": "建议大小: 750x1334",
+          "sourceType": {
+            "label": "来源类型",
+            "options": {
+              "background": "背景图",
+              "character": "美术图",
+              "fileUpload": "上传文件"
+            }
+          }
         },
+        "label": "编辑",
         "name": "图层名称",
         "newLayer": "图层",
         "offsetX": "左右调整",
@@ -155,6 +164,9 @@
           "search": "角色名称",
           "title": "美术图",
           "useGroups": "使用组合"
+        },
+        "properties": {
+          "label": "属性"
         },
         "rotation": "旋转",
         "scale": "放大/缩小",

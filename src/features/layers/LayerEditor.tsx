@@ -5,7 +5,7 @@ import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
-import { Field, FieldLabel } from "@/components/ui/Field";
+import { Field, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/Field";
 import { FileInput, TextInput } from "@/components/ui/Input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
 // import VolumeSlider from "./VolumeSlider";
@@ -17,6 +17,7 @@ import type { Layer, UpdateLayer } from "@/types/data";
 import {
   ArrowLeftRight,
   Image,
+  ImageUp,
   Info,
   MoveHorizontal,
   MoveVertical,
@@ -24,6 +25,8 @@ import {
   Pen,
   RotateCw,
   Scaling,
+  Shapes,
+  WandSparkles,
 } from "lucide-react";
 
 const isWebkit = navigator.userAgent.indexOf("AppleWebKit") !== -1;
@@ -58,43 +61,11 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
     <>
       {/* Keyed so uncontrolled inputs reset when the selected layer changes */}
       <div key={layer.id} className={styles.editor}>
-        <div>
-          <FieldLabel>
-            <Image /> {loc.image.label}{" "}
-            <Popover>
-              <PopoverTrigger title={allLoc.app.moreInfo}>
-                <Info />
-              </PopoverTrigger>
-              <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
-            </Popover>
-          </FieldLabel>
-          <div className={styles.imgContainer}>
-            <img
-              src={layer.src}
-              alt={loc.image.label}
-              id={`img_${layer.id}`}
-              crossOrigin="anonymous"
-            />
-          </div>
-          <FileInput
-            accept="image/*"
-            onChange={(e) => {
-              const input: HTMLInputElement = e.currentTarget;
-              if (!input || !input.files) return;
-              updateLayer(layer.id, {
-                src: window.URL.createObjectURL(input.files[0]),
-              });
-            }}
-          />
-          <PanelButtons
-            togglePortrait={togglePortraitPanel}
-            toggleBackground={toggleBackgroundPanel}
-            portraitActive={portraitPanelActive}
-            backgroundActive={backgroundPanelActive}
-          />
-        </div>
-        <div className={styles.fields}>
-          <Field>
+        <FieldSet>
+          <FieldLegend>
+            <Shapes /> {loc.properties.label}
+          </FieldLegend>
+          <Field orientation="horizontal">
             <FieldLabel>
               <Pen /> {loc.name}
             </FieldLabel>
@@ -176,7 +147,45 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
             />
           </Field>
           {!isWebkit && <FilterPanel layer={layer} updateLayer={updateLayer} />}
-        </div>
+        </FieldSet>
+        <FieldSet>
+          <FieldLegend>
+            <Image /> {loc.image.label}
+          </FieldLegend>
+          <FieldLabel>
+            <ImageUp /> {loc.image.sourceType.label}
+          </FieldLabel>
+          <div className={styles.imgContainer}>
+            <img
+              src={layer.src}
+              alt={loc.image.label}
+              id={`img_${layer.id}`}
+              crossOrigin="anonymous"
+            />
+          </div>
+          <FileInput
+            accept="image/*"
+            onChange={(e) => {
+              const input: HTMLInputElement = e.currentTarget;
+              if (!input || !input.files) return;
+              updateLayer(layer.id, {
+                src: window.URL.createObjectURL(input.files[0]),
+              });
+            }}
+          />{" "}
+          <Popover>
+            <PopoverTrigger title={allLoc.app.moreInfo}>
+              <Info />
+            </PopoverTrigger>
+            <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
+          </Popover>
+          <PanelButtons
+            togglePortrait={togglePortraitPanel}
+            toggleBackground={toggleBackgroundPanel}
+            portraitActive={portraitPanelActive}
+            backgroundActive={backgroundPanelActive}
+          />
+        </FieldSet>
       </div>
       {portraitPanelActive && (
         <PortraitPanel activeLayer={layer.id ?? 0} updateLayer={updateLayer} />

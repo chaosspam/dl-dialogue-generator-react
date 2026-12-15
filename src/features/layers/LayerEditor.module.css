@@ -1,5 +1,12 @@
 .editor {
-  padding: var(--space-4) 0px;
+  display: flex;
+  padding: var(--space-4);
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.editor > fieldset {
+  flex-grow: 1;
 }
 
 .editor label {
@@ -23,12 +30,6 @@
 
 .editor > div {
   margin: 0 var(--space-4);
-}
-
-.fields {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
 }
 
 .panelButtons {
