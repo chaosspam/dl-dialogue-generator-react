@@ -21,7 +21,8 @@
   background: var(--color-primary);
 }
 
-.editor img {
+.editor canvas {
+  background: none;
   max-height: 250px;
   margin-left: auto;
   margin-right: auto;
@@ -30,10 +31,6 @@
 
 .editor > div {
   margin: 0 var(--space-4);
-}
-
-.panelButtons {
-  margin: var(--space-3) 0;
 }
 
 .imgContainer {

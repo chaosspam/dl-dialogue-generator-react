@@ -1,6 +1,7 @@
 import { DialogueType, Emotion, type Dialogue } from "@/types/data";
 import type { DrawRequest } from "./renderer";
 import { loadBitmap } from "./image";
+import { imageSourceKey, loadImageSource } from "./imageSource";
 
 /**
  * Images a draw needs, loaded and ready to paint.
@@ -54,8 +55,13 @@ export class DrawResources {
       this.loadCached(overlayUri(dialogueType, lang), CacheLifetime.Persistent),
       this.loadCached(`/images/${"skip_" + lang}.png`, CacheLifetime.Persistent),
     ]);
+    const layerKeys = layers.map((layer) => layer.image && imageSourceKey(layer.image));
     const layerImages = Promise.all(
-      layers.map((layer) => this.loadCached(layer.src, CacheLifetime.WhileRef))
+      layers.map(({ image }, i) =>
+        image
+          ? this.loadCached(layerKeys[i], CacheLifetime.WhileRef, () => loadImageSource(image))
+          : null
+      )
     );
     const font = document.fonts.load(`30px dragalialost_${lang}`);
 
@@ -65,20 +71,25 @@ export class DrawResources {
       font,
     ]);
 
-    this.pruneUnused(layers.map((layer) => layer.src));
+    this.pruneUnused(layerKeys);
 
     return { background, emotion, overlay, skip, layers: layerBitmaps };
   }
 
   /**
-   * Loads an image from uri into the cache, reusing it if already loaded
-   * @param uri - URI of the image file, or null/undefined for none
+   * Loads an image into the cache, reusing it if already loaded
+   * @param key - Cache key, the URI of the image file by default, or null/undefined for none
+   * @param load - Loads the image for a key that is not cached yet
    * @returns The image, or null if there is none or it failed to load
    */
-  private async loadCached(uri: string | null | undefined, lifetime: CacheLifetime) {
-    if (!uri) return null;
+  private async loadCached(
+    key: string | null | undefined,
+    lifetime: CacheLifetime,
+    load: (key: string) => Promise<ImageBitmap> = loadBitmap
+  ) {
+    if (!key) return null;
 
-    const cached = this.cache.get(uri);
+    const cached = this.cache.get(key);
     if (cached) {
       // If cache lifetime is persistent, upgrade it to the new lifetime if necessary
       if (lifetime === CacheLifetime.Persistent) {
@@ -88,11 +99,11 @@ export class DrawResources {
     }
 
     try {
-      const bitmap = await loadBitmap(uri);
-      this.cache.set(uri, { resource: bitmap, lifetime });
+      const bitmap = await load(key);
+      this.cache.set(key, { resource: bitmap, lifetime });
       return bitmap;
     } catch (error) {
-      console.error(`Failed to load image: ${uri}`, error);
+      console.error(`Failed to load image: ${key}`, error);
       return null;
     }
   }
@@ -101,11 +112,11 @@ export class DrawResources {
    * Releases images that are no longer used.
    */
   private pruneUnused(inUse: (string | undefined)[]) {
-    for (const [uri, { lifetime, resource }] of this.cache) {
+    for (const [key, { lifetime, resource }] of this.cache) {
       if (lifetime === CacheLifetime.Persistent) continue;
-      if (!inUse.includes(uri)) {
+      if (!inUse.includes(key)) {
         resource.close();
-        this.cache.delete(uri);
+        this.cache.delete(key);
       }
     }
   }

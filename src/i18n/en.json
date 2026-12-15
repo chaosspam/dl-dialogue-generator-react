@@ -148,10 +148,6 @@
         "offsetX": "Offset X",
         "offsetY": "Offset Y",
         "opacity": "Opacity",
-        "panelButtons": {
-          "background": "Background",
-          "portrait": "Portrait"
-        },
         "portrait": {
           "attribution": "Retrieved from {link} by {author}",
           "author": "sh0wer1ee",

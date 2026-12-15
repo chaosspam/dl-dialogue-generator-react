@@ -57,7 +57,11 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
       icon: <WandSparkles />,
       id: "edit",
       content: activeLayer && (
-        <LayerEditor layer={activeLayer} updateLayer={layerOperations.updateLayer} />
+        <LayerEditor
+          key={activeLayer.id}
+          layer={activeLayer}
+          updateLayer={layerOperations.updateLayer}
+        />
       ),
     },
   ];

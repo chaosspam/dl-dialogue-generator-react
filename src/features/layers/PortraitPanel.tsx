@@ -1,48 +1,22 @@
 import styles from "./PickerPanel.module.css";
 
-import { loadBitmap } from "@/lib/canvas/image";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n/language-context";
 import { LocText } from "@/i18n/LocText";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { TextInput } from "@/components/ui/Input";
 import { Field, FieldLabel } from "@/components/ui/Field";
 import type { LayerModifyProps } from "./LayerEditor";
-import type { UpdateLayer } from "@/types/data";
-import type { FunctionComponent } from "react";
+import type { ChangeEvent, FunctionComponent } from "react";
+import {
+  atlasUri,
+  defaultParts,
+  fetchCharacters,
+  PORTRAIT_URL,
+  type DLPortraitsCharacters,
+} from "@/lib/canvas/portrait";
 
 type DLPortraitsLanguage = "en_us" | "zh_tw" | "zh_cn" | "jp";
-type DLPortraitsKind = "form" | "static";
-
-/**
- * Format for characters.json
- * See https://dlportraits.space/data/characters.json
- */
-interface DLPortraitsCharacters {
-  version: string;
-  languages: string[];
-  characters: Record<string, DLPortraitsPortraitData>;
-}
-
-interface DLPortraitsPortraitData {
-  names: Partial<Record<DLPortraitsLanguage, string>>;
-  kind: DLPortraitsKind;
-  offset: [x: number, y: number, sizeX: number, sizeY: number];
-  groups: [eyesOpen: number, eyesClosed: number, mouthOpen: number, mouthClosed: number][];
-  atlas: DLPortraitsAtlas;
-}
-
-interface DLPortraitsAtlas {
-  cell: number;
-  cols: number;
-  count: number;
-}
-
-interface PortraitDrawOptions {
-  id: string;
-  face: number;
-  mouth: number;
-}
 
 // Language map for API
 const codeMap: {
@@ -54,45 +28,36 @@ const codeMap: {
   ja: "jp",
 };
 
-// Portrait drawing data
-const PORTRAIT_URL = "https://dlportraits.space/";
-const baseUri = (id: string) => `${PORTRAIT_URL}img/base/${id}.webp`;
-const atlasUri = (id: string) => `${PORTRAIT_URL}img/atlas/${id}.webp`;
-
-const portraitCanvas = document.createElement("canvas");
-portraitCanvas.width = 1024;
-portraitCanvas.height = 1024;
-
-const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updateLayer }) => {
+const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ layer, updateLayer }) => {
   const { language, loc } = useLanguage();
   const portraitLoc = loc.editor.edit.portrait;
 
   const [response, setResponse] = useState<DLPortraitsCharacters | null>(null);
-  const [drawOptions, setDrawOptions] = useState<PortraitDrawOptions | null>(null);
-  const [faces, setFaces] = useState<number[]>([]);
-  const [mouths, setMouths] = useState<number[]>([]);
   const [useGroups, setUseGroups] = useState<boolean>(false);
   const [eyesClosed, setEyesClosed] = useState<boolean>(false);
   const [mouthOpen, setMouthOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    populatePortraitData();
+    fetchCharacters()
+      .then(setResponse)
+      .catch((e) => console.error(`Failed to fetch portrait data from ${PORTRAIT_URL}: `, e));
   }, []);
 
-  function applyDrawOptions(newDrawOptions: PortraitDrawOptions) {
-    setDrawOptions(newDrawOptions);
-    if (!response) return;
-    drawPortraitAndRender(
-      response.characters[newDrawOptions.id],
-      newDrawOptions,
-      updateLayer,
-      activeLayer
-    );
-  }
+  const selected = layer.image?.type === "character" ? layer.image : null;
+  const character = selected && response?.characters[selected.id];
+  const atlas = character?.atlas;
+  const groups = character?.groups ?? [];
+  const faces = [...new Set(groups.flatMap((group) => [group[0], group[1]]))];
+  const mouths = [...new Set(groups.flatMap((group) => [group[2], group[3]]))];
 
-  function updateDrawOptions(updatedValue: Partial<PortraitDrawOptions>) {
-    if (!drawOptions) return;
-    applyDrawOptions({ ...drawOptions, ...updatedValue });
+  /**
+   * Sets the face and mouth of the first head, keeping the other heads
+   */
+  function updateParts(face: number, mouth: number) {
+    if (!selected) return;
+    updateLayer(layer.id, {
+      image: { ...selected, parts: [face, mouth, ...selected.parts.slice(2)] },
+    });
   }
 
   const options = response
@@ -103,10 +68,10 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
     : [];
 
   const faceParts =
-    response && drawOptions
+    selected && atlas
       ? faces.map((face) => {
-          const { cell, cols } = response.characters[drawOptions.id].atlas;
-          const src = atlasUri(drawOptions.id);
+          const { cell, cols } = atlas;
+          const src = atlasUri(selected.id);
           return (
             <button
               key={face}
@@ -123,17 +88,17 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
                 }px`,
                 backgroundRepeat: "no-repeat",
               }}
-              onClick={() => updateDrawOptions({ face })}
+              onClick={() => updateParts(face, selected.parts[1])}
             />
           );
         })
       : [];
 
   const mouthParts =
-    response && drawOptions
+    selected && atlas
       ? mouths.map((mouth) => {
-          const { cell, cols } = response.characters[drawOptions.id].atlas;
-          const src = atlasUri(drawOptions.id);
+          const { cell, cols } = atlas;
+          const src = atlasUri(selected.id);
           return (
             <button
               key={mouth}
@@ -150,17 +115,17 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
                 }px`,
                 backgroundRepeat: "no-repeat",
               }}
-              onClick={() => updateDrawOptions({ mouth })}
+              onClick={() => updateParts(selected.parts[0], mouth)}
             />
           );
         })
       : [];
 
   const groupItems =
-    useGroups && response && drawOptions
-      ? response.characters[drawOptions.id].groups.map((group, i) => {
-          const { cell, cols } = response.characters[drawOptions.id].atlas;
-          const src = atlasUri(drawOptions.id);
+    useGroups && selected && atlas
+      ? groups.map((group, i) => {
+          const { cell, cols } = atlas;
+          const src = atlasUri(selected.id);
           const face = eyesClosed ? group[1] : group[0];
           const mouth = mouthOpen ? group[3] : group[2];
           return (
@@ -174,7 +139,7 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
                 width: cell,
                 height: cell,
               }}
-              onClick={() => updateDrawOptions({ face, mouth })}
+              onClick={() => updateParts(face, mouth)}
             >
               <div
                 style={{
@@ -281,113 +246,31 @@ const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updat
     </div>
   );
   /**
-   * Fetches data for the available portraits
-   */
-  async function populatePortraitData() {
-    try {
-      const res = await fetch(PORTRAIT_URL + "data/characters.json");
-      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      setResponse((await res.json()) as DLPortraitsCharacters);
-    } catch (e) {
-      console.error(`Failed to fetch portrait data from ${PORTRAIT_URL}: `, e);
-    }
-  }
-
-  /**
    * Validates the portrait input to match options in datalist
    */
-  function validateDatalistInput(e: React.ChangeEvent<HTMLInputElement>) {
+  function validateDatalistInput(e: ChangeEvent<HTMLInputElement>) {
     const option: HTMLOptionElement | null = document.querySelector(
       `#portraitList option[value='${e.currentTarget.value}']`
     );
     if (!response) return;
     if (!option) return;
     if (!option.dataset.id) return;
-    initDrawOptions(option.dataset.id);
+    selectCharacter(option.dataset.id);
   }
 
   /**
-   * Gets data about the portrait of the character with the given id
-   * @param {string | undefined} charId - id of the character
+   * Sets the layer to the character with the given id, with its default parts
+   * @param {string} charId - id of the character
    */
-  function initDrawOptions(charId: string | undefined) {
-    if (!charId) return;
-    if (!response) return;
-
-    const newFaces = [
-      ...new Set(response.characters[charId].groups.map((group) => [group[0], group[1]]).flat()),
-    ];
-    const newMouths = [
-      ...new Set(response.characters[charId].groups.map((group) => [group[2], group[3]]).flat()),
-    ];
-
-    setFaces(newFaces);
-    setMouths(newMouths);
-    setDrawOptions({
-      id: charId,
-      face: newFaces[0],
-      mouth: newMouths[0],
+  function selectCharacter(charId: string) {
+    const data = response?.characters[charId];
+    if (!data) return;
+    updateLayer(layer.id, {
+      image: { type: "character", id: charId, parts: defaultParts(data) },
+      offsetY: 70,
+      scale: 1.175,
     });
   }
 };
-
-/**
- * Gets the pixel offset of a cell in the atlas based on its index
- * @param index Index of the cell in the atlas
- * @param atlas Atlas containing the cell
- * @returns [x, y] pixel offset of the cell in the atlas
- */
-function getCellOffset(index: number, atlas: DLPortraitsAtlas) {
-  const x = (index % atlas.cols) * atlas.cell;
-  const y = Math.floor(index / atlas.cols) * atlas.cell;
-  return [x, y];
-}
-
-/**
- * Draws the portrait on the portrait canvas and sets the image source of the
- * current tab to the portrait canvas
- * @param data {DLPortraitsPortraitData | null} - Data for the portrait to be drawn
- * @param options {PortraitDrawOptions | null} - Options for what portrait parts should be drawn
- * @param updateLayer {UpdateLayer}
- * @param activeLayer {number} - Active Layer
- */
-async function drawPortraitAndRender(
-  data: DLPortraitsPortraitData | null,
-  options: PortraitDrawOptions | null,
-  updateLayer: UpdateLayer,
-  activeLayer: number
-) {
-  if (data === null) return;
-  if (options === null) return;
-
-  const [base, atlas] = await Promise.all([
-    loadBitmap(baseUri(options.id)),
-    loadBitmap(atlasUri(options.id)),
-  ]);
-
-  const ctx = portraitCanvas.getContext("2d");
-  if (ctx === null) return;
-
-  ctx.clearRect(0, 0, portraitCanvas.width, portraitCanvas.height);
-
-  ctx.drawImage(base, 0, 0);
-
-  const [dstX, dstY] = data.offset;
-
-  const cell = data.atlas.cell;
-  const [faceX, faceY] = getCellOffset(options.face, data.atlas);
-  const [mouthX, mouthY] = getCellOffset(options.mouth, data.atlas);
-
-  ctx.drawImage(atlas, faceX, faceY, cell, cell, dstX, dstY, cell, cell);
-  ctx.drawImage(atlas, mouthX, mouthY, cell, cell, dstX, dstY, cell, cell);
-  base.close();
-  atlas.close();
-
-  const blob = await new Promise<Blob | null>((resolve) => portraitCanvas.toBlob(resolve));
-  if (blob === null) return;
-  const url = URL.createObjectURL(blob);
-
-  updateLayer(activeLayer, { src: url, offsetY: 70, scale: 1.175 });
-}
 
 export default PortraitPanel;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { DragEndEvent } from "@dnd-kit/core";
 import type { Language } from "@/i18n/language-context";
-import type { Layer, UpdateLayer } from "@/types/data";
+import type { ImageSource, Layer, UpdateLayer } from "@/types/data";
 
 export interface LayerOperations {
   addLayerDefault: () => Layer;
@@ -12,30 +12,32 @@ export interface LayerOperations {
 
 let layerId = 0;
 
+const examplePortrait: ImageSource = { type: "url", url: "images/examplePortrait.png" };
+
 /**
  * Layer list state and the operations that modify it
  * @param loc - Localized layer strings, used for default layer names
  */
 export function useLayers(loc: Language["loc"]["editor"]["edit"]) {
   const [layers, setLayers] = useState<Layer[]>(() => [
-    newLayer(loc.defaultNames.background, "images/exampleBackground.png"),
-    newLayer(loc.defaultNames.portrait, "images/examplePortrait.png"),
+    newLayer(loc.defaultNames.background, { type: "url", url: "images/exampleBackground.png" }),
+    newLayer(loc.defaultNames.portrait, examplePortrait),
   ]);
 
   /**
    * Add a new default layer
    */
   function addLayerDefault(): Layer {
-    return addLayer(`${loc.newLayer} ${layers.length + 1}`, "images/examplePortrait.png");
+    return addLayer(`${loc.newLayer} ${layers.length + 1}`, examplePortrait);
   }
 
   /**
    * Add a new layer
    * @param {string} layerName - Name of the new layer to add
-   * @param {string} imgSrc - Image source for the new layer
+   * @param {ImageSource} image - Image source for the new layer
    */
-  function addLayer(layerName: string, imgSrc: string): Layer {
-    const toAdd = newLayer(layerName, imgSrc);
+  function addLayer(layerName: string, image: ImageSource): Layer {
+    const toAdd = newLayer(layerName, image);
     setLayers([...layers, toAdd]);
     return toAdd;
   }
@@ -93,9 +95,9 @@ export function useLayers(loc: Language["loc"]["editor"]["edit"]) {
 /**
  * Returns a new layer object
  * @param {string} layerName - Name of the new layer to add
- * @param {string} imgSrc - Image source for the new layer
+ * @param {ImageSource} image - Image source for the new layer
  */
-function newLayer(layerName: string, imgSrc: string): Layer {
+function newLayer(layerName: string, image: ImageSource): Layer {
   // Get a new id
   const layerId = getNewId();
 
@@ -103,7 +105,7 @@ function newLayer(layerName: string, imgSrc: string): Layer {
   let newLayer: Layer = {
     name: layerName,
     id: layerId,
-    src: imgSrc,
+    image,
     offsetX: 0,
     offsetY: 0,
     rotation: 0,

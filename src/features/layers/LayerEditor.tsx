@@ -3,17 +3,18 @@ import PortraitPanel from "./PortraitPanel";
 import BackgroundPanel from "./BackgroundPanel";
 import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
-import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Field, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/Field";
 import { FileInput, TextInput } from "@/components/ui/Input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
+import { Select } from "@/components/ui/Select";
+import { loadImageSource } from "@/lib/canvas/imageSource";
 // import VolumeSlider from "./VolumeSlider";
 
-import { type FunctionComponent, useState } from "react";
+import { type FunctionComponent, useEffect, useRef, useState } from "react";
 
 import { useLanguage } from "@/i18n/language-context";
-import type { Layer, UpdateLayer } from "@/types/data";
+import type { ImageSource, ImageSourceType, Layer, UpdateLayer } from "@/types/data";
 import {
   ArrowLeftRight,
   Image,
@@ -36,30 +37,25 @@ interface LayerEditorProps {
 }
 
 export interface LayerModifyProps {
-  activeLayer: number;
+  layer: Layer;
   updateLayer: UpdateLayer;
 }
 
+/** Source types the user can pick, url is internal */
+type PickableSourceType = Exclude<ImageSourceType, "url">;
+
+/** Expects to be keyed by layer id, so state resets when the selected layer changes */
 export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, updateLayer }) => {
-  const [portraitPanelActive, setPortraitPanelActive] = useState(false);
-  const [backgroundPanelActive, setBackgroundPanelActive] = useState(false);
-
-  const togglePortraitPanel = () => {
-    setPortraitPanelActive(!portraitPanelActive);
-    setBackgroundPanelActive(false);
-  };
-
-  const toggleBackgroundPanel = () => {
-    setBackgroundPanelActive(!backgroundPanelActive);
-    setPortraitPanelActive(false);
-  };
+  // Only picks the panel to show, the image changes when one is picked in the panel
+  const [sourceType, setSourceType] = useState<PickableSourceType>(() =>
+    !layer.image || layer.image.type === "url" ? "file" : layer.image.type
+  );
 
   const { loc: allLoc } = useLanguage();
   const loc = allLoc.editor.edit;
   return (
     <>
-      {/* Keyed so uncontrolled inputs reset when the selected layer changes */}
-      <div key={layer.id} className={styles.editor}>
+      <div className={styles.editor}>
         <FieldSet>
           <FieldLegend>
             <Shapes /> {loc.properties.label}
@@ -151,73 +147,76 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
           <FieldLegend>
             <Image /> {loc.image.label}
           </FieldLegend>
-          <FieldLabel>
-            <ImageUp /> {loc.image.sourceType.label}
-          </FieldLabel>
           <div className={styles.imgContainer}>
-            <img
-              src={layer.src}
-              alt={loc.image.label}
-              id={`img_${layer.id}`}
-              crossOrigin="anonymous"
-            />
+            <LayerPreview image={layer.image} label={loc.image.label} />
           </div>
-          <FileInput
-            accept="image/*"
-            onChange={(e) => {
-              const input: HTMLInputElement = e.currentTarget;
-              if (!input || !input.files) return;
-              updateLayer(layer.id, {
-                src: window.URL.createObjectURL(input.files[0]),
-              });
-            }}
-          />{" "}
-          <Popover>
-            <PopoverTrigger title={allLoc.app.moreInfo}>
-              <Info />
-            </PopoverTrigger>
-            <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
-          </Popover>
-          <PanelButtons
-            togglePortrait={togglePortraitPanel}
-            toggleBackground={toggleBackgroundPanel}
-            portraitActive={portraitPanelActive}
-            backgroundActive={backgroundPanelActive}
-          />
+          <Field orientation="horizontal">
+            <FieldLabel>
+              <ImageUp /> {loc.image.sourceType.label}
+            </FieldLabel>
+            <Select
+              value={sourceType}
+              onChange={(e) => setSourceType(e.target.value as PickableSourceType)}
+            >
+              <option value="file">{loc.image.sourceType.options.fileUpload}</option>
+              <option value="character">{loc.image.sourceType.options.character}</option>
+              <option value="background">{loc.image.sourceType.options.background}</option>
+            </Select>
+          </Field>
+          {sourceType === "file" && (
+            <div>
+              <FileInput
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.currentTarget.files?.[0];
+                  if (!file) return;
+                  updateLayer(layer.id, { image: { type: "file", file } });
+                }}
+              />{" "}
+              <Popover>
+                <PopoverTrigger title={allLoc.app.moreInfo}>
+                  <Info />
+                </PopoverTrigger>
+                <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
+              </Popover>
+            </div>
+          )}
         </FieldSet>
       </div>
-      {portraitPanelActive && (
-        <PortraitPanel activeLayer={layer.id ?? 0} updateLayer={updateLayer} />
-      )}
-      {backgroundPanelActive && (
-        <BackgroundPanel activeLayer={layer.id ?? 0} updateLayer={updateLayer} />
-      )}
+      {sourceType === "character" && <PortraitPanel layer={layer} updateLayer={updateLayer} />}
+      {sourceType === "background" && <BackgroundPanel layer={layer} updateLayer={updateLayer} />}
     </>
   );
 };
 
-interface PanelButtonsProps {
-  portraitActive: boolean;
-  backgroundActive: boolean;
-  togglePortrait: React.MouseEventHandler<HTMLButtonElement>;
-  toggleBackground: React.MouseEventHandler<HTMLButtonElement>;
-}
-
-const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
-  portraitActive,
-  backgroundActive,
-  togglePortrait,
-  toggleBackground,
+/**
+ * Shows the image of an image source.
+ * Loads its own copy, so it never draws a bitmap the renderer has released.
+ */
+const LayerPreview: FunctionComponent<{ image?: ImageSource; label: string }> = ({
+  image,
+  label,
 }) => {
-  const loc = useLanguage().loc.editor.edit;
-  return (
-    <div className={styles.panelButtons}>
-      <Button selected={portraitActive} onClick={togglePortrait}>
-        {loc.panelButtons.portrait}
-      </Button>
-      <Button selected={backgroundActive} onClick={toggleBackground}>
-        {loc.panelButtons.background}
-      </Button>
-    </div>
-  );
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (!image) return;
+    let stale = false;
+    loadImageSource(image)
+      .then((bitmap) => {
+        const canvas = canvasRef.current;
+        if (!stale && canvas) {
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
+        }
+        bitmap.close();
+      })
+      .catch((error) => console.error("Failed to load layer preview", error));
+    return () => {
+      stale = true;
+    };
+  }, [image]);
+
+  return <canvas ref={canvasRef} role="img" aria-label={label} />;
 };

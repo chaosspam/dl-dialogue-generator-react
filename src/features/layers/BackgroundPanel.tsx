@@ -5,7 +5,7 @@ import { useLanguage } from "@/i18n/language-context";
 import { LocText } from "@/i18n/LocText";
 import { Carousel, CarouselItem } from "@/components/Carousel";
 import type { LayerModifyProps } from "./LayerEditor";
-import type { UpdateLayer } from "@/types/data";
+import type { Layer, UpdateLayer } from "@/types/data";
 import backgroundData from "@/data/background_data.json";
 
 const THUMB_URL = "images/background_images/downsized/";
@@ -16,8 +16,9 @@ interface BackgroundItem {
   url: string;
 }
 
-const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updateLayer }) => {
+const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({ layer, updateLayer }) => {
   const loc = useLanguage().loc.editor.edit.background;
+  const activeLayer = layer.id ?? 0;
   const backgroundItems = getBackgroundItems(backgroundData.background, activeLayer, updateLayer);
   const skyboxItems = getBackgroundItems(backgroundData.skybox, activeLayer, updateLayer);
   const cloudItems = getBackgroundItems(backgroundData.cloud, activeLayer, updateLayer);
@@ -75,8 +76,8 @@ const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, upd
   );
 };
 
-function defaultSettings(image: BackgroundItem) {
-  return { src: image.url, offsetY: 65, scale: 1.2 };
+function defaultSettings(image: BackgroundItem): Partial<Layer> {
+  return { image: { type: "background", fileName: image.fileName }, offsetY: 65, scale: 1.2 };
 }
 
 function getBackgroundItems(

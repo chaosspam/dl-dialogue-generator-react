@@ -25,10 +25,24 @@ export const DialogueType = {
 
 export type DialogueType = (typeof DialogueType)[keyof typeof DialogueType];
 
+/** Where a layer's image comes from, enough to load it again */
+export type ImageSource =
+  /** Not serializable, the file only lives for the session */
+  | { type: "file"; file: File }
+  /** Internal, for the example layers */
+  | { type: "url"; url: string }
+  /** fileName from background_data.json */
+  | { type: "background"; fileName: string }
+  /** Atlas cells as [face, mouth] per head, e.g. [face, mouth, face2, mouth2] */
+  | { type: "character"; id: string; parts: number[] };
+
+export type ImageSourceType = ImageSource["type"];
+export type CharacterImageSource = Extract<ImageSource, { type: "character" }>;
+
 export interface Layer {
   name?: string;
   id?: number;
-  src?: string;
+  image?: ImageSource;
   offsetX: number;
   offsetY: number;
   rotation?: number;

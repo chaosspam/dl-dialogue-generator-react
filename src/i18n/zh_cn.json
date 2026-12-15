@@ -148,10 +148,6 @@
         "offsetX": "左右调整",
         "offsetY": "上下调整",
         "opacity": "不透明度",
-        "panelButtons": {
-          "background": "背景",
-          "portrait": "美术图"
-        },
         "portrait": {
           "attribution": "取自 {author} 的 {link}",
           "author": "sh0wer1ee",

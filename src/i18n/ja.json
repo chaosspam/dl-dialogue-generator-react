@@ -148,10 +148,6 @@
         "offsetX": "左右位置調整",
         "offsetY": "上下位置調整",
         "opacity": "不透明度",
-        "panelButtons": {
-          "background": "背景",
-          "portrait": "イラスト"
-        },
         "portrait": {
           "attribution": "{author}さんの{link}より取得",
           "author": "sh0wer1ee",
