@@ -22,7 +22,6 @@
 }
 
 .editor canvas {
-  background: none;
   max-height: 250px;
   margin-left: auto;
   margin-right: auto;
@@ -36,4 +35,5 @@
 .imgContainer {
   max-width: 250px;
   max-height: 250px;
+  align-self: center;
 }

@@ -53,6 +53,12 @@
   border: 2px solid var(--color-on-surface);
   width: 250px;
   height: 445px;
+  margin: var(--space-3) 0;
+  background-image: url("../assets/loading.gif");
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  background-size: 25%;
+  background-color: black;
 }
 
 .dummy {

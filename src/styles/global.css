@@ -125,15 +125,6 @@ body {
   overflow-x: hidden;
 }
 
-canvas {
-  background-image: url("../assets/loading.gif");
-  background-position: right bottom;
-  background-repeat: no-repeat;
-  background-size: 25%;
-  background-color: black;
-  margin: var(--space-3) 0;
-}
-
 .lucide {
   vertical-align: -0.125em;
 }
