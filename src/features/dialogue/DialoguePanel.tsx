@@ -24,7 +24,7 @@ const DialoguePanel: FunctionComponent<DialoguePanelProps> = ({
   wrapLines,
 }) => {
   const { language } = useLanguage();
-  const loc = language.loc.dialogue;
+  const loc = language.loc.editor.dialogue;
 
   const [rawContent, setRawContent] = useState(dialogue.content);
   const [autoWrap, setAutoWrap] = useState(true);

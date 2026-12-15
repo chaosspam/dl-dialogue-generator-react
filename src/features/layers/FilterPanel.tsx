@@ -102,7 +102,7 @@ interface FilterPanelProps {
 }
 
 const FilterPanel: FunctionComponent<FilterPanelProps> = ({ layer, updateLayer }) => {
-  const loc = useLanguage().loc.layers;
+  const loc = useLanguage().loc.editor.edit;
 
   const [filterType, setFilterType] = useState<FilterType | "">("");
   const [filterValue, setFilterValue] = useState<FilterValue[]>([]);

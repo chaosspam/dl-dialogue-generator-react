@@ -33,7 +33,7 @@ const VolumeSlider: FunctionComponent = () => {
   return (
     <Field orientation="horizontal">
       <FieldLabel>
-        <Volume2 /> {loc.layers.volume}
+        <Volume2 /> {loc.editor.edit.volume}
       </FieldLabel>
       <Slider
         min={0}

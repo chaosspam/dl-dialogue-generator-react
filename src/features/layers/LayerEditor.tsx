@@ -53,7 +53,7 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
   };
 
   const { loc: allLoc } = useLanguage();
-  const loc = allLoc.layers;
+  const loc = allLoc.editor.edit;
   return (
     <>
       {/* Keyed so uncontrolled inputs reset when the selected layer changes */}
@@ -201,7 +201,7 @@ const PanelButtons: FunctionComponent<PanelButtonsProps> = ({
   togglePortrait,
   toggleBackground,
 }) => {
-  const loc = useLanguage().loc.layers;
+  const loc = useLanguage().loc.editor.edit;
   return (
     <div className={styles.panelButtons}>
       <Button selected={portraitActive} onClick={togglePortrait}>

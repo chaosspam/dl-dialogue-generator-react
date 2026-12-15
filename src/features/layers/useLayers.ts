@@ -16,7 +16,7 @@ let layerId = 0;
  * Layer list state and the operations that modify it
  * @param loc - Localized layer strings, used for default layer names
  */
-export function useLayers(loc: Language["loc"]["layers"]) {
+export function useLayers(loc: Language["loc"]["editor"]["edit"]) {
   const [layers, setLayers] = useState<Layer[]>(() => [
     newLayer(loc.defaultNames.background, "images/exampleBackground.png"),
     newLayer(loc.defaultNames.portrait, "images/examplePortrait.png"),

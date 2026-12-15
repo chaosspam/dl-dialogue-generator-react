@@ -36,7 +36,7 @@ export const LayerList: FunctionComponent<LayerListProps> = ({
 }) => {
   const [deleteTargetId, setDeleteTargetId] = useState<number | null>(null);
   const { addLayerDefault, removeLayer, reorderLayer } = layerOperations;
-  const loc = useLanguage().loc.layers;
+  const loc = useLanguage().loc.editor.layerList;
 
   const mouseSensor = useSensor(MouseSensor, {
     activationConstraint: {
@@ -60,7 +60,7 @@ export const LayerList: FunctionComponent<LayerListProps> = ({
     <div className={styles.layerList}>
       <FieldSet>
         <FieldLegend>
-          <Layers2 /> {loc.newLayer}
+          <Layers2 /> {loc.label}
         </FieldLegend>
         <Button
           onClick={addLayerDefault}
@@ -120,7 +120,7 @@ const LayerListItem: FunctionComponent<LayerListItemProps> = ({
   onSelect,
   onDelete,
 }) => {
-  const loc = useLanguage().loc.layers;
+  const loc = useLanguage().loc.editor.layerList;
   const {
     attributes,
     listeners,
@@ -155,12 +155,12 @@ const LayerListItem: FunctionComponent<LayerListItemProps> = ({
       </button>
       <button
         className={styles.delete}
-        title={loc.panelButtons.delete}
+        title={loc.delete}
         disabled={!canDelete}
         onClick={() => onDelete(layer.id ?? 0)}
       >
         <Trash2 />
-        <span className="sr-only">{loc.panelButtons.delete}</span>
+        <span className="sr-only">{loc.delete}</span>
       </button>
     </li>
   );

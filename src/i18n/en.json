@@ -4,6 +4,18 @@
   "loc": {
     "app": {
       "download": "Download",
+      "footer": {
+        "disclaimer": "All characters/images belong to Cygames and Nintendo",
+        "languageSelect": {
+          "label": "Language"
+        },
+        "themeSelect": {
+          "dark": "Dark",
+          "label": "Theme",
+          "light": "Light",
+          "system": "System"
+        }
+      },
       "generating": "Generating Image...",
       "header": {
         "subtitle": "Dialogue Screen Generator",
@@ -13,160 +25,157 @@
       "moreInfo": "More info",
       "pin": "Pin",
       "saveHint": "Right click to save",
+      "title": "Dragalia Lost Dialogue Screen Generator"
+    },
+    "editor": {
+      "dialogue": {
+        "autoWrap": "Auto Wrap",
+        "content": {
+          "label": "Content",
+          "placeholder": "Enter content..."
+        },
+        "default": {
+          "content": "I'm gonna make tons of memories this\nsummer and turn them all into paintings!",
+          "title": "Fleur"
+        },
+        "emotion": {
+          "label": "Emotion",
+          "left": "Left",
+          "offsetX": "Offset X",
+          "offsetY": "Offset Y",
+          "options": {
+            "anger": "Anger",
+            "bad": "Bad",
+            "exclamation": "Exclamation",
+            "heart": "Heart",
+            "inspiration": "Inspiration",
+            "none": "None",
+            "note": "Note",
+            "notice": "Notice",
+            "question": "Question",
+            "sleep": "Sleep",
+            "sweat": "Sweat"
+          },
+          "right": "Right",
+          "side": "Side",
+          "type": "Type"
+        },
+        "font": {
+          "label": "Font",
+          "options": {
+            "en": "English",
+            "ja": "Japanese",
+            "zh_cn": "Chinese (Simplified)",
+            "zh_tw": "Chinese (Traditional)"
+          }
+        },
+        "label": "Dialogue",
+        "title": {
+          "label": "Title",
+          "placeholder": "Speaker Name or Caption Title"
+        },
+        "type": {
+          "label": "Type",
+          "options": {
+            "book": "Book",
+            "caption": "Caption",
+            "dialogue": "Dialogue",
+            "full": "Fullscreen",
+            "intro": "Intro",
+            "narration": "Narration"
+          }
+        }
+      },
+      "edit": {
+        "background": {
+          "attribution": "Retrieved from {link}",
+          "cloud": "Cloud",
+          "full": "Full",
+          "link": "Dragalia Lost Wiki",
+          "overlay": "Overlay",
+          "skybox": "Skybox",
+          "title": "Background Art"
+        },
+        "defaultNames": {
+          "background": "Background",
+          "portrait": "Portrait"
+        },
+        "filter": {
+          "label": "Filter",
+          "params": {
+            "amount": "Amount",
+            "blur": "Blur",
+            "color": "Color",
+            "degree": "Degree",
+            "offsetX": "Offset X",
+            "offsetY": "Offset Y",
+            "percentage": "Percentage"
+          },
+          "save": "Save",
+          "type": {
+            "label": "Filter Type",
+            "options": {
+              "blur": "Blur",
+              "brightness": "Brightness",
+              "contrast": "Contrast",
+              "dropShadow": "Drop Shadow",
+              "flashback": "Flashback",
+              "grayscale": "Grayscale",
+              "hueRotate": "Hue Rotate",
+              "invert": "Invert",
+              "none": "None",
+              "saturate": "Saturate",
+              "sepia": "Sepia"
+            }
+          }
+        },
+        "flipX": "Flip X",
+        "image": {
+          "label": "Layer Image",
+          "recommendedSize": "Recommended Size: 750x1334"
+        },
+        "name": "Layer Name",
+        "newLayer": "Layer",
+        "offsetX": "Offset X",
+        "offsetY": "Offset Y",
+        "opacity": "Opacity",
+        "panelButtons": {
+          "background": "Background",
+          "portrait": "Portrait"
+        },
+        "portrait": {
+          "attribution": "Retrieved from {link} by {author}",
+          "author": "sh0wer1ee",
+          "eyesClosed": "Eyes Closed",
+          "face": "Facial Expression",
+          "groups": "Groups",
+          "link": "DLPortraits",
+          "mouth": "Mouth Expression",
+          "mouthOpen": "Mouth Open",
+          "search": "Character Name",
+          "title": "Character Art",
+          "useGroups": "Use Groups"
+        },
+        "rotation": "Rotation",
+        "scale": "Scale",
+        "volume": "Volume"
+      },
+      "layerList": {
+        "addLayer": "Add Layer",
+        "delete": "Delete Layer",
+        "deletePrompt": {
+          "cancel": "Cancel",
+          "confirm": "Delete",
+          "message": "Are you sure you want to delete this layer?"
+        },
+        "label": "Layer List",
+        "reorder": "Drag to reorder"
+      },
       "tabs": {
         "dialogue": "Dialogue",
         "edit": "Edit",
         "layerList": "Layers"
-      },
-      "title": "Dragalia Lost Dialogue Screen Generator"
-    },
-    "dialogue": {
-      "autoWrap": "Auto Wrap",
-      "content": {
-        "label": "Content",
-        "placeholder": "Enter content..."
-      },
-      "default": {
-        "content": "I'm gonna make tons of memories this\nsummer and turn them all into paintings!",
-        "title": "Fleur"
-      },
-      "emotion": {
-        "label": "Emotion",
-        "left": "Left",
-        "offsetX": "Offset X",
-        "offsetY": "Offset Y",
-        "options": {
-          "anger": "Anger",
-          "bad": "Bad",
-          "exclamation": "Exclamation",
-          "heart": "Heart",
-          "inspiration": "Inspiration",
-          "none": "None",
-          "note": "Note",
-          "notice": "Notice",
-          "question": "Question",
-          "sleep": "Sleep",
-          "sweat": "Sweat"
-        },
-        "right": "Right",
-        "side": "Side",
-        "type": "Type"
-      },
-      "font": {
-        "label": "Font",
-        "options": {
-          "en": "English",
-          "ja": "Japanese",
-          "zh_cn": "Chinese (Simplified)",
-          "zh_tw": "Chinese (Traditional)"
-        }
-      },
-      "label": "Dialogue",
-      "title": {
-        "label": "Title",
-        "placeholder": "Speaker Name or Caption Title"
-      },
-      "type": {
-        "label": "Type",
-        "options": {
-          "book": "Book",
-          "caption": "Caption",
-          "dialogue": "Dialogue",
-          "full": "Fullscreen",
-          "intro": "Intro",
-          "narration": "Narration"
-        }
       }
-    },
-    "footer": {
-      "disclaimer": "All characters/images belong to Cygames and Nintendo",
-      "languageSelect": "Language",
-      "themeDark": "Dark",
-      "themeLight": "Light",
-      "themeSelect": "Theme",
-      "themeSystem": "System"
-    },
-    "layers": {
-      "addLayer": "Add Layer",
-      "background": {
-        "attribution": "Retrieved from {link}",
-        "cloud": "Cloud",
-        "full": "Full",
-        "link": "Dragalia Lost Wiki",
-        "overlay": "Overlay",
-        "skybox": "Skybox",
-        "title": "Background Art"
-      },
-      "defaultNames": {
-        "background": "Background",
-        "portrait": "Portrait"
-      },
-      "deletePrompt": {
-        "cancel": "Cancel",
-        "confirm": "Delete",
-        "message": "Are you sure you want to delete this layer?"
-      },
-      "filter": {
-        "label": "Filter",
-        "params": {
-          "amount": "Amount",
-          "blur": "Blur",
-          "color": "Color",
-          "degree": "Degree",
-          "offsetX": "Offset X",
-          "offsetY": "Offset Y",
-          "percentage": "Percentage"
-        },
-        "save": "Save",
-        "type": {
-          "label": "Filter Type",
-          "options": {
-            "blur": "Blur",
-            "brightness": "Brightness",
-            "contrast": "Contrast",
-            "dropShadow": "Drop Shadow",
-            "flashback": "Flashback",
-            "grayscale": "Grayscale",
-            "hueRotate": "Hue Rotate",
-            "invert": "Invert",
-            "none": "None",
-            "saturate": "Saturate",
-            "sepia": "Sepia"
-          }
-        }
-      },
-      "flipX": "Flip X",
-      "image": {
-        "label": "Layer Image",
-        "recommendedSize": "Recommended Size: 750x1334"
-      },
-      "name": "Layer Name",
-      "newLayer": "Layer",
-      "offsetX": "Offset X",
-      "offsetY": "Offset Y",
-      "opacity": "Opacity",
-      "panelButtons": {
-        "background": "Background",
-        "delete": "Delete Layer",
-        "portrait": "Portrait"
-      },
-      "portrait": {
-        "attribution": "Retrieved from {link} by {author}",
-        "author": "sh0wer1ee",
-        "eyesClosed": "Eyes Closed",
-        "face": "Facial Expression",
-        "groups": "Groups",
-        "link": "DLPortraits",
-        "mouth": "Mouth Expression",
-        "mouthOpen": "Mouth Open",
-        "search": "Character Name",
-        "title": "Character Art",
-        "useGroups": "Use Groups"
-      },
-      "reorder": "Drag to reorder",
-      "rotation": "Rotation",
-      "scale": "Scale",
-      "volume": "Volume"
     }
   },
   "nativeName": "English"

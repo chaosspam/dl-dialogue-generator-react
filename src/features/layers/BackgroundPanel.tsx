@@ -17,7 +17,7 @@ interface BackgroundItem {
 }
 
 const BackgroundPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updateLayer }) => {
-  const loc = useLanguage().loc.layers.background;
+  const loc = useLanguage().loc.editor.edit.background;
   const backgroundItems = getBackgroundItems(backgroundData.background, activeLayer, updateLayer);
   const skyboxItems = getBackgroundItems(backgroundData.skybox, activeLayer, updateLayer);
   const cloudItems = getBackgroundItems(backgroundData.cloud, activeLayer, updateLayer);

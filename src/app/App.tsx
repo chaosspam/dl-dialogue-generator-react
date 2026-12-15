@@ -19,11 +19,11 @@ const App: FunctionComponent = () => {
   const [renderer] = useState(() => new DialogueRenderer());
 
   const { language, loc } = useLanguage();
-  const { layers, layerOperations } = useLayers(loc.layers);
+  const { layers, layerOperations } = useLayers(loc.editor.edit);
 
   const [dialogue, setDialogue] = useState<Dialogue>({
-    title: loc.dialogue.default.title,
-    content: loc.dialogue.default.content,
+    title: loc.editor.dialogue.default.title,
+    content: loc.editor.dialogue.default.content,
     type: DialogueType.Dialogue,
     font: language.code,
     emotion: Emotion.None,

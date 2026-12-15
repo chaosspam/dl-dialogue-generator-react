@@ -14,7 +14,7 @@ export const LanguageSelect: FunctionComponent = () => {
       onChange={(e) => changeLanguage(e.target.value)}
       value={language.code}
       className={styles.languageSelect}
-      aria-label={loc.footer.languageSelect}
+      aria-label={loc.app.footer.languageSelect.label}
     >
       {Object.keys(languages).map((k) => (
         <option value={k} key={`option-${k}`}>

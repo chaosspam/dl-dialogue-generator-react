@@ -65,7 +65,7 @@ portraitCanvas.height = 1024;
 
 const PortraitPanel: FunctionComponent<LayerModifyProps> = ({ activeLayer, updateLayer }) => {
   const { language, loc } = useLanguage();
-  const portraitLoc = loc.layers.portrait;
+  const portraitLoc = loc.editor.edit.portrait;
 
   const [response, setResponse] = useState<DLPortraitsCharacters | null>(null);
   const [drawOptions, setDrawOptions] = useState<PortraitDrawOptions | null>(null);

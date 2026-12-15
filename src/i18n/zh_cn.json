@@ -4,6 +4,18 @@
   "loc": {
     "app": {
       "download": "下载",
+      "footer": {
+        "disclaimer": "角色/图像均为Cygames/任天堂所有 ",
+        "languageSelect": {
+          "label": "语言"
+        },
+        "themeSelect": {
+          "dark": "深色",
+          "label": "主题",
+          "light": "浅色",
+          "system": "跟随系统"
+        }
+      },
       "generating": "图片生成中...",
       "header": {
         "subtitle": "对话画面生成器",
@@ -13,160 +25,157 @@
       "moreInfo": "更多信息",
       "pin": "固定",
       "saveHint": "右键点击以保存",
+      "title": "失落的龙约对话画面生成器"
+    },
+    "editor": {
+      "dialogue": {
+        "autoWrap": "自动换行",
+        "content": {
+          "label": "对话内容",
+          "placeholder": "对话内容"
+        },
+        "default": {
+          "content": "好～人家要创造好多夏天的回忆，\n然后把它们全部用画记录下来！",
+          "title": "芙露璐"
+        },
+        "emotion": {
+          "label": "表情",
+          "left": "左",
+          "offsetX": "左右调整",
+          "offsetY": "上下调整",
+          "options": {
+            "anger": "生气",
+            "bad": "烦恼",
+            "exclamation": "惊叹",
+            "heart": "爱心",
+            "inspiration": "灵感",
+            "none": "无",
+            "note": "音符",
+            "notice": "注意",
+            "question": "问号",
+            "sleep": "睡觉",
+            "sweat": "汗"
+          },
+          "right": "右",
+          "side": "位置",
+          "type": "类型"
+        },
+        "font": {
+          "label": "字型",
+          "options": {
+            "en": "英文",
+            "ja": "日文",
+            "zh_cn": "简体中文",
+            "zh_tw": " 繁体中文"
+          }
+        },
+        "label": "对话",
+        "title": {
+          "label": "角色名称",
+          "placeholder": "角色名称"
+        },
+        "type": {
+          "label": "类型",
+          "options": {
+            "book": "书",
+            "caption": "标题",
+            "dialogue": "一般",
+            "full": "全萤幕",
+            "intro": "进场",
+            "narration": "叙述"
+          }
+        }
+      },
+      "edit": {
+        "background": {
+          "attribution": "取自 {link}",
+          "cloud": "云",
+          "full": "全景",
+          "link": "Dragalia Lost Wiki",
+          "overlay": "前景",
+          "skybox": "天空",
+          "title": "背景图"
+        },
+        "defaultNames": {
+          "background": "背景图",
+          "portrait": "美术图"
+        },
+        "filter": {
+          "label": "滤镜",
+          "params": {
+            "amount": "强度",
+            "blur": "模煳",
+            "color": "颜色",
+            "degree": "度数",
+            "offsetX": "左右偏移",
+            "offsetY": "上下偏移",
+            "percentage": "强度"
+          },
+          "save": "保存",
+          "type": {
+            "label": "滤镜类型",
+            "options": {
+              "blur": "模煳",
+              "brightness": "亮度",
+              "contrast": "对比",
+              "dropShadow": "影子",
+              "flashback": "回忆",
+              "grayscale": "灰阶",
+              "hueRotate": "颜色偏移",
+              "invert": "反相",
+              "none": "无",
+              "saturate": "饱和",
+              "sepia": "怀旧"
+            }
+          }
+        },
+        "flipX": "水平翻转",
+        "image": {
+          "label": "图片",
+          "recommendedSize": "建议大小: 750x1334"
+        },
+        "name": "图层名称",
+        "newLayer": "图层",
+        "offsetX": "左右调整",
+        "offsetY": "上下调整",
+        "opacity": "不透明度",
+        "panelButtons": {
+          "background": "背景",
+          "portrait": "美术图"
+        },
+        "portrait": {
+          "attribution": "取自 {author} 的 {link}",
+          "author": "sh0wer1ee",
+          "eyesClosed": "闭眼",
+          "face": "脸部",
+          "groups": "组合",
+          "link": "DLPortraits",
+          "mouth": "嘴部",
+          "mouthOpen": "张嘴",
+          "search": "角色名称",
+          "title": "美术图",
+          "useGroups": "使用组合"
+        },
+        "rotation": "旋转",
+        "scale": "放大/缩小",
+        "volume": "音量"
+      },
+      "layerList": {
+        "addLayer": "新增图层",
+        "delete": "删除图层",
+        "deletePrompt": {
+          "cancel": "取消",
+          "confirm": "删除",
+          "message": "确定删除此图层?"
+        },
+        "label": "图层列表",
+        "reorder": "拖动以排序"
+      },
       "tabs": {
         "dialogue": "对话",
         "edit": "编辑",
         "layerList": "图层列表"
-      },
-      "title": "失落的龙约对话画面生成器"
-    },
-    "dialogue": {
-      "autoWrap": "自动换行",
-      "content": {
-        "label": "对话内容",
-        "placeholder": "对话内容"
-      },
-      "default": {
-        "content": "好～人家要创造好多夏天的回忆，\n然后把它们全部用画记录下来！",
-        "title": "芙露璐"
-      },
-      "emotion": {
-        "label": "表情",
-        "left": "左",
-        "offsetX": "左右调整",
-        "offsetY": "上下调整",
-        "options": {
-          "anger": "生气",
-          "bad": "烦恼",
-          "exclamation": "惊叹",
-          "heart": "爱心",
-          "inspiration": "灵感",
-          "none": "无",
-          "note": "音符",
-          "notice": "注意",
-          "question": "问号",
-          "sleep": "睡觉",
-          "sweat": "汗"
-        },
-        "right": "右",
-        "side": "位置",
-        "type": "类型"
-      },
-      "font": {
-        "label": "字型",
-        "options": {
-          "en": "英文",
-          "ja": "日文",
-          "zh_cn": "简体中文",
-          "zh_tw": " 繁体中文"
-        }
-      },
-      "label": "对话",
-      "title": {
-        "label": "角色名称",
-        "placeholder": "角色名称"
-      },
-      "type": {
-        "label": "类型",
-        "options": {
-          "book": "书",
-          "caption": "标题",
-          "dialogue": "一般",
-          "full": "全萤幕",
-          "intro": "进场",
-          "narration": "叙述"
-        }
       }
-    },
-    "footer": {
-      "disclaimer": "角色/图像均为Cygames/任天堂所有 ",
-      "languageSelect": "语言",
-      "themeDark": "深色",
-      "themeLight": "浅色",
-      "themeSelect": "主题",
-      "themeSystem": "跟随系统"
-    },
-    "layers": {
-      "addLayer": "新增图层",
-      "background": {
-        "attribution": "取自 {link}",
-        "cloud": "云",
-        "full": "全景",
-        "link": "Dragalia Lost Wiki",
-        "overlay": "前景",
-        "skybox": "天空",
-        "title": "背景图"
-      },
-      "defaultNames": {
-        "background": "背景图",
-        "portrait": "美术图"
-      },
-      "deletePrompt": {
-        "cancel": "取消",
-        "confirm": "删除",
-        "message": "确定删除此图层?"
-      },
-      "filter": {
-        "label": "滤镜",
-        "params": {
-          "amount": "强度",
-          "blur": "模煳",
-          "color": "颜色",
-          "degree": "度数",
-          "offsetX": "左右偏移",
-          "offsetY": "上下偏移",
-          "percentage": "强度"
-        },
-        "save": "保存",
-        "type": {
-          "label": "滤镜类型",
-          "options": {
-            "blur": "模煳",
-            "brightness": "亮度",
-            "contrast": "对比",
-            "dropShadow": "影子",
-            "flashback": "回忆",
-            "grayscale": "灰阶",
-            "hueRotate": "颜色偏移",
-            "invert": "反相",
-            "none": "无",
-            "saturate": "饱和",
-            "sepia": "怀旧"
-          }
-        }
-      },
-      "flipX": "水平翻转",
-      "image": {
-        "label": "图片",
-        "recommendedSize": "建议大小: 750x1334"
-      },
-      "name": "图层名称",
-      "newLayer": "图层",
-      "offsetX": "左右调整",
-      "offsetY": "上下调整",
-      "opacity": "不透明度",
-      "panelButtons": {
-        "background": "背景",
-        "delete": "删除图层",
-        "portrait": "美术图"
-      },
-      "portrait": {
-        "attribution": "取自 {author} 的 {link}",
-        "author": "sh0wer1ee",
-        "eyesClosed": "闭眼",
-        "face": "脸部",
-        "groups": "组合",
-        "link": "DLPortraits",
-        "mouth": "嘴部",
-        "mouthOpen": "张嘴",
-        "search": "角色名称",
-        "title": "美术图",
-        "useGroups": "使用组合"
-      },
-      "reorder": "拖动以排序",
-      "rotation": "旋转",
-      "scale": "放大/缩小",
-      "volume": "音量"
     }
   },
   "nativeName": "简体中文"

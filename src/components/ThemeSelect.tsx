@@ -10,7 +10,7 @@ type Theme = "system" | "light" | "dark";
 // The initial data-theme is applied by an inline script in index.html,
 // before first paint, so the page never flashes the wrong theme
 export const ThemeSelect: FunctionComponent = () => {
-  const { loc } = useLanguage();
+  const loc = useLanguage().loc.app.footer.themeSelect;
   const [theme, setTheme] = useState<Theme>(
     () => (document.documentElement.dataset.theme as Theme) ?? "system"
   );
@@ -32,11 +32,11 @@ export const ThemeSelect: FunctionComponent = () => {
       onChange={(e) => changeTheme(e.target.value as Theme)}
       value={theme}
       className={styles.themeSelect}
-      aria-label={loc.footer.themeSelect}
+      aria-label={loc.label}
     >
-      <option value="system">{loc.footer.themeSystem}</option>
-      <option value="light">{loc.footer.themeLight}</option>
-      <option value="dark">{loc.footer.themeDark}</option>
+      <option value="system">{loc.system}</option>
+      <option value="light">{loc.light}</option>
+      <option value="dark">{loc.dark}</option>
     </Select>
   );
 };

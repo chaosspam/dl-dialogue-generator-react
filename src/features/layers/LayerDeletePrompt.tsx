@@ -14,7 +14,7 @@ const LayerDeletePrompt: FunctionComponent<LayerDeletePromptProps> = ({
   removeLayer,
   closePrompt,
 }) => {
-  const loc = useLanguage().loc.layers.deletePrompt;
+  const loc = useLanguage().loc.editor.layerList.deletePrompt;
 
   return (
     <div className={`${styles.prompt} ${active ? "" : "hidden"}`}>

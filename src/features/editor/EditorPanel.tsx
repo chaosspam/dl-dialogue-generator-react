@@ -26,7 +26,7 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<Tab>("layerList");
   const [activeLayerId, setActiveLayerId] = useState(() => layers.at(-1)?.id ?? 0);
-  const loc = useLanguage().loc.app.tabs;
+  const loc = useLanguage().loc.editor.tabs;
 
   // Select a newly added layer, or the topmost layer if the selected one was removed
   const [prevLayerCount, setPrevLayerCount] = useState(layers.length);

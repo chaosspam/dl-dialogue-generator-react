@@ -6,7 +6,7 @@ import { LanguageSelect } from "./LanguageSelect";
 import { ThemeSelect } from "./ThemeSelect";
 
 const Footer: FunctionComponent = () => {
-  const { loc } = useLanguage();
+  const loc = useLanguage().loc.app.footer;
 
   return (
     <footer className={styles.footer}>
@@ -38,7 +38,7 @@ const Footer: FunctionComponent = () => {
         &nbsp;/&nbsp;
         {`v${__APP_VERSION__}`}
       </div>
-      <p className={styles.disclaimer}>{loc.footer.disclaimer}</p>
+      <p className={styles.disclaimer}>{loc.disclaimer}</p>
     </footer>
   );
 };
