@@ -1,167 +1,173 @@
 {
-  "code": "ja",
   "bcp47": "ja-JP",
-  "nativeName": "日本語",
+  "code": "ja",
   "loc": {
     "app": {
-      "title": "ドラガリアロストストーリー画面メーカー",
+      "download": "ダウンロード",
+      "generating": "LOADING...",
       "header": {
-        "title": "ドラガリアロスト",
-        "subtitle": "ストーリー画面メーカー"
+        "subtitle": "ストーリー画面メーカー",
+        "title": "ドラガリアロスト"
       },
       "logoAlt": "ストーリー画面メーカーのロゴ",
-      "saveHint": "右クリックで保存",
-      "pin": "固定",
       "moreInfo": "詳細",
+      "pin": "固定",
+      "saveHint": "右クリックで保存",
       "tabs": {
-        "layerList": "レイヤー一覧",
+        "dialogue": "セリフ",
         "edit": "編集",
-        "dialogue": "セリフ"
+        "layerList": "レイヤー一覧"
       },
-      "download": "ダウンロード",
-      "generating": "LOADING..."
-    },
-    "layers": {
-      "defaultNames": {
-        "background": "背景",
-        "portrait": "イラスト"
-      },
-      "newLayer": "レイヤー",
-      "addLayer": "レイヤーを追加",
-      "reorder": "ドラッグで並べ替え",
-      "image": {
-        "label": "画像",
-        "recommendedSize": "おすすめのサイズ: 750x1334"
-      },
-      "name": "レイヤー名",
-      "opacity": "不透明度",
-      "offsetX": "左右位置調整",
-      "offsetY": "上下位置調整",
-      "rotation": "回転",
-      "scale": "拡大・縮小",
-      "flipX": "左右反転",
-      "volume": "音量",
-      "panelButtons": {
-        "delete": "レイヤーを削除",
-        "portrait": "イラスト",
-        "background": "背景"
-      },
-      "deletePrompt": {
-        "message": "レイヤーを削除しますか?",
-        "confirm": "削除する",
-        "cancel": "キャンセル"
-      },
-      "filter": {
-        "label": "フィルタ",
-        "type": {
-          "label": "フィルタータイプ",
-          "options": {
-            "none": "なし",
-            "flashback": "思い出",
-            "blur": "ぼかし",
-            "brightness": "明るさ",
-            "contrast": "コントラスト",
-            "dropShadow": "ドロップシャドウ",
-            "grayscale": "グレースケール",
-            "hueRotate": "色相回転",
-            "invert": "色相反転",
-            "saturate": "彩度",
-            "sepia": "セピア"
-          }
-        },
-        "params": {
-          "amount": "強さ",
-          "percentage": "%",
-          "offsetX": "オフセットX",
-          "offsetY": "オフセットY",
-          "blur": "ぼかし",
-          "color": "色",
-          "degree": "度"
-        },
-        "save": "保存"
-      },
-      "portrait": {
-        "title": "立ち絵",
-        "attribution": "{author}さんの{link}より取得",
-        "link": "DLPortraits",
-        "author": "sh0wer1ee",
-        "search": "キャラクター名",
-        "face": "目",
-        "mouth": "口",
-        "useGroups": "グループを使用",
-        "mouthOpen": "口を開ける",
-        "eyesClosed": "目を閉じる",
-        "groups": "グループ"
-      },
-      "background": {
-        "title": "背景",
-        "attribution": "{link}より取得",
-        "link": "Dragalia Lost Wiki",
-        "full": "全景",
-        "skybox": "空",
-        "cloud": "雲",
-        "overlay": "前景"
-      }
+      "title": "ドラガリアロストストーリー画面メーカー"
     },
     "dialogue": {
-      "label": "セリフ",
       "autoWrap": "おまかせ改行",
-      "default": {
-        "title": "フルル",
-        "content": "よーし、(夏){なつ}の(思){おも}い(出){で}をたくさん(作){つく}って、\n(絵){え}にしましょう！"
+      "content": {
+        "label": "文章",
+        "placeholder": "文章を入力..."
       },
-      "title": { "label": "タイトル", "placeholder": "キャラクター名" },
-      "content": { "label": "文章", "placeholder": "文章を入力..." },
-      "type": {
-        "label": "タイプ",
+      "default": {
+        "content": "よーし、(夏){なつ}の(思){おも}い(出){で}をたくさん(作){つく}って、\n(絵){え}にしましょう！",
+        "title": "フルル"
+      },
+      "emotion": {
+        "label": "吹き出し",
+        "left": "左",
+        "offsetX": "左右位置",
+        "offsetY": "上下位置",
         "options": {
-          "dialogue": "会話",
-          "intro": "カットイン",
-          "caption": "タイトル",
-          "full": "フルアート",
-          "narration": "ナレーション",
-          "book": "本"
-        }
+          "anger": "怒り",
+          "bad": "モヤモヤ",
+          "exclamation": "感嘆符",
+          "heart": "ハート",
+          "inspiration": "ひらめき",
+          "none": "なし",
+          "note": "音符",
+          "notice": "注目",
+          "question": "疑問符",
+          "sleep": "ZZZ",
+          "sweat": "汗"
+        },
+        "right": "右",
+        "side": "位置",
+        "type": "タイプ"
       },
       "font": {
         "label": "フォント",
         "options": {
           "en": "英語",
           "ja": "日本語",
-          "zh_tw": "中国語 (繁)",
-          "zh_cn": "中国語 (簡)"
+          "zh_cn": "中国語 (簡)",
+          "zh_tw": "中国語 (繁)"
         }
       },
-      "emotion": {
-        "label": "吹き出し",
-        "type": "タイプ",
-        "side": "位置",
-        "left": "左",
-        "right": "右",
-        "offsetX": "左右位置",
-        "offsetY": "上下位置",
+      "label": "セリフ",
+      "title": {
+        "label": "タイトル",
+        "placeholder": "キャラクター名"
+      },
+      "type": {
+        "label": "タイプ",
         "options": {
-          "none": "なし",
-          "anger": "怒り",
-          "bad": "モヤモヤ",
-          "exclamation": "感嘆符",
-          "heart": "ハート",
-          "inspiration": "ひらめき",
-          "note": "音符",
-          "notice": "注目",
-          "question": "疑問符",
-          "sleep": "ZZZ",
-          "sweat": "汗"
+          "book": "本",
+          "caption": "タイトル",
+          "dialogue": "会話",
+          "full": "フルアート",
+          "intro": "カットイン",
+          "narration": "ナレーション"
         }
       }
     },
     "footer": {
       "disclaimer": "当サイトに記載されている写真・イラストの著作権はCygames/任天堂に帰属します",
       "languageSelect": "言語",
-      "themeSelect": "テーマ",
-      "themeSystem": "システム設定",
+      "themeDark": "ダーク",
       "themeLight": "ライト",
-      "themeDark": "ダーク"
+      "themeSelect": "テーマ",
+      "themeSystem": "システム設定"
+    },
+    "layers": {
+      "addLayer": "レイヤーを追加",
+      "background": {
+        "attribution": "{link}より取得",
+        "cloud": "雲",
+        "full": "全景",
+        "link": "Dragalia Lost Wiki",
+        "overlay": "前景",
+        "skybox": "空",
+        "title": "背景"
+      },
+      "defaultNames": {
+        "background": "背景",
+        "portrait": "イラスト"
+      },
+      "deletePrompt": {
+        "cancel": "キャンセル",
+        "confirm": "削除する",
+        "message": "レイヤーを削除しますか?"
+      },
+      "filter": {
+        "label": "フィルタ",
+        "params": {
+          "amount": "強さ",
+          "blur": "ぼかし",
+          "color": "色",
+          "degree": "度",
+          "offsetX": "オフセットX",
+          "offsetY": "オフセットY",
+          "percentage": "%"
+        },
+        "save": "保存",
+        "type": {
+          "label": "フィルタータイプ",
+          "options": {
+            "blur": "ぼかし",
+            "brightness": "明るさ",
+            "contrast": "コントラスト",
+            "dropShadow": "ドロップシャドウ",
+            "flashback": "思い出",
+            "grayscale": "グレースケール",
+            "hueRotate": "色相回転",
+            "invert": "色相反転",
+            "none": "なし",
+            "saturate": "彩度",
+            "sepia": "セピア"
+          }
+        }
+      },
+      "flipX": "左右反転",
+      "image": {
+        "label": "画像",
+        "recommendedSize": "おすすめのサイズ: 750x1334"
+      },
+      "name": "レイヤー名",
+      "newLayer": "レイヤー",
+      "offsetX": "左右位置調整",
+      "offsetY": "上下位置調整",
+      "opacity": "不透明度",
+      "panelButtons": {
+        "background": "背景",
+        "delete": "レイヤーを削除",
+        "portrait": "イラスト"
+      },
+      "portrait": {
+        "attribution": "{author}さんの{link}より取得",
+        "author": "sh0wer1ee",
+        "eyesClosed": "目を閉じる",
+        "face": "目",
+        "groups": "グループ",
+        "link": "DLPortraits",
+        "mouth": "口",
+        "mouthOpen": "口を開ける",
+        "search": "キャラクター名",
+        "title": "立ち絵",
+        "useGroups": "グループを使用"
+      },
+      "reorder": "ドラッグで並べ替え",
+      "rotation": "回転",
+      "scale": "拡大・縮小",
+      "volume": "音量"
     }
-  }
+  },
+  "nativeName": "日本語"
 }
