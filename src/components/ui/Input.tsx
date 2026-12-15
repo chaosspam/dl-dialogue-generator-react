@@ -18,10 +18,6 @@ export const NumberInput: FunctionComponent<InputProps> = (props) => (
   />
 );
 
-export const FileInput: FunctionComponent<InputProps> = (props) => (
-  <input type="file" id={useField()?.id} className={`${styles.field} ${styles.file}`} {...props} />
-);
-
 export const ColorInput: FunctionComponent<InputProps> = (props) => (
   <input type="color" id={useField()?.id} {...props} />
 );

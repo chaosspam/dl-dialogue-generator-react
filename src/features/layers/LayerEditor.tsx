@@ -1,12 +1,12 @@
 import styles from "./LayerEditor.module.css";
 import PortraitPanel from "./PortraitPanel";
 import BackgroundPanel from "./BackgroundPanel";
+import UploadPanel from "./UploadPanel";
 import SliderGroup from "@/components/SliderGroup";
 import FilterPanel from "./FilterPanel";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Field, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/Field";
-import { FileInput, TextInput } from "@/components/ui/Input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
+import { TextInput } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { loadImageSource } from "@/lib/canvas/imageSource";
 // import VolumeSlider from "./VolumeSlider";
@@ -19,7 +19,6 @@ import {
   ArrowLeftRight,
   Image,
   ImageUp,
-  Info,
   MoveHorizontal,
   MoveVertical,
   Opacity,
@@ -51,8 +50,7 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
     !layer.image || layer.image.type === "url" ? "file" : layer.image.type
   );
 
-  const { loc: allLoc } = useLanguage();
-  const loc = allLoc.editor.edit;
+  const loc = useLanguage().loc.editor.edit;
   return (
     <>
       <div className={styles.editor}>
@@ -163,26 +161,9 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
               <option value="background">{loc.image.sourceType.options.background}</option>
             </Select>
           </Field>
-          {sourceType === "file" && (
-            <div>
-              <FileInput
-                accept="image/*"
-                onChange={(e) => {
-                  const file = e.currentTarget.files?.[0];
-                  if (!file) return;
-                  updateLayer(layer.id, { image: { type: "file", file } });
-                }}
-              />{" "}
-              <Popover>
-                <PopoverTrigger title={allLoc.app.moreInfo}>
-                  <Info />
-                </PopoverTrigger>
-                <PopoverContent>{loc.image.recommendedSize}</PopoverContent>
-              </Popover>
-            </div>
-          )}
         </FieldSet>
       </div>
+      {sourceType === "file" && <UploadPanel layer={layer} updateLayer={updateLayer} />}
       {sourceType === "character" && <PortraitPanel layer={layer} updateLayer={updateLayer} />}
       {sourceType === "background" && <BackgroundPanel layer={layer} updateLayer={updateLayer} />}
     </>

@@ -22,7 +22,6 @@
         "title": "失落的龍絆"
       },
       "logoAlt": "對話生成器標誌",
-      "moreInfo": "更多資訊",
       "pin": "固定",
       "saveHint": "右鍵點擊以儲存",
       "title": "失落的龍絆對話畫面生成器"
@@ -131,6 +130,7 @@
         },
         "flipX": "水平翻轉",
         "image": {
+          "dropHint": "點擊選擇圖片，或拖放圖片到這裡",
           "label": "圖片",
           "recommendedSize": "建議大小: 750x1334",
           "sourceType": {

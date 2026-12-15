@@ -22,7 +22,6 @@
         "title": "Dragalia Lost"
       },
       "logoAlt": "Dialogue Generator Logo",
-      "moreInfo": "More info",
       "pin": "Pin",
       "saveHint": "Right click to save",
       "title": "Dragalia Lost Dialogue Screen Generator"
@@ -131,6 +130,7 @@
         },
         "flipX": "Flip X",
         "image": {
+          "dropHint": "Drop an image here, or click to browse",
           "label": "Image",
           "recommendedSize": "Recommended Size: 750x1334",
           "sourceType": {

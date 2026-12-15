@@ -48,36 +48,3 @@
 .textarea {
   resize: vertical;
 }
-
-.file {
-  overflow: hidden;
-  padding: var(--space-1) var(--space-2);
-  font-size: var(--font-size-sm);
-}
-
-.file::file-selector-button {
-  font: inherit;
-  padding: var(--space-2) var(--space-3);
-  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-3));
-  -webkit-margin-end: var(--space-3);
-  margin-inline-end: var(--space-3);
-  color: var(--color-on-surface);
-  background-color: var(--color-surface);
-  pointer-events: none;
-  border-color: inherit;
-  border-style: solid;
-  border-inline-end-width: 1px;
-  transition:
-    color 0.15s ease-in-out,
-    background-color 0.15s ease-in-out,
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
-}
-
-.file:not(:disabled):not([readonly]) {
-  cursor: pointer;
-}
-
-.file:hover:not(:disabled):not([readonly])::file-selector-button {
-  background-color: var(--color-surface);
-}

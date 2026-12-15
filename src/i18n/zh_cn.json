@@ -22,7 +22,6 @@
         "title": "失落的龙约"
       },
       "logoAlt": "对话生成器标志",
-      "moreInfo": "更多信息",
       "pin": "固定",
       "saveHint": "右键点击以保存",
       "title": "失落的龙约对话画面生成器"
@@ -131,6 +130,7 @@
         },
         "flipX": "水平翻转",
         "image": {
+          "dropHint": "点击选择图片，或拖放图片到这里",
           "label": "图片",
           "recommendedSize": "建议大小: 750x1334",
           "sourceType": {
