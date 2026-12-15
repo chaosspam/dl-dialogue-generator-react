@@ -24,7 +24,7 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
   layerOperations,
   dialoguePanel,
 }) => {
-  const [activeTab, setActiveTab] = useState<Tab>("layerList");
+  const [activeTab, setActiveTab] = useState<Tab>("dialogue");
   const [activeLayerId, setActiveLayerId] = useState(() => layers.at(-1)?.id ?? 0);
   const loc = useLanguage().loc.editor.tabs;
 
@@ -40,6 +40,7 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
   const activeLayer = layers.find((layer) => layer.id === activeLayerId);
 
   const tabs: { icon: ReactNode; id: Tab; content: ReactNode }[] = [
+    { icon: <MessageSquareText />, id: "dialogue", content: dialoguePanel },
     {
       icon: <Layers2 />,
       id: "layerList",
@@ -59,7 +60,6 @@ export const EditorPanel: FunctionComponent<EditorPanelProps> = ({
         <LayerEditor layer={activeLayer} updateLayer={layerOperations.updateLayer} />
       ),
     },
-    { icon: <MessageSquareText />, id: "dialogue", content: dialoguePanel },
   ];
 
   return (
