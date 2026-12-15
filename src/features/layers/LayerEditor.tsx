@@ -170,6 +170,9 @@ export const LayerEditor: FunctionComponent<LayerEditorProps> = ({ layer, update
   );
 };
 
+/** Matches the max size of .imgContainer */
+const PREVIEW_SIZE = 256;
+
 /**
  * Shows the image of an image source.
  * Loads its own copy, so it never draws a bitmap the renderer has released.
@@ -185,11 +188,18 @@ const LayerPreview: FunctionComponent<{ image?: ImageSource; label: string }> = 
     let stale = false;
     loadImageSource(image)
       .then((bitmap) => {
-        const canvas = canvasRef.current;
-        if (!stale && canvas) {
-          canvas.width = bitmap.width;
-          canvas.height = bitmap.height;
-          canvas.getContext("2d")?.drawImage(bitmap, 0, 0);
+        const ctx = canvasRef.current?.getContext("2d");
+        if (!stale && ctx) {
+          // Draw at display size, CSS downscaling a large canvas aliases
+          const scale = Math.min(
+            1,
+            (PREVIEW_SIZE * devicePixelRatio) / Math.max(bitmap.width, bitmap.height)
+          );
+          ctx.canvas.width = Math.round(bitmap.width * scale);
+          ctx.canvas.height = Math.round(bitmap.height * scale);
+          ctx.imageSmoothingQuality = "high";
+          const source = halveUntil(bitmap, ctx.canvas.width);
+          ctx.drawImage(source, 0, 0, ctx.canvas.width, ctx.canvas.height);
         }
         bitmap.close();
       })
@@ -201,3 +211,21 @@ const LayerPreview: FunctionComponent<{ image?: ImageSource; label: string }> = 
 
   return <canvas ref={canvasRef} role="img" aria-label={label} />;
 };
+
+/**
+ * Halves the image until it is within 2x of the target width.
+ * Firefox ignores imageSmoothingQuality, so one large downscale aliases there.
+ */
+function halveUntil(image: ImageBitmap, targetWidth: number): CanvasImageSource {
+  let source: CanvasImageSource = image;
+  let width = image.width;
+  let height = image.height;
+  while (width / 2 > targetWidth) {
+    width = Math.round(width / 2);
+    height = Math.round(height / 2);
+    const step = new OffscreenCanvas(width, height);
+    step.getContext("2d")?.drawImage(source, 0, 0, width, height);
+    source = step;
+  }
+  return source;
+}
